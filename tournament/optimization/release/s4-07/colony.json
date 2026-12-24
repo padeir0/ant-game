@@ -1,0 +1,67 @@
+{
+  "id": "champion-2",
+  "name": "Shock Lancers (S4-07) [Tuned]",
+  "description": "Automatically tuned local policy (budget-exhausted).",
+  "queen": "queen",
+  "origin": {
+    "id": "s4-07",
+    "parent": "s3-09",
+    "genes": {
+      "size": 2400,
+      "harvest": 3,
+      "threat": 3,
+      "hits": 2,
+      "attackFirst": true,
+      "drain": 950,
+      "drainTrigger": 0.75,
+      "food": 2,
+      "foodMin": 20,
+      "stay": true,
+      "fill": 0.85,
+      "burst": 3,
+      "burstHarvest": 1,
+      "burstStop": true,
+      "randomHere": true,
+      "rotation": 6,
+      "reverse": true,
+      "pursuit": 0,
+      "share": 0,
+      "shareChecks": 2,
+      "queenHarvest": 2,
+      "reserve": 4100,
+      "qThreat": 2,
+      "qHits": 1,
+      "qDrain": 0,
+      "qDrainTrigger": 0.75,
+      "qFood": 3,
+      "qFoodMin": 40,
+      "qStay": true,
+      "qMobile": true,
+      "qBurst": 1,
+      "qBurstHarvest": 1,
+      "qBurstStop": true,
+      "qRandomHere": true,
+      "qRotation": 6,
+      "qReverse": true,
+      "birthChecks": 4,
+      "birthHere": true
+    },
+    "ancestry": [
+      "g1-13",
+      "g2-14",
+      "s1-04",
+      "s2-13",
+      "s3-09",
+      "s4-07"
+    ],
+    "optimization": {
+      "status": "budget-exhausted",
+      "key": "373a1f86947ab0543f5ab523590dbe316e7c32848338432dc724a70df49f1d44",
+      "parentProgram": "s4-07"
+    }
+  },
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

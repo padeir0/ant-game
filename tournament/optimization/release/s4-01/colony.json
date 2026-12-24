@@ -1,0 +1,67 @@
+{
+  "id": "champion-1",
+  "name": "Predator Longstride (S4-01) [Tuned]",
+  "description": "Automatically tuned local policy (budget-exhausted).",
+  "queen": "queen",
+  "origin": {
+    "id": "s4-01",
+    "parent": "s3-12",
+    "genes": {
+      "size": 1150,
+      "harvest": 4,
+      "threat": 3,
+      "hits": 2,
+      "attackFirst": true,
+      "drain": 450,
+      "drainTrigger": 0.75,
+      "food": 2,
+      "foodMin": 20,
+      "stay": true,
+      "fill": 0.85,
+      "burst": 3,
+      "burstHarvest": 1,
+      "burstStop": true,
+      "randomHere": true,
+      "rotation": 6,
+      "reverse": true,
+      "pursuit": 0,
+      "share": 0,
+      "shareChecks": 2,
+      "queenHarvest": 2,
+      "reserve": 4700,
+      "qThreat": 2,
+      "qHits": 1,
+      "qDrain": 0,
+      "qDrainTrigger": 0.75,
+      "qFood": 2,
+      "qFoodMin": 40,
+      "qStay": true,
+      "qMobile": true,
+      "qBurst": 2,
+      "qBurstHarvest": 1,
+      "qBurstStop": true,
+      "qRandomHere": true,
+      "qRotation": 6,
+      "qReverse": true,
+      "birthChecks": 3,
+      "birthHere": true
+    },
+    "ancestry": [
+      "g1-13",
+      "g2-14",
+      "s1-04",
+      "s2-12",
+      "s3-12",
+      "s4-01"
+    ],
+    "optimization": {
+      "status": "budget-exhausted",
+      "key": "0e94737d71ea1e236152a6857a33fa71eb8b9e3af2d61b6fb68261be1a8c44a5",
+      "parentProgram": "s4-01"
+    }
+  },
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

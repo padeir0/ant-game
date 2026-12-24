@@ -10,8 +10,9 @@ From the repository root (Node.js, no dependencies):
 # Full search, no evaluation cap, two maps per opponent, mirrored seats
 node tools/optimize-champions.js
 
-# Resume the bundled pilot with the same training/holdout settings
-node tools/optimize-champions.js --out=tournament/optimization/pilot --maps=1 --holdout-maps=1 --budget=0 --batch=6 --workers=8 --objective=points
+# Resume a copy of the bundled pilot with the same training/holdout settings
+cp -a tournament/optimization/pilot tournament/optimization/continued
+node tools/optimize-champions.js --out=tournament/optimization/continued --maps=1 --holdout-maps=1 --budget=0 --batch=6 --workers=8 --objective=points
 
 # Short new experiment with a fixed budget of 100 new evaluations per root
 node tools/optimize-champions.js --out=tournament/optimization/experiment --budget=100
@@ -93,7 +94,7 @@ The offline optimizer does **not** automatically replace game defaults; evaluate
 node tools/embed-champions.js tournament/optimization/run/champions.json
 ```
 
-The historical tournament logs and 96 archived contestants are not rewritten. The historical test suite expects the current guided-selection defaults; intentionally promoting other defaults requires updating that expected snapshot/test to refer to the chosen new output.
+The historical tournament logs and 96 archived contestants are not rewritten. The final release test suite expects the immutable pilot selection in `release/champions.json`. Intentionally promoting other defaults requires creating a new release snapshot and updating its tests. A continued search never silently changes the embedded release.
 
 ## Recorded pilot (not converged)
 
@@ -111,6 +112,6 @@ node tools/optimize-champions.js --out=tournament/optimization/pilot --maps=1 --
 | Lancers | harvest 2→3 | 2–9–1 → 2–10–0 | 15→16 | 0–12–0 → 0–12–0 | 6/102 |
 | Vanguard | threat 3→1 | 1–10–1 → 1–10–1 | 13→13 | 0–12–0 → 1–11–0 | 3/92 |
 
-Training cumulative final-energy differences improved from −41194 to +42953, +71090 to +145001, and −55191 to −50906 respectively (Vanguard's points and wins were unchanged: energy broke the tie). Holdout energy difference fell for Longstride (+156081→+121601) and Vanguard (+39899→+36162 despite a win), while Lancers improved (+162741→+191514). This is why training improvement is not enough to promote a champion. The small pilot intentionally did not exhaust any neighborhood and all three are marked `budget-exhausted`. The combined candidate export is a provisional sample, not a certificate. The default game colonies remain the original three. Resume the pilot using the exact command in Run above with uncapped budget, or start a stronger independent optimization with two or more maps per opponent.
+Training cumulative final-energy differences improved from −41194 to +42953, +71090 to +145001, and −55191 to −50906 respectively (Vanguard's points and wins were unchanged: energy broke the tie). Holdout energy difference fell for Longstride (+156081→+121601) and Vanguard (+39899→+36162 despite a win), while Lancers improved (+162741→+191514). This is why training improvement is not enough to promote a champion. The small pilot intentionally did not exhaust any neighborhood and all three are marked `budget-exhausted`. The combined candidate export is a provisional sample, not a certificate. At the time of the pilot the default colonies remained the original three; the subsequent user-authorized final release embeds the pilot variants without claiming convergence. Resume the pilot using the command above with uncapped budget (copy the pilot directory first to preserve the archived run), or start a stronger independent optimization with two or more maps per opponent.
 
 A resume check on a separate copy of Longstride's checkpoint increased the evaluated records from 12 to 13, leaving all 12 previous records exactly intact. The archived pilot itself still has its original 12 per champion.

@@ -46,8 +46,8 @@ test('all 246 holdout games include every historical entrant and nine prior cham
   assert.equal(f.all.wins,matches.filter(m=>m.winner===f.id).length);assert.equal(f.all.draws,matches.filter(m=>m.winner===null).length);assert.equal(f.all.losses,matches.filter(m=>m.winner&&m.winner!==f.id).length);
  }
 });
-test('actual game defaults exactly match the final three archived guided programs',()=>{
- assert.deepEqual(B.builtins(),champions);for(const [i,c] of champions.entries()){const row=rounds[3].leaderboard[i];assert.equal(c.origin.id,row.id);assert.deepEqual(c.classes,lookup[row.id].classes);}
+test('historical guided champion snapshot exactly matches the final three ranked programs',()=>{
+ assert.equal(champions.length,3);for(const [i,c] of champions.entries()){const row=rounds[3].leaderboard[i];assert.equal(c.origin.id,row.id);assert.deepEqual(c.classes,lookup[row.id].classes);}
 });
 test('one recorded match per guided cohort and a benchmark match reproduce using the unchanged production engine',()=>{
  for(const r of [...rounds,benchmark]){const m=r.matches[0];const {actions,samples,...base}=m;assert.deepEqual(T.runOne(lookup[m.a],lookup[m.b],m.seed,C.DEFAULT),base);

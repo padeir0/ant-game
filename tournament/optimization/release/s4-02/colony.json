@@ -1,0 +1,67 @@
+{
+  "id": "champion-3",
+  "name": "Predator Vanguard (S4-02) [Tuned]",
+  "description": "Automatically tuned local policy (budget-exhausted).",
+  "queen": "queen",
+  "origin": {
+    "id": "s4-02",
+    "parent": "s3-12",
+    "genes": {
+      "size": 850,
+      "harvest": 2,
+      "threat": 1,
+      "hits": 2,
+      "attackFirst": true,
+      "drain": 320,
+      "drainTrigger": 0.75,
+      "food": 1,
+      "foodMin": 20,
+      "stay": false,
+      "fill": 0.85,
+      "burst": 3,
+      "burstHarvest": 1,
+      "burstStop": true,
+      "randomHere": true,
+      "rotation": 6,
+      "reverse": true,
+      "pursuit": 0,
+      "share": 0,
+      "shareChecks": 2,
+      "queenHarvest": 2,
+      "reserve": 4800,
+      "qThreat": 2,
+      "qHits": 1,
+      "qDrain": 0,
+      "qDrainTrigger": 0.75,
+      "qFood": 3,
+      "qFoodMin": 40,
+      "qStay": true,
+      "qMobile": true,
+      "qBurst": 1,
+      "qBurstHarvest": 1,
+      "qBurstStop": true,
+      "qRandomHere": true,
+      "qRotation": 6,
+      "qReverse": true,
+      "birthChecks": 3,
+      "birthHere": true
+    },
+    "ancestry": [
+      "g1-13",
+      "g2-14",
+      "s1-04",
+      "s2-12",
+      "s3-12",
+      "s4-02"
+    ],
+    "optimization": {
+      "status": "budget-exhausted",
+      "key": "ccdd959ab579c8e6c163407fdc898baa395f106d96a03e0502bb4f5b37e8627c",
+      "parentProgram": "s4-02"
+    }
+  },
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

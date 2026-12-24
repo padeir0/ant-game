@@ -1,5 +1,7 @@
 # Final guided-selection champions
 
+Historical report: these are the pre-optimization guided champions. The current default programs are their tuned pilot descendants; see [final release report](../../FINAL-REPORT.md).
+
 Four generations of sixteen new colonies, each descended from one of the three highest-ranked competitors in the previous cohort. The final tournament is the fourth 240-match mirrored round robin; the independent benchmark is not used to alter its ranking. Engine, 64×64 world, 6000-cycle limit, 8000-energy initial queens and scoring unchanged.
 
 | Rank | Colony | Round 4 W–D–L | Points | 82-match benchmark W–D–L |

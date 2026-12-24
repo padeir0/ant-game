@@ -22,3 +22,6 @@ Four successive 16-new-contestant cohorts completed (960 matches), using the pri
 
 ## Authorized automatic parameter optimization (stage 05)
 Implemented 38-parameter registry, deterministic bounded-neighborhood ascent, checkpoint and cache, separate holdout evaluation, with official tournament fitness and optional wins-first. Pilot of 36 parameter vectors = 432 training games + 72 holdout games; all training scores improved, but all three explicitly budget-exhausted rather than converged. Existing defaults, rules and archive remain unchanged. See 05-parameter-optimization-report.md and tournament/optimization/README.md. All 42 tests passed, and the copy-resume check reused all 12 cached records. Full search is available via npm run optimize, not yet executed to convergence.
+
+## Final repository release (stage 06)
+User authorized shipping the best-found tuned pilot candidates as the three default colonies; frozen release snapshot, separate prior guided programs, original tournament records and all previous reports preserved. See FINAL-REPORT.md and 06-final-release-checkpoint.md. No new matches or changes to the optimizer/game rules in this stage. 44 automated tests passed. Local optimum remains unverified (budget-exhausted), graphical browser check pending.
