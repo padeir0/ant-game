@@ -1,5 +1,7 @@
 # Federation — five-class colony under cheaper reproduction
 
+> Historical stage 07 results. Current game memoryCoeff is 0.03 (stage 08, [Empire](../empire/README.md)); this stage reproduces its original exact Config.SPECIALIZATION profile of 0.3. The Federation programs and costs are unchanged.
+
 ## Economics
 
 The only new default game parameters are the quadratic overhead coefficients:

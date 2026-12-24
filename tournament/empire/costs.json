@@ -1,0 +1,57 @@
+[
+  {
+    "name": "queen",
+    "size": 8000,
+    "memory": 16,
+    "instructions": 156,
+    "current": 8166,
+    "specialization": 8235,
+    "historical": 8628,
+    "memoryTerm": 7.68,
+    "codeTerm": 121.68
+  },
+  {
+    "name": "worker",
+    "size": 1150,
+    "memory": 20,
+    "instructions": 123,
+    "current": 1274,
+    "specialization": 1382,
+    "historical": 1699,
+    "memoryTerm": 12,
+    "codeTerm": 75.645
+  },
+  {
+    "name": "scout",
+    "size": 700,
+    "memory": 32,
+    "instructions": 72,
+    "current": 793,
+    "specialization": 1070,
+    "historical": 1444,
+    "memoryTerm": 30.72,
+    "codeTerm": 25.92
+  },
+  {
+    "name": "legionary",
+    "size": 2400,
+    "memory": 15,
+    "instructions": 183,
+    "current": 2611,
+    "specialization": 2671,
+    "historical": 3174,
+    "memoryTerm": 6.75,
+    "codeTerm": 167.445
+  },
+  {
+    "name": "governor",
+    "size": 3900,
+    "memory": 17,
+    "instructions": 164,
+    "current": 4080,
+    "specialization": 4158,
+    "historical": 4594,
+    "memoryTerm": 8.67,
+    "codeTerm": 134.48
+  }
+]

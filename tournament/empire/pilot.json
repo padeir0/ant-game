@@ -1,0 +1,5636 @@
+{
+  "phase": "pilot",
+  "maps": 1,
+  "config": {
+    "world": {
+      "width": 64,
+      "height": 64,
+      "obstacleScale": 5.5,
+      "resourceScale": 4,
+      "obstacleThreshold": 0.18,
+      "resourceThreshold": -0.02,
+      "resourceMin": 120,
+      "resourceMax": 1400,
+      "resourceDistance": 4,
+      "queenDistance": 10,
+      "retries": 24
+    },
+    "spawn": {
+      "alpha": 1,
+      "memoryCoeff": 0.03,
+      "codeCoeff": 0.005
+    },
+    "transfer": {
+      "harvest": 0.3,
+      "attack": 0.65,
+      "deposit": 0.7
+    },
+    "sensing": {
+      "radius": 2,
+      "capacity": 64,
+      "inboxCapacity": 16
+    },
+    "limits": {
+      "maxCycles": 6000,
+      "maxAnts": 256,
+      "maxSize": 20000,
+      "maxMemory": 1024,
+      "maxInstructions": 512,
+      "maxClasses": 24
+    },
+    "costs": {
+      "mov": 1,
+      "load": 1,
+      "store": 1,
+      "add": 1,
+      "sub": 1,
+      "mul": 1,
+      "div": 1,
+      "mod": 1,
+      "floor": 1,
+      "ceil": 1,
+      "abs": 1,
+      "sqrt": 2,
+      "sin": 2,
+      "cos": 2,
+      "atan2": 2,
+      "set-g": 1,
+      "set-l": 1,
+      "set-ge": 1,
+      "set-le": 1,
+      "set-e": 1,
+      "set-ne": 1,
+      "goto": 1,
+      "energy": 1,
+      "position": 1,
+      "sense": 3,
+      "send": 2,
+      "recv": 1,
+      "mark": 2,
+      "read": 1,
+      "move": 1,
+      "harvest": 2,
+      "deposit": 2,
+      "attack": 3,
+      "spawn": 36,
+      "rand": 1
+    }
+  },
+  "previousConfig": {
+    "world": {
+      "width": 64,
+      "height": 64,
+      "obstacleScale": 5.5,
+      "resourceScale": 4,
+      "obstacleThreshold": 0.18,
+      "resourceThreshold": -0.02,
+      "resourceMin": 120,
+      "resourceMax": 1400,
+      "resourceDistance": 4,
+      "queenDistance": 10,
+      "retries": 24
+    },
+    "spawn": {
+      "alpha": 1,
+      "memoryCoeff": 0.3,
+      "codeCoeff": 0.005
+    },
+    "transfer": {
+      "harvest": 0.3,
+      "attack": 0.65,
+      "deposit": 0.7
+    },
+    "sensing": {
+      "radius": 2,
+      "capacity": 64,
+      "inboxCapacity": 16
+    },
+    "limits": {
+      "maxCycles": 6000,
+      "maxAnts": 256,
+      "maxSize": 20000,
+      "maxMemory": 1024,
+      "maxInstructions": 512,
+      "maxClasses": 24
+    },
+    "costs": {
+      "mov": 1,
+      "load": 1,
+      "store": 1,
+      "add": 1,
+      "sub": 1,
+      "mul": 1,
+      "div": 1,
+      "mod": 1,
+      "floor": 1,
+      "ceil": 1,
+      "abs": 1,
+      "sqrt": 2,
+      "sin": 2,
+      "cos": 2,
+      "atan2": 2,
+      "set-g": 1,
+      "set-l": 1,
+      "set-ge": 1,
+      "set-le": 1,
+      "set-e": 1,
+      "set-ne": 1,
+      "goto": 1,
+      "energy": 1,
+      "position": 1,
+      "sense": 3,
+      "send": 2,
+      "recv": 1,
+      "mark": 2,
+      "read": 1,
+      "move": 1,
+      "harvest": 2,
+      "deposit": 2,
+      "attack": 3,
+      "spawn": 36,
+      "rand": 1
+    }
+  },
+  "challenger": {
+    "id": "empire",
+    "name": "Empire",
+    "description": "Memory-enabled colony: adaptive queens/governors, persistent exploration, scout food marks, worker donations and legionary pursuit.",
+    "queen": "queen",
+    "classes": [
+      {
+        "file": "queen.ant",
+        "source": ".class queen\n.size 8000\n.memory 16\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 240 -> r2\nloop:\n    harvest\n    harvest\n    mod top-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 3693 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mod top-right, r6 -> r0\n    goto birthnext0 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext0:\n    mod right, r6 -> r0\n    goto birthnext1 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext1:\n    mod bottom-right, r6 -> r0\n    goto birthnext2 if r0\n    mov 8 -> r1\n    goto choose if r7\nbirthnext2:\n    mod bottom, r6 -> r0\n    goto birthnext3 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_governor if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    mov 4 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    goto hatch_scout if r7\nhatch_governor:\n    mov 6980 -> r0\n    set-l r3, r0 -> r0\n    goto hatch_scout if r0\n    spawn governor, r1\n    goto afterbirth if r7\nhatch_scout:\n    mov 3693 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_worker:\n    mov 4174 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 5511 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nemergency:\n    mov 5511 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 6 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\nforage:\n    set-g here, r7 -> r0\n    goto loop if r0\nmoveNow:\n    set-g top-left, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g top, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g left, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g bottom-left, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 240 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod top-left, r6 -> r0\n    goto foodnext0 if r0\n    move top-left\n    goto loop if r7\nfood1:\n    mod top, r6 -> r0\n    goto foodnext1 if r0\n    move top\n    goto loop if r7\nfood2:\n    mod left, r6 -> r0\n    goto foodnext2 if r0\n    move left\n    goto loop if r7\nfood3:\n    mod bottom-left, r6 -> r0\n    goto foodnext3 if r0\n    move bottom-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top-left\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top\n    goto loop if r7\n"
+      },
+      {
+        "file": "worker.ant",
+        "source": ".class worker\n.size 1150\n.memory 20\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 989 -> r3\n    mov 160 -> r2\nloop:\n    harvest\n    harvest\n    harvest\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod top-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-l r1, r3 -> r0\n    goto feedDone if r0\n    mod top, r6 -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext0 if r0\n    mov 120 -> r1\n    deposit top, r1\n    goto feedDone if r7\nfeedNext0:\n    mod top-right, r6 -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext1 if r0\n    mov 120 -> r1\n    deposit top-right, r1\n    goto feedDone if r7\nfeedNext1:\nfeedDone:\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g top, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g right, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-right, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 19 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n; Only unvisited origins consult a mark; bypass stale marks on revisit.\n    read -> r1\n    mov 100 -> r0\n    set-l r1, r0 -> r0\n    goto navRemember if r0\n    mov 100 -> r0\n    sub r1, r0 -> r1\n    mov 8 -> r0\n    set-g r1, r0 -> r0\n    goto navRemember if r0\n    floor r1 -> r1\n    mov 4 -> r0\n    set-e r1, r0 -> r0\n    goto navRemember if r0\n    mov 3 -> r0\n    rand r0 -> r0\n    goto navRemember if r0\n    goto navSave if r7\nnavRemember:\n    mov 19 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 19 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 160 -> r2\n    mov 989 -> r3\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod top, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move top\n    goto loop if r7\nfood1:\n    mod top-right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move top-right\n    goto loop if r7\nfood2:\n    mod right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move right\n    goto loop if r7\nfood3:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next3 if r0\n    move bottom-right\n    goto loop if r7\nhit0:\n    attack top\n    goto loop if r7\nhit1:\n    attack top-right\n    goto loop if r7\n"
+      },
+      {
+        "file": "scout.ant",
+        "source": ".class scout\n.size 700\n.memory 32\n; Scout: local directional marks plus a 31-bucket private exploration cache.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov 160 -> r2\nloop:\n    harvest\n    harvest\n    set-g top-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-left, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 31 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 31 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 31 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 160 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    goto loop if r7\nfood0:\n    mod top-left, r6 -> r0\n    goto next0 if r0\n    mov 100 -> r0\n    mark r0\n    move top-left\n    goto loop if r7\nfood1:\n    mod top-right, r6 -> r0\n    goto next1 if r0\n    mov 102 -> r0\n    mark r0\n    move top-right\n    goto loop if r7\nfood2:\n    mod bottom-right, r6 -> r0\n    goto next2 if r0\n    mov 108 -> r0\n    mark r0\n    move bottom-right\n    goto loop if r7\nfood3:\n    mod bottom-left, r6 -> r0\n    goto next3 if r0\n    mov 106 -> r0\n    mark r0\n    move bottom-left\n    goto loop if r7\n"
+      },
+      {
+        "file": "legionary.ant",
+        "source": ".class legionary\n.size 2400\n.memory 15\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1896 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mod top-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-left, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g left, r2 -> r0\n    goto food2 if r0\nnext2:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n    mov 14 -> r0\n    load [r0] -> r1\n    goto navPursue if r1\n    goto navRemember if r7\nnavPursue:\n    mov 0 -> r2\n    store r2 -> [r0]\n    sub r1, r7 -> r1\n    goto navSave if r7\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 160 -> r2\n    mov 1896 -> r3\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom\n    goto loop if r7\nfood1:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom-left\n    goto loop if r7\nfood2:\n    mod left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move left\n    goto loop if r7\nhit0:\n    mov 14 -> r0\n    mov 8 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit1:\n    mov 14 -> r0\n    mov 7 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike1:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit2:\n    mov 14 -> r0\n    mov 4 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike2:\n    mod left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    mod left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    goto loop if r7\nhit3:\n    mov 14 -> r0\n    mov 1 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike3 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike3:\n    mod top-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    mod top-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    goto loop if r7\nhit4:\n    mov 14 -> r0\n    mov 2 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike4 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike4:\n    mod top, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    mod top, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    goto loop if r7\n"
+      },
+      {
+        "file": "governor.ant",
+        "source": ".class governor\n.size 3900\n.memory 17\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 240 -> r2\n    mov 16 -> r0\n    load [r0] -> r1\n    goto loop if r1\n    store r7 -> [r0]\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\nloop:\n    harvest\n    harvest\n    mod bottom-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mod right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 1843 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mod bottom-left, r6 -> r0\n    goto birthnext0 if r0\n    mov 6 -> r1\n    goto choose if r7\nbirthnext0:\n    mod bottom, r6 -> r0\n    goto birthnext1 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext1:\n    mod right, r6 -> r0\n    goto birthnext2 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext2:\n    mod top-right, r6 -> r0\n    goto birthnext3 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    goto hatch_scout if r7\nhatch_scout:\n    mov 1843 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_worker:\n    mov 2324 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 3661 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nemergency:\n    mov 3661 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 5 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\nforage:\n    set-g here, r7 -> r0\n    goto loop if r0\nmoveNow:\n    set-g bottom-right, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g right, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g top-right, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g top-left, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 240 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-right, r6 -> r0\n    goto foodnext0 if r0\n    move bottom-right\n    goto loop if r7\nfood1:\n    mod right, r6 -> r0\n    goto foodnext1 if r0\n    move right\n    goto loop if r7\nfood2:\n    mod top-right, r6 -> r0\n    goto foodnext2 if r0\n    move top-right\n    goto loop if r7\nfood3:\n    mod top-left, r6 -> r0\n    goto foodnext3 if r0\n    move top-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack bottom-right\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack right\n    goto loop if r7\n"
+      }
+    ],
+    "origin": {
+      "type": "memory-aware",
+      "costs": {
+        "worker": 1274,
+        "scout": 793,
+        "legionary": 2611,
+        "governor": 4080
+      },
+      "profile": {
+        "alpha": 1,
+        "memoryCoeff": 0.03,
+        "codeCoeff": 0.005
+      },
+      "historyBuckets": {
+        "queen": 13,
+        "governor": 13,
+        "worker": 19,
+        "scout": 31,
+        "legionary": 13
+      }
+    }
+  },
+  "opponents": [
+    {
+      "id": "champion-1",
+      "name": "Predator Longstride (S4-01) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 5932 -> r3\n    mov 320 -> r2\nloop:\n    harvest\n    harvest\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nbirth:\n    mod bottom-left, r6 -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mod bottom, r6 -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mod bottom-right, r6 -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1150\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 977 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod bottom-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike1:\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-01",
+        "parent": "s3-12",
+        "genes": {
+          "size": 1150,
+          "harvest": 4,
+          "threat": 3,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 450,
+          "drainTrigger": 0.75,
+          "food": 2,
+          "foodMin": 20,
+          "stay": true,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4700,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 2,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 2,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 3,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-12",
+          "s3-12",
+          "s4-01"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "0e94737d71ea1e236152a6857a33fa71eb8b9e3af2d61b6fb68261be1a8c44a5",
+          "parentProgram": "s4-01"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "champion-2",
+      "name": "Shock Lancers (S4-07) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 6581 -> r3\n    mov 320 -> r2\nloop:\n    harvest\n    harvest\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mod bottom-left, r6 -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mod bottom, r6 -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mod bottom-right, r6 -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    mod right, r6 -> r0\n    goto birthnext3 if r0\n    spawn worker, right\n    goto seek if r7\nbirthnext3:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 2400\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 2040 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod bottom-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike1:\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-07",
+        "parent": "s3-09",
+        "genes": {
+          "size": 2400,
+          "harvest": 3,
+          "threat": 3,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 950,
+          "drainTrigger": 0.75,
+          "food": 2,
+          "foodMin": 20,
+          "stay": true,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4100,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 3,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 1,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 4,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-13",
+          "s3-09",
+          "s4-07"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "373a1f86947ab0543f5ab523590dbe316e7c32848338432dc724a70df49f1d44",
+          "parentProgram": "s4-07"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "champion-3",
+      "name": "Predator Vanguard (S4-02) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 5697 -> r3\n    mov 320 -> r2\nloop:\n    harvest\n    harvest\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mod bottom-left, r6 -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mod bottom, r6 -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mod bottom-right, r6 -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 850\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 722 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    harvest\n    harvest\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 637 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 320 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-02",
+        "parent": "s3-12",
+        "genes": {
+          "size": 850,
+          "harvest": 2,
+          "threat": 1,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 320,
+          "drainTrigger": 0.75,
+          "food": 1,
+          "foodMin": 20,
+          "stay": false,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4800,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 3,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 1,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 3,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-12",
+          "s3-12",
+          "s4-02"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "ccdd959ab579c8e6c163407fdc898baa395f106d96a03e0502bb4f5b37e8627c",
+          "parentProgram": "s4-02"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "federation",
+      "name": "Federation",
+      "description": "Five-role colony: mobile queens and sub-queens reproduce locally, scouts leave food marks, workers gather/share, defenders fight.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; queen: independent local reproduction; rotate child roles and retain an energy margin.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 240 -> r2\nloop:\n    harvest\n    harvest\n    mod top-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto attack0 if r0\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto attack1 if r0\n    mov 0 -> r3\n    set-e r4, r3 -> r0\n    goto birth0 if r0\n    mov 1 -> r3\n    set-e r4, r3 -> r0\n    goto birth1 if r0\n    mov 2 -> r3\n    set-e r4, r3 -> r0\n    goto birth2 if r0\n    mov 3 -> r3\n    set-e r4, r3 -> r0\n    goto birth3 if r0\n    mov 4 -> r3\n    set-e r4, r3 -> r0\n    goto birth4 if r0\n    goto birth5 if r7\nbirth0:\n    energy -> r1\n    mov 7178 -> r3\n    set-l r1, r3 -> r0\n    goto birth1 if r0\n    mod top-right, r6 -> r0\n    goto nextbirth0_0 if r0\n    spawn sub-queen, top-right\n    goto afterbirth if r7\nnextbirth0_0:\n    mod right, r6 -> r0\n    goto nextbirth0_1 if r0\n    spawn sub-queen, right\n    goto afterbirth if r7\nnextbirth0_1:\n    mod bottom-right, r6 -> r0\n    goto nextbirth0_2 if r0\n    spawn sub-queen, bottom-right\n    goto afterbirth if r7\nnextbirth0_2:\n    mod bottom, r6 -> r0\n    goto nextbirth0_3 if r0\n    spawn sub-queen, bottom\n    goto afterbirth if r7\nnextbirth0_3:\n    goto moveNow if r7\nbirth1:\n    energy -> r1\n    mov 4099 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod top-right, r6 -> r0\n    goto nextbirth1_0 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth1_0:\n    mod right, r6 -> r0\n    goto nextbirth1_1 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth1_1:\n    mod bottom-right, r6 -> r0\n    goto nextbirth1_2 if r0\n    spawn scout, bottom-right\n    goto afterbirth if r7\nnextbirth1_2:\n    mod bottom, r6 -> r0\n    goto nextbirth1_3 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth1_3:\n    goto moveNow if r7\nbirth2:\n    energy -> r1\n    mov 4576 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod top-right, r6 -> r0\n    goto nextbirth2_0 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth2_0:\n    mod right, r6 -> r0\n    goto nextbirth2_1 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth2_1:\n    mod bottom-right, r6 -> r0\n    goto nextbirth2_2 if r0\n    spawn worker, bottom-right\n    goto afterbirth if r7\nnextbirth2_2:\n    mod bottom, r6 -> r0\n    goto nextbirth2_3 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth2_3:\n    goto moveNow if r7\nbirth3:\n    energy -> r1\n    mov 5618 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod top-right, r6 -> r0\n    goto nextbirth3_0 if r0\n    spawn defender, top-right\n    goto afterbirth if r7\nnextbirth3_0:\n    mod right, r6 -> r0\n    goto nextbirth3_1 if r0\n    spawn defender, right\n    goto afterbirth if r7\nnextbirth3_1:\n    mod bottom-right, r6 -> r0\n    goto nextbirth3_2 if r0\n    spawn defender, bottom-right\n    goto afterbirth if r7\nnextbirth3_2:\n    mod bottom, r6 -> r0\n    goto nextbirth3_3 if r0\n    spawn defender, bottom\n    goto afterbirth if r7\nnextbirth3_3:\n    goto moveNow if r7\nbirth4:\n    energy -> r1\n    mov 4576 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod top-right, r6 -> r0\n    goto nextbirth4_0 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth4_0:\n    mod right, r6 -> r0\n    goto nextbirth4_1 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth4_1:\n    mod bottom-right, r6 -> r0\n    goto nextbirth4_2 if r0\n    spawn worker, bottom-right\n    goto afterbirth if r7\nnextbirth4_2:\n    mod bottom, r6 -> r0\n    goto nextbirth4_3 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth4_3:\n    goto moveNow if r7\nbirth5:\n    energy -> r1\n    mov 4099 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod top-right, r6 -> r0\n    goto nextbirth5_0 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth5_0:\n    mod right, r6 -> r0\n    goto nextbirth5_1 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth5_1:\n    mod bottom-right, r6 -> r0\n    goto nextbirth5_2 if r0\n    spawn scout, bottom-right\n    goto afterbirth if r7\nnextbirth5_2:\n    mod bottom, r6 -> r0\n    goto nextbirth5_3 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth5_3:\n    goto moveNow if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 6 -> r3\n    mod r4, r3 -> r4\n    goto forage if r7\nforage:\n    set-g here, r7 -> r0\n    goto loop if r0\nmoveNow:\n    set-g top-left, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g top, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g left, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g bottom-left, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod top-left, r6 -> r0\n    goto foodnext0 if r0\n    move top-left\n    goto loop if r7\nfood1:\n    mod top, r6 -> r0\n    goto foodnext1 if r0\n    move top\n    goto loop if r7\nfood2:\n    mod left, r6 -> r0\n    goto foodnext2 if r0\n    move left\n    goto loop if r7\nfood3:\n    mod bottom-left, r6 -> r0\n    goto foodnext3 if r0\n    move bottom-left\n    goto loop if r7\nattack0:\n    attack top-left\n    goto loop if r7\nattack1:\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1100\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 990 -> r3\n    mov 160 -> r2\nloop:\n    harvest\n    harvest\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod top-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-l r1, r3 -> r0\n    goto feedDone if r0\n    mod top, r6 -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext0 if r0\n    mov 100 -> r1\n    deposit top, r1\n    goto feedDone if r7\nfeedNext0:\n    mod top-right, r6 -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext1 if r0\n    mov 100 -> r1\n    deposit top-right, r1\n    goto feedDone if r7\nfeedNext1:\nfeedDone:\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g top, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g right, r2 -> r0\n    goto food2 if r0\nnext2:\n    read -> r1\n    mov 100 -> r0\n    set-l r1, r0 -> r0\n    goto trailRandom if r0\n    mov 100 -> r0\n    sub r1, r0 -> r1\n    mov 8 -> r0\n    set-g r1, r0 -> r0\n    goto trailRandom if r0\n    floor r1 -> r1\n    mov 3 -> r0\n    rand r0 -> r0\n    goto trailRandom if r0\n    move r1\n    goto loop if r7\ntrailRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod top, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move top\n    goto loop if r7\nfood1:\n    mod top-right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move top-right\n    goto loop if r7\nfood2:\n    mod right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move right\n    goto loop if r7\nhit0:\n    attack top\n    goto loop if r7\nhit1:\n    attack top-right\n    goto loop if r7\n"
+        },
+        {
+          "file": "scout.ant",
+          "source": ".class scout\n.size 650\n.memory 0\n; Fast scout: mark a direction to nearby food, then explore.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov 160 -> r2\nloop:\n    harvest\n    harvest\n    set-g top-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-left, r2 -> r0\n    goto food3 if r0\nnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    goto loop if r7\nfood0:\n    mod top-left, r6 -> r0\n    goto next0 if r0\n    mov 100 -> r0\n    mark r0\n    move top-left\n    goto loop if r7\nfood1:\n    mod top-right, r6 -> r0\n    goto next1 if r0\n    mov 102 -> r0\n    mark r0\n    move top-right\n    goto loop if r7\nfood2:\n    mod bottom-right, r6 -> r0\n    goto next2 if r0\n    mov 108 -> r0\n    mark r0\n    move bottom-right\n    goto loop if r7\nfood3:\n    mod bottom-left, r6 -> r0\n    goto next3 if r0\n    mov 106 -> r0\n    mark r0\n    move bottom-left\n    goto loop if r7\n"
+        },
+        {
+          "file": "defender.ant",
+          "source": ".class defender\n.size 2100\n.memory 0\n; Defender: attack before harvesting; guard repeated strikes and cache surplus.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1722 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mod top-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-left, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom\n    goto loop if r7\nfood1:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom-left\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike1:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike2:\n    mod left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    mod left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    goto loop if r7\nhit3:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike3 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike3:\n    mod top-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    mod top-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    goto loop if r7\nhit4:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike4 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike4:\n    mod top, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    mod top, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "sub-queen.ant",
+          "source": ".class sub-queen\n.size 3600\n.memory 0\n; sub-queen: independent local reproduction; rotate child roles and retain an energy margin.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 240 -> r2\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\nloop:\n    harvest\n    harvest\n    mod bottom-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto attack0 if r0\n    mod right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto attack1 if r0\n    mov 0 -> r3\n    set-e r4, r3 -> r0\n    goto birth0 if r0\n    mov 1 -> r3\n    set-e r4, r3 -> r0\n    goto birth1 if r0\n    mov 2 -> r3\n    set-e r4, r3 -> r0\n    goto birth2 if r0\n    goto birth3 if r7\nbirth0:\n    energy -> r1\n    mov 1899 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod bottom-left, r6 -> r0\n    goto nextbirth0_0 if r0\n    spawn scout, bottom-left\n    goto afterbirth if r7\nnextbirth0_0:\n    mod bottom, r6 -> r0\n    goto nextbirth0_1 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth0_1:\n    mod right, r6 -> r0\n    goto nextbirth0_2 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth0_2:\n    mod top-right, r6 -> r0\n    goto nextbirth0_3 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth0_3:\n    goto moveNow if r7\nbirth1:\n    energy -> r1\n    mov 2376 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod bottom-left, r6 -> r0\n    goto nextbirth1_0 if r0\n    spawn worker, bottom-left\n    goto afterbirth if r7\nnextbirth1_0:\n    mod bottom, r6 -> r0\n    goto nextbirth1_1 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth1_1:\n    mod right, r6 -> r0\n    goto nextbirth1_2 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth1_2:\n    mod top-right, r6 -> r0\n    goto nextbirth1_3 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth1_3:\n    goto moveNow if r7\nbirth2:\n    energy -> r1\n    mov 3418 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod bottom-left, r6 -> r0\n    goto nextbirth2_0 if r0\n    spawn defender, bottom-left\n    goto afterbirth if r7\nnextbirth2_0:\n    mod bottom, r6 -> r0\n    goto nextbirth2_1 if r0\n    spawn defender, bottom\n    goto afterbirth if r7\nnextbirth2_1:\n    mod right, r6 -> r0\n    goto nextbirth2_2 if r0\n    spawn defender, right\n    goto afterbirth if r7\nnextbirth2_2:\n    mod top-right, r6 -> r0\n    goto nextbirth2_3 if r0\n    spawn defender, top-right\n    goto afterbirth if r7\nnextbirth2_3:\n    goto moveNow if r7\nbirth3:\n    energy -> r1\n    mov 2376 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mod bottom-left, r6 -> r0\n    goto nextbirth3_0 if r0\n    spawn worker, bottom-left\n    goto afterbirth if r7\nnextbirth3_0:\n    mod bottom, r6 -> r0\n    goto nextbirth3_1 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth3_1:\n    mod right, r6 -> r0\n    goto nextbirth3_2 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth3_2:\n    mod top-right, r6 -> r0\n    goto nextbirth3_3 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth3_3:\n    goto moveNow if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 4 -> r3\n    mod r4, r3 -> r4\n    goto forage if r7\nforage:\n    set-g here, r7 -> r0\n    goto loop if r0\nmoveNow:\n    set-g bottom-right, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g right, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g top-right, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g top-left, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-right, r6 -> r0\n    goto foodnext0 if r0\n    move bottom-right\n    goto loop if r7\nfood1:\n    mod right, r6 -> r0\n    goto foodnext1 if r0\n    move right\n    goto loop if r7\nfood2:\n    mod top-right, r6 -> r0\n    goto foodnext2 if r0\n    move top-right\n    goto loop if r7\nfood3:\n    mod top-left, r6 -> r0\n    goto foodnext3 if r0\n    move top-left\n    goto loop if r7\nattack0:\n    attack bottom-right\n    goto loop if r7\nattack1:\n    attack right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "type": "specialized",
+        "costs": {
+          "worker": 1176,
+          "scout": 699,
+          "defender": 2218,
+          "sub-queen": 3778
+        },
+        "roles": {
+          "queen": "sub-queen/scout/worker/defender/worker/scout",
+          "sub-queen": "scout/worker/defender/worker",
+          "worker": "resource gathering, limited sharing and trail use",
+          "scout": "fast exploration and local food marks",
+          "defender": "attack-first local patrol"
+        }
+      }
+    }
+  ],
+  "matches": [
+    {
+      "a": "empire",
+      "b": "champion-1",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 44,
+          "awake": 37,
+          "energy": 38094
+        },
+        {
+          "count": 14,
+          "awake": 11,
+          "energy": 14188
+        }
+      ],
+      "energyIntegral": [
+        168080490,
+        93364763
+      ],
+      "meanEnergy": [
+        28013.415,
+        15560.793833333333
+      ],
+      "metrics": {
+        "spawns": 63,
+        "kills": 7,
+        "moves": 9540,
+        "harvested": 302682,
+        "transferred": 14872,
+        "stolen": 15034,
+        "fees": 250601,
+        "spawnOverhead": 4749
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 33,
+            "spawned": 32,
+            "harvested": 44493,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 113,
+            "moveAttempts": 227
+          },
+          "worker": {
+            "born": 15,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 48968,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 4422,
+            "marks": 0,
+            "moves": 1170,
+            "moveAttempts": 2128
+          },
+          "scout": {
+            "born": 20,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 74710,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 4427,
+            "moves": 4759,
+            "moveAttempts": 5373
+          },
+          "legionary": {
+            "born": 7,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 21306,
+            "stolen": 9115,
+            "enemyStolen": 9115,
+            "enemyKills": 7,
+            "deposited": 5950,
+            "marks": 0,
+            "moves": 537,
+            "moveAttempts": 818
+          },
+          "governor": {
+            "born": 1,
+            "spawnAttempts": 12,
+            "spawned": 11,
+            "harvested": 13437,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 74,
+            "moveAttempts": 158
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 20,
+            "spawned": 20,
+            "harvested": 28596,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 266,
+            "moveAttempts": 453
+          },
+          "worker": {
+            "born": 20,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 71172,
+            "stolen": 5919,
+            "enemyStolen": 5919,
+            "enemyKills": 0,
+            "deposited": 4500,
+            "marks": 0,
+            "moves": 2621,
+            "moveAttempts": 4795
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> governor": 1,
+          "queen -> scout": 15,
+          "governor -> scout": 5,
+          "queen -> worker": 11,
+          "governor -> worker": 4,
+          "governor -> legionary": 2,
+          "queen -> legionary": 5
+        },
+        {
+          "queen -> worker": 20
+        }
+      ],
+      "peaks": [
+        37,
+        17
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 13,
+          "scout": 18,
+          "legionary": 5,
+          "governor": 1
+        },
+        {
+          "queen": 1,
+          "worker": 16
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2831
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 2737
+              },
+              "scout": {
+                "living": 3,
+                "active": 3,
+                "energy": 1895
+              },
+              "legionary": {
+                "living": 2,
+                "active": 2,
+                "energy": 4417
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1729
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5023
+              },
+              "worker": {
+                "living": 10,
+                "active": 10,
+                "energy": 10084
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4231
+              },
+              "worker": {
+                "living": 8,
+                "active": 8,
+                "energy": 6472
+              },
+              "scout": {
+                "living": 11,
+                "active": 10,
+                "energy": 6923
+              },
+              "legionary": {
+                "living": 4,
+                "active": 4,
+                "energy": 8165
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1416
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5151
+              },
+              "worker": {
+                "living": 16,
+                "active": 16,
+                "energy": 15791
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4206
+              },
+              "worker": {
+                "living": 9,
+                "active": 7,
+                "energy": 7717
+              },
+              "scout": {
+                "living": 11,
+                "active": 10,
+                "energy": 6630
+              },
+              "legionary": {
+                "living": 5,
+                "active": 4,
+                "energy": 8410
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 337
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5125
+              },
+              "worker": {
+                "living": 16,
+                "active": 15,
+                "energy": 12581
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3186
+              },
+              "worker": {
+                "living": 12,
+                "active": 10,
+                "energy": 9650
+              },
+              "scout": {
+                "living": 14,
+                "active": 13,
+                "energy": 9037
+              },
+              "legionary": {
+                "living": 6,
+                "active": 5,
+                "energy": 9931
+              },
+              "governor": {
+                "living": 1,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4005
+              },
+              "worker": {
+                "living": 12,
+                "active": 10,
+                "energy": 10217
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2398
+              },
+              "worker": {
+                "living": 13,
+                "active": 11,
+                "energy": 11058
+              },
+              "scout": {
+                "living": 17,
+                "active": 16,
+                "energy": 10556
+              },
+              "legionary": {
+                "living": 6,
+                "active": 4,
+                "energy": 9440
+              },
+              "governor": {
+                "living": 1,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4737
+              },
+              "worker": {
+                "living": 11,
+                "active": 9,
+                "energy": 7726
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3462
+              },
+              "worker": {
+                "living": 15,
+                "active": 13,
+                "energy": 11499
+              },
+              "scout": {
+                "living": 20,
+                "active": 18,
+                "energy": 12127
+              },
+              "legionary": {
+                "living": 7,
+                "active": 5,
+                "energy": 11006
+              },
+              "governor": {
+                "living": 1,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5283
+              },
+              "worker": {
+                "living": 13,
+                "active": 10,
+                "energy": 8905
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 204,
+            "stores": 125,
+            "historyWrites": 58,
+            "revisitedOrigins": 33,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 34,
+            "cursorWrites": 33,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 789,
+            "stores": 941,
+            "historyWrites": 573,
+            "revisitedOrigins": 346,
+            "peakUsedCells": 18,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 368,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 285,
+            "stores": 307,
+            "historyWrites": 191,
+            "revisitedOrigins": 97,
+            "peakUsedCells": 11,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 116,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 539,
+            "stores": 457,
+            "historyWrites": 280,
+            "revisitedOrigins": 148,
+            "peakUsedCells": 15,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 160,
+            "cursorWrites": 0,
+            "pursuitWrites": 12,
+            "pursuitConsumes": 5
+          },
+          "governor": {
+            "loads": 110,
+            "stores": 82,
+            "historyWrites": 47,
+            "revisitedOrigins": 21,
+            "peakUsedCells": 16,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 22,
+            "cursorWrites": 12,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    },
+    {
+      "a": "champion-1",
+      "b": "empire",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 27,
+          "awake": 21,
+          "energy": 23830
+        },
+        {
+          "count": 64,
+          "awake": 57,
+          "energy": 64554
+        }
+      ],
+      "energyIntegral": [
+        122692491,
+        275186251
+      ],
+      "meanEnergy": [
+        20448.7485,
+        45864.375166666665
+      ],
+      "metrics": {
+        "spawns": 115,
+        "kills": 26,
+        "moves": 14781,
+        "harvested": 516122,
+        "transferred": 67728,
+        "stolen": 90144,
+        "fees": 374502,
+        "spawnOverhead": 8862
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 38,
+            "spawned": 38,
+            "harvested": 49894,
+            "stolen": 1150,
+            "enemyStolen": 1150,
+            "enemyKills": 1,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 281,
+            "moveAttempts": 429
+          },
+          "worker": {
+            "born": 38,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 104154,
+            "stolen": 52909,
+            "enemyStolen": 52909,
+            "enemyKills": 13,
+            "deposited": 40364,
+            "marks": 0,
+            "moves": 4016,
+            "moveAttempts": 6176
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 40,
+            "spawned": 38,
+            "harvested": 54737,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 164,
+            "moveAttempts": 206
+          },
+          "worker": {
+            "born": 28,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 75073,
+            "stolen": 24807,
+            "enemyStolen": 24807,
+            "enemyKills": 3,
+            "deposited": 9514,
+            "marks": 0,
+            "moves": 1805,
+            "moveAttempts": 2938
+          },
+          "scout": {
+            "born": 33,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 118443,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 6412,
+            "moves": 7184,
+            "moveAttempts": 8232
+          },
+          "legionary": {
+            "born": 15,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 56101,
+            "stolen": 11278,
+            "enemyStolen": 11278,
+            "enemyKills": 9,
+            "deposited": 17850,
+            "marks": 0,
+            "moves": 1181,
+            "moveAttempts": 1922
+          },
+          "governor": {
+            "born": 1,
+            "spawnAttempts": 42,
+            "spawned": 39,
+            "harvested": 57720,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 150,
+            "moveAttempts": 185
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> worker": 38
+        },
+        {
+          "queen -> governor": 1,
+          "queen -> scout": 18,
+          "governor -> scout": 15,
+          "governor -> legionary": 8,
+          "queen -> legionary": 7,
+          "governor -> worker": 16,
+          "queen -> worker": 12
+        }
+      ],
+      "peaks": [
+        23,
+        59
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 22
+        },
+        {
+          "queen": 1,
+          "worker": 20,
+          "scout": 26,
+          "legionary": 14,
+          "governor": 1
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5832
+              },
+              "worker": {
+                "living": 9,
+                "active": 9,
+                "energy": 9985
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3221
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 3440
+              },
+              "scout": {
+                "living": 7,
+                "active": 7,
+                "energy": 4811
+              },
+              "legionary": {
+                "living": 2,
+                "active": 2,
+                "energy": 4650
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1927
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5666
+              },
+              "worker": {
+                "living": 15,
+                "active": 15,
+                "energy": 16331
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4371
+              },
+              "worker": {
+                "living": 8,
+                "active": 8,
+                "energy": 8416
+              },
+              "scout": {
+                "living": 11,
+                "active": 11,
+                "energy": 7655
+              },
+              "legionary": {
+                "living": 5,
+                "active": 5,
+                "energy": 11709
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2853
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5569
+              },
+              "worker": {
+                "living": 16,
+                "active": 16,
+                "energy": 15437
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3432
+              },
+              "worker": {
+                "living": 14,
+                "active": 13,
+                "energy": 14579
+              },
+              "scout": {
+                "living": 18,
+                "active": 18,
+                "energy": 12512
+              },
+              "legionary": {
+                "living": 8,
+                "active": 8,
+                "energy": 17634
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 3303
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5644
+              },
+              "worker": {
+                "living": 22,
+                "active": 21,
+                "energy": 21036
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4175
+              },
+              "worker": {
+                "living": 19,
+                "active": 18,
+                "energy": 18010
+              },
+              "scout": {
+                "living": 26,
+                "active": 25,
+                "energy": 17263
+              },
+              "legionary": {
+                "living": 11,
+                "active": 11,
+                "energy": 23101
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1428
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4983
+              },
+              "worker": {
+                "living": 22,
+                "active": 19,
+                "energy": 17815
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3212
+              },
+              "worker": {
+                "living": 22,
+                "active": 20,
+                "energy": 19106
+              },
+              "scout": {
+                "living": 26,
+                "active": 24,
+                "energy": 16519
+              },
+              "legionary": {
+                "living": 13,
+                "active": 13,
+                "energy": 28394
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1853
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5582
+              },
+              "worker": {
+                "living": 26,
+                "active": 20,
+                "energy": 18248
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3134
+              },
+              "worker": {
+                "living": 22,
+                "active": 18,
+                "energy": 15640
+              },
+              "scout": {
+                "living": 27,
+                "active": 24,
+                "energy": 15871
+              },
+              "legionary": {
+                "living": 13,
+                "active": 13,
+                "energy": 26371
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 3538
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 224,
+            "stores": 90,
+            "historyWrites": 41,
+            "revisitedOrigins": 8,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 9,
+            "cursorWrites": 40,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 1053,
+            "stores": 1154,
+            "historyWrites": 728,
+            "revisitedOrigins": 380,
+            "peakUsedCells": 15,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 426,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 599,
+            "stores": 540,
+            "historyWrites": 370,
+            "revisitedOrigins": 139,
+            "peakUsedCells": 16,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 170,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 1328,
+            "stores": 1009,
+            "historyWrites": 647,
+            "revisitedOrigins": 297,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 325,
+            "cursorWrites": 0,
+            "pursuitWrites": 22,
+            "pursuitConsumes": 15
+          },
+          "governor": {
+            "loads": 235,
+            "stores": 82,
+            "historyWrites": 30,
+            "revisitedOrigins": 8,
+            "peakUsedCells": 13,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 9,
+            "cursorWrites": 42,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    },
+    {
+      "a": "empire",
+      "b": "champion-2",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 65,
+          "awake": 60,
+          "energy": 66035
+        },
+        {
+          "count": 5,
+          "awake": 5,
+          "energy": 12911
+        }
+      ],
+      "energyIntegral": [
+        216949524,
+        102608132
+      ],
+      "meanEnergy": [
+        36158.254,
+        17101.355333333333
+      ],
+      "metrics": {
+        "spawns": 75,
+        "kills": 7,
+        "moves": 9910,
+        "harvested": 339430,
+        "transferred": 25240,
+        "stolen": 108044,
+        "fees": 249527,
+        "spawnOverhead": 6402
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 33,
+            "spawned": 32,
+            "harvested": 46983,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 120,
+            "moveAttempts": 216
+          },
+          "worker": {
+            "born": 24,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 59728,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 6965,
+            "marks": 0,
+            "moves": 1502,
+            "moveAttempts": 2669
+          },
+          "scout": {
+            "born": 28,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 89249,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 5330,
+            "moves": 5710,
+            "moveAttempts": 6349
+          },
+          "legionary": {
+            "born": 12,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 32760,
+            "stolen": 57099,
+            "enemyStolen": 57099,
+            "enemyKills": 6,
+            "deposited": 11050,
+            "marks": 0,
+            "moves": 820,
+            "moveAttempts": 1161
+          },
+          "governor": {
+            "born": 1,
+            "spawnAttempts": 33,
+            "spawned": 33,
+            "harvested": 48405,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 141,
+            "moveAttempts": 210
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 10,
+            "spawned": 10,
+            "harvested": 26460,
+            "stolen": 39026,
+            "enemyStolen": 39026,
+            "enemyKills": 1,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 177,
+            "moveAttempts": 235
+          },
+          "worker": {
+            "born": 10,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 35845,
+            "stolen": 11919,
+            "enemyStolen": 11919,
+            "enemyKills": 0,
+            "deposited": 7225,
+            "marks": 0,
+            "moves": 1440,
+            "moveAttempts": 2478
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> governor": 1,
+          "queen -> scout": 15,
+          "governor -> scout": 13,
+          "queen -> worker": 11,
+          "governor -> worker": 13,
+          "queen -> legionary": 5,
+          "governor -> legionary": 7
+        },
+        {
+          "queen -> worker": 10
+        }
+      ],
+      "peaks": [
+        61,
+        9
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 22,
+          "scout": 27,
+          "legionary": 11,
+          "governor": 1
+        },
+        {
+          "queen": 1,
+          "worker": 8
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3127
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 2586
+              },
+              "scout": {
+                "living": 3,
+                "active": 3,
+                "energy": 1826
+              },
+              "legionary": {
+                "living": 1,
+                "active": 1,
+                "energy": 2223
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 3353
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5955
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 6909
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4568
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 1940
+              },
+              "scout": {
+                "living": 3,
+                "active": 3,
+                "energy": 2097
+              },
+              "legionary": {
+                "living": 1,
+                "active": 1,
+                "energy": 1740
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 3169
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4002
+              },
+              "worker": {
+                "living": 5,
+                "active": 5,
+                "energy": 11836
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3049
+              },
+              "worker": {
+                "living": 9,
+                "active": 7,
+                "energy": 7685
+              },
+              "scout": {
+                "living": 11,
+                "active": 11,
+                "energy": 7510
+              },
+              "legionary": {
+                "living": 5,
+                "active": 5,
+                "energy": 10872
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2384
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4433
+              },
+              "worker": {
+                "living": 6,
+                "active": 6,
+                "energy": 13309
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3284
+              },
+              "worker": {
+                "living": 17,
+                "active": 15,
+                "energy": 15117
+              },
+              "scout": {
+                "living": 18,
+                "active": 18,
+                "energy": 12494
+              },
+              "legionary": {
+                "living": 9,
+                "active": 9,
+                "energy": 21126
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2715
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4521
+              },
+              "worker": {
+                "living": 8,
+                "active": 8,
+                "energy": 18191
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4708
+              },
+              "worker": {
+                "living": 22,
+                "active": 20,
+                "energy": 20714
+              },
+              "scout": {
+                "living": 26,
+                "active": 26,
+                "energy": 17576
+              },
+              "legionary": {
+                "living": 10,
+                "active": 10,
+                "energy": 20897
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2270
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 6535
+              },
+              "worker": {
+                "living": 6,
+                "active": 6,
+                "energy": 13974
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5846
+              },
+              "worker": {
+                "living": 24,
+                "active": 20,
+                "energy": 18277
+              },
+              "scout": {
+                "living": 28,
+                "active": 27,
+                "energy": 17370
+              },
+              "legionary": {
+                "living": 11,
+                "active": 11,
+                "energy": 22932
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1610
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5444
+              },
+              "worker": {
+                "living": 4,
+                "active": 4,
+                "energy": 7467
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 216,
+            "stores": 117,
+            "historyWrites": 53,
+            "revisitedOrigins": 30,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 31,
+            "cursorWrites": 33,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 957,
+            "stores": 1082,
+            "historyWrites": 674,
+            "revisitedOrigins": 370,
+            "peakUsedCells": 18,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 408,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 323,
+            "stores": 322,
+            "historyWrites": 207,
+            "revisitedOrigins": 91,
+            "peakUsedCells": 11,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 115,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 689,
+            "stores": 559,
+            "historyWrites": 339,
+            "revisitedOrigins": 161,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 179,
+            "cursorWrites": 0,
+            "pursuitWrites": 34,
+            "pursuitConsumes": 7
+          },
+          "governor": {
+            "loads": 247,
+            "stores": 108,
+            "historyWrites": 52,
+            "revisitedOrigins": 21,
+            "peakUsedCells": 15,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 22,
+            "cursorWrites": 33,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    },
+    {
+      "a": "champion-2",
+      "b": "empire",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 4,
+          "awake": 3,
+          "energy": 5903
+        },
+        {
+          "count": 72,
+          "awake": 71,
+          "energy": 78372
+        }
+      ],
+      "energyIntegral": [
+        59238379,
+        264069117
+      ],
+      "meanEnergy": [
+        9873.063166666667,
+        44011.5195
+      ],
+      "metrics": {
+        "spawns": 76,
+        "kills": 2,
+        "moves": 11015,
+        "harvested": 367331,
+        "transferred": 19110,
+        "stolen": 13401,
+        "fees": 279538,
+        "spawnOverhead": 6798
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 4,
+            "spawned": 4,
+            "harvested": 7743,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 166,
+            "moveAttempts": 231
+          },
+          "worker": {
+            "born": 4,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 24302,
+            "stolen": 6268,
+            "enemyStolen": 6268,
+            "enemyKills": 1,
+            "deposited": 4980,
+            "marks": 0,
+            "moves": 888,
+            "moveAttempts": 1394
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 32,
+            "spawned": 27,
+            "harvested": 39898,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 144,
+            "moveAttempts": 236
+          },
+          "worker": {
+            "born": 26,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 76885,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 9030,
+            "marks": 0,
+            "moves": 1773,
+            "moveAttempts": 2807
+          },
+          "scout": {
+            "born": 31,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 113341,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 6512,
+            "moves": 6983,
+            "moveAttempts": 8041
+          },
+          "legionary": {
+            "born": 13,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 40304,
+            "stolen": 7133,
+            "enemyStolen": 7133,
+            "enemyKills": 1,
+            "deposited": 5100,
+            "marks": 0,
+            "moves": 889,
+            "moveAttempts": 1444
+          },
+          "governor": {
+            "born": 2,
+            "spawnAttempts": 49,
+            "spawned": 45,
+            "harvested": 64858,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 172,
+            "moveAttempts": 234
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> worker": 4
+        },
+        {
+          "queen -> governor": 2,
+          "queen -> scout": 13,
+          "governor -> scout": 18,
+          "governor -> legionary": 9,
+          "queen -> legionary": 4,
+          "governor -> worker": 18,
+          "queen -> worker": 8
+        }
+      ],
+      "peaks": [
+        5,
+        71
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 4
+        },
+        {
+          "queen": 1,
+          "worker": 25,
+          "scout": 31,
+          "legionary": 12,
+          "governor": 2
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4352
+              },
+              "worker": {
+                "living": 4,
+                "active": 4,
+                "energy": 8817
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2912
+              },
+              "worker": {
+                "living": 2,
+                "active": 2,
+                "energy": 1984
+              },
+              "scout": {
+                "living": 4,
+                "active": 4,
+                "energy": 2787
+              },
+              "legionary": {
+                "living": 2,
+                "active": 2,
+                "energy": 4612
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1947
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3571
+              },
+              "worker": {
+                "living": 4,
+                "active": 4,
+                "energy": 9129
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3991
+              },
+              "worker": {
+                "living": 7,
+                "active": 7,
+                "energy": 7491
+              },
+              "scout": {
+                "living": 9,
+                "active": 9,
+                "energy": 6159
+              },
+              "legionary": {
+                "living": 4,
+                "active": 4,
+                "energy": 9359
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2443
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2485
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 6789
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3724
+              },
+              "worker": {
+                "living": 11,
+                "active": 11,
+                "energy": 12137
+              },
+              "scout": {
+                "living": 15,
+                "active": 15,
+                "energy": 10302
+              },
+              "legionary": {
+                "living": 6,
+                "active": 6,
+                "energy": 14118
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1334
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1397
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 6602
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4419
+              },
+              "worker": {
+                "living": 15,
+                "active": 15,
+                "energy": 16631
+              },
+              "scout": {
+                "living": 20,
+                "active": 20,
+                "energy": 13823
+              },
+              "legionary": {
+                "living": 9,
+                "active": 9,
+                "energy": 19789
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 3023
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 311
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 7165
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3218
+              },
+              "worker": {
+                "living": 22,
+                "active": 22,
+                "energy": 22657
+              },
+              "scout": {
+                "living": 28,
+                "active": 28,
+                "energy": 18877
+              },
+              "legionary": {
+                "living": 11,
+                "active": 11,
+                "energy": 25996
+              },
+              "governor": {
+                "living": 2,
+                "active": 2,
+                "energy": 4831
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 0,
+                "energy": 0
+              },
+              "worker": {
+                "living": 3,
+                "active": 3,
+                "energy": 5903
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2401
+              },
+              "worker": {
+                "living": 26,
+                "active": 25,
+                "energy": 23767
+              },
+              "scout": {
+                "living": 31,
+                "active": 31,
+                "energy": 20595
+              },
+              "legionary": {
+                "living": 12,
+                "active": 12,
+                "energy": 25849
+              },
+              "governor": {
+                "living": 2,
+                "active": 2,
+                "energy": 5760
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 211,
+            "stores": 114,
+            "historyWrites": 58,
+            "revisitedOrigins": 23,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 24,
+            "cursorWrites": 32,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 955,
+            "stores": 1097,
+            "historyWrites": 676,
+            "revisitedOrigins": 387,
+            "peakUsedCells": 17,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 421,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 482,
+            "stores": 472,
+            "historyWrites": 309,
+            "revisitedOrigins": 135,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 163,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 1033,
+            "stores": 831,
+            "historyWrites": 531,
+            "revisitedOrigins": 278,
+            "peakUsedCells": 15,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 290,
+            "cursorWrites": 0,
+            "pursuitWrites": 8,
+            "pursuitConsumes": 2
+          },
+          "governor": {
+            "loads": 288,
+            "stores": 114,
+            "historyWrites": 45,
+            "revisitedOrigins": 16,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 18,
+            "cursorWrites": 49,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    },
+    {
+      "a": "empire",
+      "b": "champion-3",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 75,
+          "awake": 65,
+          "energy": 76880
+        },
+        {
+          "count": 8,
+          "awake": 3,
+          "energy": 2010
+        }
+      ],
+      "energyIntegral": [
+        243069380,
+        59367751
+      ],
+      "meanEnergy": [
+        40511.56333333333,
+        9894.625166666667
+      ],
+      "metrics": {
+        "spawns": 88,
+        "kills": 7,
+        "moves": 12313,
+        "harvested": 369980,
+        "transferred": 17230,
+        "stolen": 3672,
+        "fees": 288928,
+        "spawnOverhead": 6892
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 40,
+            "spawned": 33,
+            "harvested": 48851,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 142,
+            "moveAttempts": 226
+          },
+          "worker": {
+            "born": 29,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 61947,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 7880,
+            "marks": 0,
+            "moves": 1642,
+            "moveAttempts": 3002
+          },
+          "scout": {
+            "born": 31,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 93431,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 5169,
+            "moves": 5774,
+            "moveAttempts": 6875
+          },
+          "legionary": {
+            "born": 13,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 46344,
+            "stolen": 3672,
+            "enemyStolen": 3672,
+            "enemyKills": 7,
+            "deposited": 9350,
+            "marks": 0,
+            "moves": 976,
+            "moveAttempts": 1386
+          },
+          "governor": {
+            "born": 1,
+            "spawnAttempts": 41,
+            "spawned": 41,
+            "harvested": 58596,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 155,
+            "moveAttempts": 193
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 14,
+            "spawned": 14,
+            "harvested": 13227,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 188,
+            "moveAttempts": 259
+          },
+          "worker": {
+            "born": 14,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 47584,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 3436,
+            "moveAttempts": 6188
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> governor": 1,
+          "queen -> scout": 14,
+          "governor -> scout": 17,
+          "queen -> worker": 13,
+          "governor -> worker": 16,
+          "governor -> legionary": 8,
+          "queen -> legionary": 5
+        },
+        {
+          "queen -> worker": 14
+        }
+      ],
+      "peaks": [
+        65,
+        15
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 21,
+          "scout": 29,
+          "legionary": 13,
+          "governor": 1
+        },
+        {
+          "queen": 1,
+          "worker": 14
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3525
+              },
+              "worker": {
+                "living": 5,
+                "active": 5,
+                "energy": 5456
+              },
+              "scout": {
+                "living": 4,
+                "active": 4,
+                "energy": 2761
+              },
+              "legionary": {
+                "living": 2,
+                "active": 2,
+                "energy": 4161
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2723
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5118
+              },
+              "worker": {
+                "living": 6,
+                "active": 6,
+                "energy": 5076
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3367
+              },
+              "worker": {
+                "living": 9,
+                "active": 9,
+                "energy": 7567
+              },
+              "scout": {
+                "living": 10,
+                "active": 10,
+                "energy": 6174
+              },
+              "legionary": {
+                "living": 4,
+                "active": 4,
+                "energy": 9245
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2427
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5481
+              },
+              "worker": {
+                "living": 7,
+                "active": 7,
+                "energy": 4650
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3586
+              },
+              "worker": {
+                "living": 12,
+                "active": 10,
+                "energy": 10192
+              },
+              "scout": {
+                "living": 11,
+                "active": 10,
+                "energy": 6496
+              },
+              "legionary": {
+                "living": 6,
+                "active": 6,
+                "energy": 14336
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 967
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4347
+              },
+              "worker": {
+                "living": 11,
+                "active": 11,
+                "energy": 7534
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3225
+              },
+              "worker": {
+                "living": 19,
+                "active": 16,
+                "energy": 14928
+              },
+              "scout": {
+                "living": 19,
+                "active": 17,
+                "energy": 11683
+              },
+              "legionary": {
+                "living": 9,
+                "active": 9,
+                "energy": 21244
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2705
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4337
+              },
+              "worker": {
+                "living": 13,
+                "active": 11,
+                "energy": 7382
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5073
+              },
+              "worker": {
+                "living": 23,
+                "active": 18,
+                "energy": 15868
+              },
+              "scout": {
+                "living": 24,
+                "active": 22,
+                "energy": 14949
+              },
+              "legionary": {
+                "living": 11,
+                "active": 11,
+                "energy": 25611
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2260
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3251
+              },
+              "worker": {
+                "living": 10,
+                "active": 7,
+                "energy": 4818
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5620
+              },
+              "worker": {
+                "living": 29,
+                "active": 21,
+                "energy": 18801
+              },
+              "scout": {
+                "living": 31,
+                "active": 29,
+                "energy": 19615
+              },
+              "legionary": {
+                "living": 13,
+                "active": 13,
+                "energy": 30281
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2563
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1398
+              },
+              "worker": {
+                "living": 7,
+                "active": 2,
+                "energy": 612
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 224,
+            "stores": 124,
+            "historyWrites": 59,
+            "revisitedOrigins": 24,
+            "peakUsedCells": 15,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 25,
+            "cursorWrites": 40,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 1165,
+            "stores": 1322,
+            "historyWrites": 821,
+            "revisitedOrigins": 446,
+            "peakUsedCells": 17,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 501,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 546,
+            "stores": 513,
+            "historyWrites": 344,
+            "revisitedOrigins": 143,
+            "peakUsedCells": 16,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 169,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 762,
+            "stores": 665,
+            "historyWrites": 402,
+            "revisitedOrigins": 217,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 240,
+            "cursorWrites": 0,
+            "pursuitWrites": 13,
+            "pursuitConsumes": 10
+          },
+          "governor": {
+            "loads": 242,
+            "stores": 92,
+            "historyWrites": 40,
+            "revisitedOrigins": 9,
+            "peakUsedCells": 16,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 10,
+            "cursorWrites": 41,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    },
+    {
+      "a": "champion-3",
+      "b": "empire",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 10,
+          "awake": 9,
+          "energy": 11873
+        },
+        {
+          "count": 73,
+          "awake": 71,
+          "energy": 75787
+        }
+      ],
+      "energyIntegral": [
+        56141072,
+        283733678
+      ],
+      "meanEnergy": [
+        9356.845333333333,
+        47288.94633333333
+      ],
+      "metrics": {
+        "spawns": 90,
+        "kills": 9,
+        "moves": 13806,
+        "harvested": 418272,
+        "transferred": 25710,
+        "stolen": 10928,
+        "fees": 321479,
+        "spawnOverhead": 6883
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 16,
+            "spawned": 16,
+            "harvested": 18157,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 184,
+            "moveAttempts": 255
+          },
+          "worker": {
+            "born": 16,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 43218,
+            "stolen": 5207,
+            "enemyStolen": 5207,
+            "enemyKills": 2,
+            "deposited": 8320,
+            "marks": 0,
+            "moves": 2430,
+            "moveAttempts": 4038
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 39,
+            "spawned": 35,
+            "harvested": 47985,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 137,
+            "moveAttempts": 184
+          },
+          "worker": {
+            "born": 28,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 88056,
+            "stolen": 12,
+            "enemyStolen": 12,
+            "enemyKills": 0,
+            "deposited": 9740,
+            "marks": 0,
+            "moves": 2253,
+            "moveAttempts": 3425
+          },
+          "scout": {
+            "born": 32,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 121186,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 7127,
+            "moves": 7632,
+            "moveAttempts": 8640
+          },
+          "legionary": {
+            "born": 13,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 43969,
+            "stolen": 5709,
+            "enemyStolen": 5709,
+            "enemyKills": 7,
+            "deposited": 7650,
+            "marks": 0,
+            "moves": 1023,
+            "moveAttempts": 1567
+          },
+          "governor": {
+            "born": 1,
+            "spawnAttempts": 42,
+            "spawned": 39,
+            "harvested": 55701,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 147,
+            "moveAttempts": 210
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> worker": 16
+        },
+        {
+          "queen -> governor": 1,
+          "queen -> scout": 17,
+          "governor -> scout": 15,
+          "governor -> legionary": 8,
+          "queen -> legionary": 5,
+          "governor -> worker": 16,
+          "queen -> worker": 12
+        }
+      ],
+      "peaks": [
+        10,
+        71
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 9
+        },
+        {
+          "queen": 1,
+          "worker": 27,
+          "scout": 32,
+          "legionary": 11,
+          "governor": 1
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5321
+              },
+              "worker": {
+                "living": 7,
+                "active": 7,
+                "energy": 5714
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3896
+              },
+              "worker": {
+                "living": 2,
+                "active": 2,
+                "energy": 2299
+              },
+              "scout": {
+                "living": 5,
+                "active": 5,
+                "energy": 3480
+              },
+              "legionary": {
+                "living": 2,
+                "active": 2,
+                "energy": 4499
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1844
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4448
+              },
+              "worker": {
+                "living": 8,
+                "active": 7,
+                "energy": 5707
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4590
+              },
+              "worker": {
+                "living": 8,
+                "active": 8,
+                "energy": 8363
+              },
+              "scout": {
+                "living": 10,
+                "active": 10,
+                "energy": 6596
+              },
+              "legionary": {
+                "living": 5,
+                "active": 5,
+                "energy": 11233
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2916
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3792
+              },
+              "worker": {
+                "living": 6,
+                "active": 5,
+                "energy": 3587
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3686
+              },
+              "worker": {
+                "living": 14,
+                "active": 14,
+                "energy": 15850
+              },
+              "scout": {
+                "living": 17,
+                "active": 17,
+                "energy": 11790
+              },
+              "legionary": {
+                "living": 7,
+                "active": 7,
+                "energy": 14913
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1591
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3622
+              },
+              "worker": {
+                "living": 5,
+                "active": 4,
+                "energy": 3359
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4160
+              },
+              "worker": {
+                "living": 21,
+                "active": 21,
+                "energy": 22940
+              },
+              "scout": {
+                "living": 23,
+                "active": 23,
+                "energy": 15712
+              },
+              "legionary": {
+                "living": 9,
+                "active": 9,
+                "energy": 20939
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2186
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5341
+              },
+              "worker": {
+                "living": 3,
+                "active": 2,
+                "energy": 1695
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4118
+              },
+              "worker": {
+                "living": 25,
+                "active": 25,
+                "energy": 25524
+              },
+              "scout": {
+                "living": 29,
+                "active": 29,
+                "energy": 19667
+              },
+              "legionary": {
+                "living": 10,
+                "active": 10,
+                "energy": 22234
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2082
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5309
+              },
+              "worker": {
+                "living": 9,
+                "active": 8,
+                "energy": 6564
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3670
+              },
+              "worker": {
+                "living": 28,
+                "active": 27,
+                "energy": 25938
+              },
+              "scout": {
+                "living": 32,
+                "active": 31,
+                "energy": 20370
+              },
+              "legionary": {
+                "living": 11,
+                "active": 11,
+                "energy": 24535
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1274
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 234,
+            "stores": 81,
+            "historyWrites": 33,
+            "revisitedOrigins": 8,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 9,
+            "cursorWrites": 39,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 1228,
+            "stores": 1341,
+            "historyWrites": 849,
+            "revisitedOrigins": 448,
+            "peakUsedCells": 17,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 492,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 465,
+            "stores": 478,
+            "historyWrites": 304,
+            "revisitedOrigins": 143,
+            "peakUsedCells": 12,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 174,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 1031,
+            "stores": 801,
+            "historyWrites": 513,
+            "revisitedOrigins": 250,
+            "peakUsedCells": 15,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 270,
+            "cursorWrites": 0,
+            "pursuitWrites": 10,
+            "pursuitConsumes": 8
+          },
+          "governor": {
+            "loads": 233,
+            "stores": 106,
+            "historyWrites": 46,
+            "revisitedOrigins": 16,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 17,
+            "cursorWrites": 42,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    },
+    {
+      "a": "empire",
+      "b": "federation",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 53,
+          "awake": 33,
+          "energy": 37452
+        },
+        {
+          "count": 68,
+          "awake": 60,
+          "energy": 57671
+        }
+      ],
+      "energyIntegral": [
+        174497899,
+        290998945
+      ],
+      "meanEnergy": [
+        29082.983166666665,
+        48499.824166666665
+      ],
+      "metrics": {
+        "spawns": 136,
+        "kills": 17,
+        "moves": 19110,
+        "harvested": 600507,
+        "transferred": 57397,
+        "stolen": 29410,
+        "fees": 467546,
+        "spawnOverhead": 8499
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 35,
+            "spawned": 34,
+            "harvested": 49219,
+            "stolen": 1082,
+            "enemyStolen": 1082,
+            "enemyKills": 1,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 150,
+            "moveAttempts": 228
+          },
+          "worker": {
+            "born": 20,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 35270,
+            "stolen": 791,
+            "enemyStolen": 791,
+            "enemyKills": 1,
+            "deposited": 3843,
+            "marks": 0,
+            "moves": 1080,
+            "moveAttempts": 2196
+          },
+          "scout": {
+            "born": 24,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 71452,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 3634,
+            "moves": 4370,
+            "moveAttempts": 5780
+          },
+          "legionary": {
+            "born": 11,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 46121,
+            "stolen": 17385,
+            "enemyStolen": 17385,
+            "enemyKills": 11,
+            "deposited": 33150,
+            "marks": 0,
+            "moves": 775,
+            "moveAttempts": 1104
+          },
+          "governor": {
+            "born": 1,
+            "spawnAttempts": 22,
+            "spawned": 22,
+            "harvested": 30334,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 129,
+            "moveAttempts": 247
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 31,
+            "spawned": 30,
+            "harvested": 39352,
+            "stolen": 1908,
+            "enemyStolen": 1908,
+            "enemyKills": 1,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 198,
+            "moveAttempts": 286
+          },
+          "worker": {
+            "born": 33,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 102277,
+            "stolen": 1591,
+            "enemyStolen": 1591,
+            "enemyKills": 2,
+            "deposited": 15375,
+            "marks": 0,
+            "moves": 3290,
+            "moveAttempts": 4737
+          },
+          "scout": {
+            "born": 28,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 104293,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 6154,
+            "moves": 6885,
+            "moveAttempts": 7611
+          },
+          "defender": {
+            "born": 18,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 52637,
+            "stolen": 6653,
+            "enemyStolen": 6653,
+            "enemyKills": 1,
+            "deposited": 5029,
+            "marks": 0,
+            "moves": 2029,
+            "moveAttempts": 2772
+          },
+          "sub-queen": {
+            "born": 1,
+            "spawnAttempts": 53,
+            "spawned": 50,
+            "harvested": 69552,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 204,
+            "moveAttempts": 246
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> governor": 1,
+          "queen -> scout": 15,
+          "governor -> scout": 9,
+          "queen -> worker": 11,
+          "governor -> worker": 9,
+          "governor -> legionary": 4,
+          "queen -> legionary": 7
+        },
+        {
+          "queen -> sub-queen": 1,
+          "queen -> scout": 15,
+          "sub-queen -> scout": 13,
+          "sub-queen -> defender": 13,
+          "queen -> defender": 5,
+          "sub-queen -> worker": 24,
+          "queen -> worker": 9
+        }
+      ],
+      "peaks": [
+        36,
+        67
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 12,
+          "scout": 17,
+          "legionary": 8,
+          "governor": 1
+        },
+        {
+          "queen": 1,
+          "worker": 28,
+          "scout": 23,
+          "defender": 16,
+          "sub-queen": 1
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "defender": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "sub-queen": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2704
+              },
+              "worker": {
+                "living": 5,
+                "active": 5,
+                "energy": 4956
+              },
+              "scout": {
+                "living": 5,
+                "active": 5,
+                "energy": 2983
+              },
+              "legionary": {
+                "living": 2,
+                "active": 2,
+                "energy": 4368
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 3280
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4697
+              },
+              "worker": {
+                "living": 6,
+                "active": 6,
+                "energy": 6379
+              },
+              "scout": {
+                "living": 7,
+                "active": 7,
+                "energy": 4526
+              },
+              "defender": {
+                "living": 3,
+                "active": 3,
+                "energy": 6268
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2036
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2756
+              },
+              "worker": {
+                "living": 7,
+                "active": 6,
+                "energy": 5704
+              },
+              "scout": {
+                "living": 8,
+                "active": 8,
+                "energy": 5015
+              },
+              "legionary": {
+                "living": 3,
+                "active": 3,
+                "energy": 5755
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 3315
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4732
+              },
+              "worker": {
+                "living": 12,
+                "active": 12,
+                "energy": 12229
+              },
+              "scout": {
+                "living": 12,
+                "active": 12,
+                "energy": 7561
+              },
+              "defender": {
+                "living": 7,
+                "active": 7,
+                "energy": 14451
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2249
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2967
+              },
+              "worker": {
+                "living": 12,
+                "active": 10,
+                "energy": 8551
+              },
+              "scout": {
+                "living": 13,
+                "active": 11,
+                "energy": 6938
+              },
+              "legionary": {
+                "living": 6,
+                "active": 6,
+                "energy": 11760
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2076
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3680
+              },
+              "worker": {
+                "living": 18,
+                "active": 17,
+                "energy": 17676
+              },
+              "scout": {
+                "living": 16,
+                "active": 16,
+                "energy": 10326
+              },
+              "defender": {
+                "living": 11,
+                "active": 11,
+                "energy": 21634
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1645
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4277
+              },
+              "worker": {
+                "living": 15,
+                "active": 10,
+                "energy": 8529
+              },
+              "scout": {
+                "living": 18,
+                "active": 16,
+                "energy": 9401
+              },
+              "legionary": {
+                "living": 7,
+                "active": 7,
+                "energy": 14129
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1613
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3891
+              },
+              "worker": {
+                "living": 26,
+                "active": 24,
+                "energy": 24992
+              },
+              "scout": {
+                "living": 23,
+                "active": 22,
+                "energy": 14151
+              },
+              "defender": {
+                "living": 14,
+                "active": 14,
+                "energy": 25272
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2314
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3450
+              },
+              "worker": {
+                "living": 18,
+                "active": 7,
+                "energy": 6836
+              },
+              "scout": {
+                "living": 21,
+                "active": 14,
+                "energy": 9120
+              },
+              "legionary": {
+                "living": 8,
+                "active": 8,
+                "energy": 16491
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 895
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 487
+              },
+              "worker": {
+                "living": 29,
+                "active": 28,
+                "energy": 26213
+              },
+              "scout": {
+                "living": 22,
+                "active": 21,
+                "energy": 13374
+              },
+              "defender": {
+                "living": 15,
+                "active": 15,
+                "energy": 24596
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1410
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3794
+              },
+              "worker": {
+                "living": 18,
+                "active": 7,
+                "energy": 6864
+              },
+              "scout": {
+                "living": 24,
+                "active": 17,
+                "energy": 11473
+              },
+              "legionary": {
+                "living": 9,
+                "active": 8,
+                "energy": 15321
+              },
+              "governor": {
+                "living": 1,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3381
+              },
+              "worker": {
+                "living": 28,
+                "active": 23,
+                "energy": 17139
+              },
+              "scout": {
+                "living": 24,
+                "active": 22,
+                "energy": 14203
+              },
+              "defender": {
+                "living": 14,
+                "active": 13,
+                "energy": 21175
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1773
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 206,
+            "stores": 113,
+            "historyWrites": 54,
+            "revisitedOrigins": 21,
+            "peakUsedCells": 15,
+            "alertWrites": 2,
+            "alertClears": 1,
+            "directionWrites": 22,
+            "cursorWrites": 34,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 817,
+            "stores": 891,
+            "historyWrites": 565,
+            "revisitedOrigins": 287,
+            "peakUsedCells": 17,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 326,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 652,
+            "stores": 668,
+            "historyWrites": 432,
+            "revisitedOrigins": 213,
+            "peakUsedCells": 17,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 236,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 657,
+            "stores": 608,
+            "historyWrites": 328,
+            "revisitedOrigins": 156,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 181,
+            "cursorWrites": 0,
+            "pursuitWrites": 84,
+            "pursuitConsumes": 15
+          },
+          "governor": {
+            "loads": 199,
+            "stores": 126,
+            "historyWrites": 68,
+            "revisitedOrigins": 34,
+            "peakUsedCells": 16,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 35,
+            "cursorWrites": 22,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "defender": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "sub-queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    },
+    {
+      "a": "federation",
+      "b": "empire",
+      "seed": "ant-empire-v1|pilot|map-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 6000,
+      "teams": [
+        {
+          "count": 59,
+          "awake": 49,
+          "energy": 45006
+        },
+        {
+          "count": 46,
+          "awake": 43,
+          "energy": 52905
+        }
+      ],
+      "energyIntegral": [
+        241756403,
+        214937380
+      ],
+      "meanEnergy": [
+        40292.73383333333,
+        35822.89666666667
+      ],
+      "metrics": {
+        "spawns": 125,
+        "kills": 22,
+        "moves": 20013,
+        "harvested": 598778,
+        "transferred": 60440,
+        "stolen": 42699,
+        "fees": 457677,
+        "spawnOverhead": 8450
+      },
+      "classMetrics": [
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 32,
+            "spawned": 32,
+            "harvested": 38986,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 152,
+            "moveAttempts": 296
+          },
+          "worker": {
+            "born": 25,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 74079,
+            "stolen": 4734,
+            "enemyStolen": 4734,
+            "enemyKills": 3,
+            "deposited": 9788,
+            "marks": 0,
+            "moves": 2902,
+            "moveAttempts": 4239
+          },
+          "scout": {
+            "born": 24,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 110777,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 6320,
+            "moves": 7281,
+            "moveAttempts": 8257
+          },
+          "defender": {
+            "born": 12,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 57585,
+            "stolen": 24483,
+            "enemyStolen": 24483,
+            "enemyKills": 14,
+            "deposited": 36750,
+            "marks": 0,
+            "moves": 1356,
+            "moveAttempts": 1780
+          },
+          "sub-queen": {
+            "born": 1,
+            "spawnAttempts": 30,
+            "spawned": 30,
+            "harvested": 42331,
+            "stolen": 1036,
+            "enemyStolen": 1036,
+            "enemyKills": 1,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 237,
+            "moveAttempts": 314
+          }
+        },
+        {
+          "queen": {
+            "born": 1,
+            "spawnAttempts": 35,
+            "spawned": 30,
+            "harvested": 49090,
+            "stolen": 646,
+            "enemyStolen": 646,
+            "enemyKills": 1,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 147,
+            "moveAttempts": 209
+          },
+          "worker": {
+            "born": 22,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 50451,
+            "stolen": 2938,
+            "enemyStolen": 2938,
+            "enemyKills": 2,
+            "deposited": 4552,
+            "marks": 0,
+            "moves": 1254,
+            "moveAttempts": 1890
+          },
+          "scout": {
+            "born": 26,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 88952,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 5334,
+            "moves": 5642,
+            "moveAttempts": 6129
+          },
+          "legionary": {
+            "born": 14,
+            "spawnAttempts": 0,
+            "spawned": 0,
+            "harvested": 38683,
+            "stolen": 8862,
+            "enemyStolen": 8862,
+            "enemyKills": 1,
+            "deposited": 9350,
+            "marks": 0,
+            "moves": 897,
+            "moveAttempts": 1321
+          },
+          "governor": {
+            "born": 1,
+            "spawnAttempts": 34,
+            "spawned": 33,
+            "harvested": 47844,
+            "stolen": 0,
+            "enemyStolen": 0,
+            "enemyKills": 0,
+            "deposited": 0,
+            "marks": 0,
+            "moves": 145,
+            "moveAttempts": 224
+          }
+        }
+      ],
+      "birthRoutes": [
+        {
+          "queen -> sub-queen": 1,
+          "queen -> scout": 16,
+          "sub-queen -> scout": 8,
+          "queen -> worker": 10,
+          "sub-queen -> worker": 15,
+          "queen -> defender": 5,
+          "sub-queen -> defender": 7
+        },
+        {
+          "queen -> governor": 1,
+          "queen -> scout": 13,
+          "governor -> scout": 13,
+          "governor -> legionary": 7,
+          "queen -> legionary": 7,
+          "governor -> worker": 13,
+          "queen -> worker": 9
+        }
+      ],
+      "peaks": [
+        56,
+        47
+      ],
+      "peakByClass": [
+        {
+          "queen": 1,
+          "worker": 21,
+          "scout": 23,
+          "defender": 10,
+          "sub-queen": 1
+        },
+        {
+          "queen": 1,
+          "worker": 15,
+          "scout": 22,
+          "legionary": 11,
+          "governor": 1
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "defender": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "sub-queen": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 8000
+              },
+              "worker": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "scout": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "legionary": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              },
+              "governor": {
+                "living": 0,
+                "active": 0,
+                "energy": 0
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 1000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4892
+              },
+              "worker": {
+                "living": 7,
+                "active": 7,
+                "energy": 7455
+              },
+              "scout": {
+                "living": 6,
+                "active": 6,
+                "energy": 3871
+              },
+              "defender": {
+                "living": 4,
+                "active": 4,
+                "energy": 7941
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1863
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4068
+              },
+              "worker": {
+                "living": 2,
+                "active": 2,
+                "energy": 2293
+              },
+              "scout": {
+                "living": 4,
+                "active": 4,
+                "energy": 2769
+              },
+              "legionary": {
+                "living": 2,
+                "active": 2,
+                "energy": 4070
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1206
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 2000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4068
+              },
+              "worker": {
+                "living": 12,
+                "active": 12,
+                "energy": 12557
+              },
+              "scout": {
+                "living": 11,
+                "active": 11,
+                "energy": 7085
+              },
+              "defender": {
+                "living": 6,
+                "active": 6,
+                "energy": 11227
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2542
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3162
+              },
+              "worker": {
+                "living": 6,
+                "active": 6,
+                "energy": 6581
+              },
+              "scout": {
+                "living": 8,
+                "active": 8,
+                "energy": 5444
+              },
+              "legionary": {
+                "living": 5,
+                "active": 5,
+                "energy": 11843
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2005
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 3000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 4112
+              },
+              "worker": {
+                "living": 17,
+                "active": 16,
+                "energy": 15070
+              },
+              "scout": {
+                "living": 18,
+                "active": 18,
+                "energy": 11557
+              },
+              "defender": {
+                "living": 8,
+                "active": 8,
+                "energy": 14639
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2820
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3831
+              },
+              "worker": {
+                "living": 9,
+                "active": 9,
+                "energy": 9802
+              },
+              "scout": {
+                "living": 13,
+                "active": 13,
+                "energy": 9031
+              },
+              "legionary": {
+                "living": 5,
+                "active": 5,
+                "energy": 11679
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 2787
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 4000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3391
+              },
+              "worker": {
+                "living": 21,
+                "active": 20,
+                "energy": 17050
+              },
+              "scout": {
+                "living": 22,
+                "active": 22,
+                "energy": 13805
+              },
+              "defender": {
+                "living": 10,
+                "active": 9,
+                "energy": 18276
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1526
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5217
+              },
+              "worker": {
+                "living": 12,
+                "active": 12,
+                "energy": 13019
+              },
+              "scout": {
+                "living": 14,
+                "active": 14,
+                "energy": 9720
+              },
+              "legionary": {
+                "living": 8,
+                "active": 8,
+                "energy": 18908
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1830
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 5000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2303
+              },
+              "worker": {
+                "living": 23,
+                "active": 19,
+                "energy": 15038
+              },
+              "scout": {
+                "living": 23,
+                "active": 22,
+                "energy": 13909
+              },
+              "defender": {
+                "living": 11,
+                "active": 10,
+                "energy": 17938
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 1161
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 3488
+              },
+              "worker": {
+                "living": 14,
+                "active": 13,
+                "energy": 12735
+              },
+              "scout": {
+                "living": 23,
+                "active": 22,
+                "energy": 15216
+              },
+              "legionary": {
+                "living": 9,
+                "active": 9,
+                "energy": 21087
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 1240
+              }
+            }
+          ]
+        },
+        {
+          "cycle": 6000,
+          "teams": [
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2968
+              },
+              "worker": {
+                "living": 23,
+                "active": 15,
+                "energy": 8972
+              },
+              "scout": {
+                "living": 23,
+                "active": 22,
+                "energy": 13362
+              },
+              "defender": {
+                "living": 11,
+                "active": 10,
+                "energy": 17421
+              },
+              "sub-queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 2283
+              }
+            },
+            {
+              "queen": {
+                "living": 1,
+                "active": 1,
+                "energy": 5832
+              },
+              "worker": {
+                "living": 12,
+                "active": 10,
+                "energy": 10021
+              },
+              "scout": {
+                "living": 22,
+                "active": 21,
+                "energy": 14399
+              },
+              "legionary": {
+                "living": 10,
+                "active": 10,
+                "energy": 21664
+              },
+              "governor": {
+                "living": 1,
+                "active": 1,
+                "energy": 989
+              }
+            }
+          ]
+        }
+      ],
+      "memoryMetrics": [
+        {
+          "queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "defender": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "sub-queen": {
+            "loads": 0,
+            "stores": 0,
+            "historyWrites": 0,
+            "revisitedOrigins": 0,
+            "peakUsedCells": 0,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 0,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        },
+        {
+          "queen": {
+            "loads": 229,
+            "stores": 101,
+            "historyWrites": 47,
+            "revisitedOrigins": 15,
+            "peakUsedCells": 16,
+            "alertWrites": 3,
+            "alertClears": 2,
+            "directionWrites": 16,
+            "cursorWrites": 33,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "worker": {
+            "loads": 611,
+            "stores": 641,
+            "historyWrites": 412,
+            "revisitedOrigins": 193,
+            "peakUsedCells": 16,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 229,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "scout": {
+            "loads": 254,
+            "stores": 249,
+            "historyWrites": 160,
+            "revisitedOrigins": 66,
+            "peakUsedCells": 10,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 89,
+            "cursorWrites": 0,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          },
+          "legionary": {
+            "loads": 844,
+            "stores": 699,
+            "historyWrites": 435,
+            "revisitedOrigins": 228,
+            "peakUsedCells": 14,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 243,
+            "cursorWrites": 0,
+            "pursuitWrites": 16,
+            "pursuitConsumes": 5
+          },
+          "governor": {
+            "loads": 218,
+            "stores": 107,
+            "historyWrites": 50,
+            "revisitedOrigins": 21,
+            "peakUsedCells": 15,
+            "alertWrites": 0,
+            "alertClears": 0,
+            "directionWrites": 22,
+            "cursorWrites": 34,
+            "pursuitWrites": 0,
+            "pursuitConsumes": 0
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "played": 8,
+    "wins": 0,
+    "draws": 8,
+    "losses": 0,
+    "meanEnergyDiff": 16965.745479166664,
+    "meanFinalEnergyDiff": 39585.875,
+    "meanActive": 54.625,
+    "meanPeakActive": 55.875,
+    "classes": {
+      "queen": {
+        "born": 8,
+        "spawnAttempts": 287,
+        "spawned": 261,
+        "harvested": 381256,
+        "stolen": 1728,
+        "enemyStolen": 1728,
+        "enemyKills": 2,
+        "deposited": 0,
+        "marks": 0,
+        "moves": 1117,
+        "moveAttempts": 1732
+      },
+      "worker": {
+        "born": 192,
+        "spawnAttempts": 0,
+        "spawned": 0,
+        "harvested": 496378,
+        "stolen": 28548,
+        "enemyStolen": 28548,
+        "enemyKills": 6,
+        "deposited": 55946,
+        "marks": 0,
+        "moves": 12479,
+        "moveAttempts": 21055
+      },
+      "scout": {
+        "born": 225,
+        "spawnAttempts": 0,
+        "spawned": 0,
+        "harvested": 770764,
+        "stolen": 0,
+        "enemyStolen": 0,
+        "enemyKills": 0,
+        "deposited": 0,
+        "marks": 43945,
+        "moves": 48054,
+        "moveAttempts": 55419
+      },
+      "legionary": {
+        "born": 98,
+        "spawnAttempts": 0,
+        "spawned": 0,
+        "harvested": 325588,
+        "stolen": 120253,
+        "enemyStolen": 120253,
+        "enemyKills": 49,
+        "deposited": 99450,
+        "marks": 0,
+        "moves": 7098,
+        "moveAttempts": 10723
+      },
+      "governor": {
+        "born": 9,
+        "spawnAttempts": 275,
+        "spawned": 263,
+        "harvested": 376895,
+        "stolen": 0,
+        "enemyStolen": 0,
+        "enemyKills": 0,
+        "deposited": 0,
+        "marks": 0,
+        "moves": 1113,
+        "moveAttempts": 1661
+      }
+    },
+    "routes": {
+      "queen -> governor": 9,
+      "queen -> scout": 120,
+      "governor -> scout": 105,
+      "queen -> worker": 87,
+      "governor -> worker": 105,
+      "governor -> legionary": 53,
+      "queen -> legionary": 45
+    },
+    "pairs": {
+      "champion-1": {
+        "played": 2,
+        "wins": 0,
+        "draws": 2,
+        "losses": 0,
+        "meanFinalEnergyDiff": 32315
+      },
+      "champion-2": {
+        "played": 2,
+        "wins": 0,
+        "draws": 2,
+        "losses": 0,
+        "meanFinalEnergyDiff": 62796.5
+      },
+      "champion-3": {
+        "played": 2,
+        "wins": 0,
+        "draws": 2,
+        "losses": 0,
+        "meanFinalEnergyDiff": 69392
+      },
+      "federation": {
+        "played": 2,
+        "wins": 0,
+        "draws": 2,
+        "losses": 0,
+        "meanFinalEnergyDiff": -6160
+      }
+    },
+    "memory": {
+      "queen": {
+        "loads": 1748,
+        "stores": 865,
+        "historyWrites": 403,
+        "revisitedOrigins": 162,
+        "peakUsedCells": 16,
+        "alertWrites": 5,
+        "alertClears": 3,
+        "directionWrites": 170,
+        "cursorWrites": 284,
+        "pursuitWrites": 0,
+        "pursuitConsumes": 0
+      },
+      "worker": {
+        "loads": 7575,
+        "stores": 8469,
+        "historyWrites": 5298,
+        "revisitedOrigins": 2857,
+        "peakUsedCells": 18,
+        "alertWrites": 0,
+        "alertClears": 0,
+        "directionWrites": 3171,
+        "cursorWrites": 0,
+        "pursuitWrites": 0,
+        "pursuitConsumes": 0
+      },
+      "scout": {
+        "loads": 3606,
+        "stores": 3549,
+        "historyWrites": 2317,
+        "revisitedOrigins": 1027,
+        "peakUsedCells": 17,
+        "alertWrites": 0,
+        "alertClears": 0,
+        "directionWrites": 1232,
+        "cursorWrites": 0,
+        "pursuitWrites": 0,
+        "pursuitConsumes": 0
+      },
+      "legionary": {
+        "loads": 6883,
+        "stores": 5629,
+        "historyWrites": 3475,
+        "revisitedOrigins": 1735,
+        "peakUsedCells": 15,
+        "alertWrites": 0,
+        "alertClears": 0,
+        "directionWrites": 1888,
+        "cursorWrites": 0,
+        "pursuitWrites": 199,
+        "pursuitConsumes": 67
+      },
+      "governor": {
+        "loads": 1772,
+        "stores": 817,
+        "historyWrites": 378,
+        "revisitedOrigins": 146,
+        "peakUsedCells": 16,
+        "alertWrites": 0,
+        "alertClears": 0,
+        "directionWrites": 155,
+        "cursorWrites": 275,
+        "pursuitWrites": 0,
+        "pursuitConsumes": 0
+      }
+    }
+  }
+}

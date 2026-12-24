@@ -1,0 +1,90 @@
+.class scout
+.size 700
+.memory 32
+; Scout: local directional marks plus a 31-bucket private exploration cache.
+    mov 1 -> r7
+    mov TILE_BASE -> r6
+    mov 160 -> r2
+loop:
+    harvest
+    harvest
+    set-g top-left, r2 -> r0
+    goto food0 if r0
+next0:
+    set-g top-right, r2 -> r0
+    goto food1 if r0
+next1:
+    set-g bottom-right, r2 -> r0
+    goto food2 if r0
+next2:
+    set-g bottom-left, r2 -> r0
+    goto food3 if r0
+next3:
+; Private origin history and persistent bearing.
+    position -> r0, r1
+    mov 128 -> r2
+    mul r1, r2 -> r1
+    add r0, r1 -> r1
+    add r1, r7 -> r1
+    mov 31 -> r2
+    mod r1, r2 -> r0
+    load [r0] -> r3
+    store r1 -> [r0]
+    set-e r3, r1 -> r3
+    goto navRandom if r3
+navRemember:
+    mov 31 -> r0
+    load [r0] -> r1
+    goto navDecode if r1
+navRandom:
+    mov 8 -> r1
+    rand r1 -> r1
+    mov 4 -> r2
+    set-ge r1, r2 -> r2
+    add r1, r2 -> r1
+navSave:
+    add r1, r7 -> r1
+    mov 31 -> r0
+    store r1 -> [r0]
+navDecode:
+    sub r1, r7 -> r1
+    mov 160 -> r2
+    mov 0 -> r3
+    move r1
+    harvest
+    move r1
+    harvest
+    move r1
+    harvest
+    move r1
+    harvest
+    move r1
+    goto loop if r7
+food0:
+    mod top-left, r6 -> r0
+    goto next0 if r0
+    mov 100 -> r0
+    mark r0
+    move top-left
+    goto loop if r7
+food1:
+    mod top-right, r6 -> r0
+    goto next1 if r0
+    mov 102 -> r0
+    mark r0
+    move top-right
+    goto loop if r7
+food2:
+    mod bottom-right, r6 -> r0
+    goto next2 if r0
+    mov 108 -> r0
+    mark r0
+    move bottom-right
+    goto loop if r7
+food3:
+    mod bottom-left, r6 -> r0
+    goto next3 if r0
+    mov 106 -> r0
+    mark r0
+    move bottom-left
+    goto loop if r7

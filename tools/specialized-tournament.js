@@ -34,7 +34,7 @@ function snapshot(s){
  for(const a of s.ants.values()){const t=teams[a.team][a.cls.name];t.living++;t.active+=+(a.energy>0);t.energy+=a.energy;}
  return {cycle:s.cycle,teams};
 }
-function run(a,b,seed,config=C.DEFAULT){
+function run(a,b,seed,config=C.SPECIALIZATION){
  const s=new Observed({colonies:[a,b],seed,config}),energyIntegral=[0,0],samples=[snapshot(s)];
  while(!s.result){
   s.tick();
@@ -51,7 +51,7 @@ function run(a,b,seed,config=C.DEFAULT){
 function schedule(challenger,opponents,maps,phase){
  return opponents.flatMap(o=>Array.from({length:maps},(_,i)=>{const seed='ant-specialization-v1|'+phase+'|map-'+i;return [{a:challenger.id,b:o.id,seed},{a:o.id,b:challenger.id,seed}];}).flat());
 }
-async function execute(entrants,jobs,workers,config=C.DEFAULT){
+async function execute(entrants,jobs,workers,config=C.SPECIALIZATION){
  const lookup=Object.fromEntries(entrants.map(c=>[c.id,c])),results=new Array(jobs.length);let next=0,done=0;
  await Promise.all(Array.from({length:Math.min(workers,jobs.length)},()=>new Promise((resolve,reject)=>{
   const w=new Worker(__filename,{workerData:{lookup,config}});let finished=false;
@@ -81,7 +81,7 @@ async function main(){
  if(!['pilot','benchmark','extended'].includes(phase)||!Number.isInteger(workers)||workers<1)throw Error('Usage: node tools/specialized-tournament.js pilot|benchmark|extended [workers]');
  const challenger=P.create(),recal=P.recalibrate(),literal=require('../tournament/optimization/release/champions.json');
  const maps=phase==='pilot'?2:8;
- const config=phase==='extended'?C.validate({limits:{maxCycles:12000}}):C.DEFAULT;
+ const config=phase==='extended'?C.validate({...C.SPECIALIZATION,limits:{...C.SPECIALIZATION.limits,maxCycles:12000}}):C.SPECIALIZATION;
  const fields={config,previousConfig:C.HISTORICAL,challenger,maps,phase};
  for(const [name,opponents] of phase==='pilot'||phase==='extended'?[['recalibrated',recal]]:[['recalibrated',recal],['literal',literal]]){
   console.log(phase,name,maps,'maps per opponent');
@@ -91,6 +91,6 @@ async function main(){
   console.log(JSON.stringify(report.summary,null,2));
  }
 }
-if(!isMainThread){const {lookup,config}=workerData;parentPort.on('message',({index,a,b,seed})=>{try{parentPort.postMessage({index,result:run(lookup[a],lookup[b],seed,config)});}catch(e){parentPort.postMessage({index,error:e.stack});}});}
+if(!isMainThread&&require.main===module){const {lookup,config}=workerData;parentPort.on('message',({index,a,b,seed})=>{try{parentPort.postMessage({index,result:run(lookup[a],lookup[b],seed,config)});}catch(e){parentPort.postMessage({index,error:e.stack});}});}
 else if(require.main===module)main().catch(e=>{console.error(e);process.exit(1)});
-module.exports={run,schedule,execute,summarize};
+module.exports={run,schedule,execute,summarize,Observed,snapshot};

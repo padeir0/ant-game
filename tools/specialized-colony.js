@@ -63,7 +63,7 @@ function brood(name,size,reserve,roles,costs,disperse=false){
  for(const [i,d] of foodDirs.slice(0,2).entries())ins(lines,`attack${i}:`,`attack ${d}`,'goto loop if r7');
  return source(name,size,lines);
 }
-function create(config=C.DEFAULT){
+function create(config=C.SPECIALIZATION){
  const children={worker:worker(),scout:scout(),defender:defender()};
  const cost=src=>C.spawnCost(A.compileClass(src,config),config);
  const costs=Object.fromEntries(Object.entries(children).map(([k,v])=>[k,cost(v)]));
@@ -74,7 +74,7 @@ function create(config=C.DEFAULT){
  const c={id:'federation',name:'Federation',description:'Five-role colony: mobile queens and sub-queens reproduce locally, scouts leave food marks, workers gather/share, defenders fight.',queen:'queen',classes,origin:{type:'specialized',costs,roles:{queen:'sub-queen/scout/worker/defender/worker/scout', 'sub-queen':'scout/worker/defender/worker',worker:'resource gathering, limited sharing and trail use',scout:'fast exploration and local food marks',defender:'attack-first local patrol'}}};
  A.compileColony(c,config);return c;
 }
-function recalibrate(config=C.DEFAULT){
+function recalibrate(config=C.SPECIALIZATION){
  return require('../tournament/optimization/release/champions.json').map(c=>{
   const g=c.origin.genes,w=c.classes.find(f=>f.file==='worker.ant').source,queen=S.queen(g,w,config);
   return {...c,description:c.description+' Hatch threshold recalibrated for cheaper spawn overhead.',classes:c.classes.map(f=>f.file==='queen.ant'?{...f,source:queen}:f),origin:{...c.origin,spawnProfile:{...config.spawn}}};
@@ -82,6 +82,6 @@ function recalibrate(config=C.DEFAULT){
 }
 module.exports={create,recalibrate};
 if(require.main===module){
- const c=create(),cls=A.compileColony(c,C.DEFAULT);
- console.table(Object.values(cls.classes).map(x=>({class:x.name,size:x.size,instructions:x.code.length,cost:C.spawnCost(x,C.DEFAULT),oldCost:C.spawnCost(x,C.HISTORICAL)})));
+ const c=create(),cls=A.compileColony(c,C.SPECIALIZATION);
+ console.table(Object.values(cls.classes).map(x=>({class:x.name,size:x.size,instructions:x.code.length,cost:C.spawnCost(x,C.SPECIALIZATION),oldCost:C.spawnCost(x,C.HISTORICAL)})));
 }

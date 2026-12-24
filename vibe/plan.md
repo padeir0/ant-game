@@ -28,3 +28,6 @@ User authorized shipping the best-found tuned pilot candidates as the three defa
 
 ## Specialized colony and cheaper reproduction (stage 07)
 Changed only the two quadratic spawning coefficients; retained the previous profile for exact archived reproduction. Authored five roles, recalibrated champion hatch thresholds, completed 156 actual engine matches (including the extended diagnostic), embedded Federation as a fourth option. All 49 automated tests passed. See [stage report](07-specialization-report.md) and [strategy and benchmarks](../tournament/specialization/README.md).
+
+## Memory-enabled Empire (stage 08)
+Only memory coefficient reduced to 0.03. Stage 07 profile preserved as SPECIALIZATION. Implemented five memory-using classes and 60 logged games: pilot, mirrored default benchmark, extended diagnostic and cost-matched navigation ablation. Empire is the fifth playable option. All 57 automated tests passed. See [strategy and benchmarks](../tournament/empire/README.md) and [report](08-empire-report.md). Actual browser rendering pending.
