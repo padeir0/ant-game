@@ -2,20 +2,20 @@
 // Assembly emitters for deliberately designed, local-only policies. No mutation RNG.
 const C=require('../src/config.js'),A=require('../src/assembler.js');
 const D=['top-left','top','top-right','right','bottom-right','bottom','bottom-left','left'];
-const ordered=g=>Array.from({length:8},(_,i)=>D[(g.rotation+(g.reverse?-i:i)+16)%8]);
+const ordered=(g,queen=false)=>{const rotation=queen?(g.qRotation??g.rotation):g.rotation,reverse=queen?(g.qReverse??g.reverse):g.reverse;return Array.from({length:8},(_,i)=>D[(rotation+(reverse?-i:i)+16)%8]);};
 const source=(name,size,lines)=>[`.class ${name}`,`.size ${size}`,'.memory 0',...lines].join('\n')+'\n';
 const ins=(lines,...xs)=>lines.push(...xs.map(x=>x.endsWith(':')||x.startsWith(';')?x:'    '+x));
 // Registers: r7=1, r6=8, r5=enemy tag, r4=0, r3=energy threshold,
 // r2=food threshold, r1=scratch/direction/energy, r0=predicate.
 function pre(lines,threshold,foodThreshold){ins(lines,'mov 1 -> r7','mov TILE_BASE -> r6','mov ENEMY -> r5','mov 0 -> r4',`mov ${threshold} -> r3`,`mov ${foodThreshold*8} -> r2`);}
-function threats(lines,dirs,hits,returnTo,drain=0,body=0){
+function threats(lines,dirs,hits,returnTo,drain=0,body=0,trigger=0.75){
  for(const [i,d] of dirs.entries())ins(lines,`mod ${d}, r6 -> r0`,'set-e r0, r5 -> r0',`goto hit${i} if r0`);
  return ()=>{for(const [i,d] of dirs.entries()){
   ins(lines,`hit${i}:`);
   if(drain){
    // Attack can only steal into available body capacity. Cache energy below
    // ourselves only when sufficiently charged, then confirm enemy again.
-   ins(lines,'energy -> r1',`mov ${Math.floor(body*0.75)} -> r0`,'set-l r1, r0 -> r0',`goto strike${i} if r0`,`mov ${drain} -> r1`,'deposit here, r1',
+   ins(lines,'energy -> r1',`mov ${Math.floor(body*trigger)} -> r0`,'set-l r1, r0 -> r0',`goto strike${i} if r0`,`mov ${drain} -> r1`,'deposit here, r1',
     `strike${i}:`,`mod ${d}, r6 -> r0`,'set-ne r0, r5 -> r0',`goto ${returnTo} if r0`);
   }
   ins(lines,`attack ${d}`);
@@ -23,14 +23,20 @@ function threats(lines,dirs,hits,returnTo,drain=0,body=0){
   ins(lines,`goto ${returnTo} if r7`);
  }};
 }
-function movement(lines,dirs,returnTo,burst=1){
+function movement(lines,dirs,returnTo,burst=1,options={}){
  // Check adjacent food without confusing obstacle/occupant tags for energy.
  for(const [i,d] of dirs.entries())ins(lines,`set-g ${d}, r2 -> r0`,`goto food${i} if r0`,`next${i}:`);
- ins(lines,'mov 9 -> r1','rand r1 -> r1','move r1');
+ if(options.randomHere===false){
+  ins(lines,'mov 8 -> r1','rand r1 -> r1','mov 4 -> r0','set-ge r1, r0 -> r0','add r1, r0 -> r1','move r1');
+ }else ins(lines,'mov 9 -> r1','rand r1 -> r1','move r1');
  // A random-bearing burst expands territory more quickly than independent
  // one-tile random steps. Harvest during a burst; return to the main policy
  // immediately if the current tile still holds food.
- for(let i=1;i<burst;i++)ins(lines,'harvest','set-g here, r7 -> r0',`goto ${returnTo} if r0`,'move r1');
+ for(let i=1;i<burst;i++){
+  for(let j=0;j<(options.burstHarvest??1);j++)ins(lines,'harvest');
+  if(options.burstStop!==false)ins(lines,'set-g here, r7 -> r0',`goto ${returnTo} if r0`);
+  ins(lines,'move r1');
+ }
  ins(lines,`goto ${returnTo} if r7`);
  for(const [i,d] of dirs.entries())ins(lines,`food${i}:`,`mod ${d}, r6 -> r0`,'set-ne r0, r4 -> r0',`goto next${i} if r0`,`move ${d}`,`goto ${returnTo} if r7`);
 }
@@ -48,32 +54,32 @@ function worker(g){
  const order=ordered(g);ins(lines,'loop:');
  // A low-cost harvest occurs before threat checks, as in the original family.
  if(!g.attackFirst)for(let i=0;i<g.harvest;i++)ins(lines,'harvest');
- const hits=threats(lines,order.slice(0,g.threat),g.hits,'loop',g.drain,g.size);
+ const hits=threats(lines,order.slice(0,g.threat),g.hits,'loop',g.drain,g.size,g.drainTrigger);
  if(g.attackFirst)for(let i=0;i<g.harvest;i++)ins(lines,'harvest');
  if(g.share){
   // Transfer only above the fill threshold. A local friend may be hungry or
   // comatose; the tile tag does not reveal its internal energy.
   ins(lines,'energy -> r1','set-l r1, r3 -> r0','goto feedDone if r0');
-  for(const [i,d] of order.slice(0,2).entries()){
+  for(const [i,d] of order.slice(0,g.shareChecks??2).entries()){
    ins(lines,`mod ${d}, r6 -> r0`,'set-ne r0, r7 -> r0',`goto feedNext${i} if r0`,`mov ${g.share} -> r1`,`deposit ${d}, r1`,'goto feedDone if r7',`feedNext${i}:`);
   }
   ins(lines,'feedDone:');
  }
  if(g.stay){ins(lines,'energy -> r1','set-ge r1, r3 -> r0','goto seek if r0','set-g here, r7 -> r0','goto loop if r0');}
- ins(lines,'seek:');if(g.pursuit)pursue(lines,g);movement(lines,order.slice(0,g.food),'loop',g.burst);hits();
+ ins(lines,'seek:');if(g.pursuit)pursue(lines,g);movement(lines,order.slice(0,g.food),'loop',g.burst,{randomHere:g.randomHere,burstHarvest:g.burstHarvest,burstStop:g.burstStop});hits();
  return source('worker',g.size,lines);
 }
 function queen(g,child){
  const lines=['; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.'];
  const cost=C.spawnCost(A.compileClass(child,C.DEFAULT),C.DEFAULT);
  pre(lines,cost+g.reserve,g.qFoodMin);
- const order=ordered(g);ins(lines,'loop:');
+ const order=ordered(g,true);ins(lines,'loop:');
  for(let i=0;i<g.queenHarvest;i++)ins(lines,'harvest');
- const hits=threats(lines,order.slice(0,g.qThreat),g.qHits,'loop',g.qDrain,8000);
+ const hits=threats(lines,order.slice(0,g.qThreat),g.qHits,'loop',g.qDrain,8000,g.qDrainTrigger);
  ins(lines,'energy -> r1','set-ge r1, r3 -> r0','goto birth if r0');
  // If the queen could still absorb useful food, stay; otherwise explore.
  if(g.qStay)ins(lines,'set-g here, r7 -> r0','goto loop if r0');
- ins(lines,'seek:');movement(lines,order.slice(0,g.qFood),'loop',g.qBurst);
+ ins(lines,'seek:');movement(lines,order.slice(0,g.qFood),'loop',g.qBurst,{randomHere:g.qRandomHere,burstHarvest:g.qBurstHarvest,burstStop:g.qBurstStop});
  ins(lines,'birth:');
  const after=g.qMobile?'seek':'loop';
  if(g.birthChecks){
@@ -85,7 +91,9 @@ function queen(g,child){
   }
   ins(lines,'goto seek if r7');
  }else{
-  ins(lines,'mov 9 -> r1','rand r1 -> r1','spawn worker, r1',`goto ${after} if r7`);
+  if(g.birthHere===false)ins(lines,'mov 8 -> r1','rand r1 -> r1','mov 4 -> r0','set-ge r1, r0 -> r0','add r1, r0 -> r1');
+  else ins(lines,'mov 9 -> r1','rand r1 -> r1');
+  ins(lines,'spawn worker, r1',`goto ${after} if r7`);
  }
  hits();return source('queen',8000,lines);
 }

@@ -4,6 +4,7 @@
   "private": true,
   "description": "Self-contained programmable ant colony simulation",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "optimize": "node tools/optimize-champions.js"
   }
 }
