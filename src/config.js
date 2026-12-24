@@ -24,14 +24,14 @@
     return o;
   };
   const DEFAULT = freeze({
-    world: { width:48, height:32, obstacleScale:8, resourceScale:5.5, obstacleThreshold:0.14,
-      resourceThreshold:0.025, resourceMin:90, resourceMax:900, resourceDistance:4, queenDistance:18, retries:24 },
+    world: { width:64, height:64, obstacleScale:5.5, resourceScale:4, obstacleThreshold:0.18,
+      resourceThreshold:-0.02, resourceMin:120, resourceMax:1400, resourceDistance:4, queenDistance:10, retries:24 },
     spawn: { alpha:1, memoryCoeff:0.6, codeCoeff:0.018 },
-    transfer: { harvest:0.4, attack:0.30, deposit:0.70 },
+    transfer: { harvest:0.30, attack:0.65, deposit:0.70 },
     sensing: { radius:2, capacity:64, inboxCapacity:16 },
     limits: { maxCycles:6000, maxAnts:256, maxSize:20000, maxMemory:1024, maxInstructions:512, maxClasses:24 },
     costs: Object.assign(Object.fromEntries(OP_NAMES.map(op=>[op,1])), {
-      sense:3, send:2, recv:1, mark:2, read:1, move:2, harvest:2, deposit:2, attack:3, spawn:36,
+      sense:3, send:2, recv:1, mark:2, read:1, move:1, harvest:2, deposit:2, attack:3, spawn:36,
       sqrt:2,sin:2,cos:2,atan2:2
     })
   });

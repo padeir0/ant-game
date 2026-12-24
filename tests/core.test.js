@@ -68,8 +68,8 @@ test('diagonal movement ignores blocked orthogonal corners; here is paid no-op',
  const f=fixture(cl('A',100,'move bottom-right\nmove here'),cl('B',100,'move here'));
  const a=f.add(0,2,2);f.add(1,7,7);f.w.blocked[f.at(3,2)]=1;f.w.blocked[f.at(2,3)]=1;
  assert.equal(W.distances(f.w,[f.at(2,2)])[f.at(3,3)],1);
+ f.s.tick();assert.equal(a.tile,f.at(3,3));assert.equal(a.energy,99);
  f.s.tick();assert.equal(a.tile,f.at(3,3));assert.equal(a.energy,98);
- f.s.tick();assert.equal(a.tile,f.at(3,3));assert.equal(a.energy,96);
 });
 test('contests favor smaller ant before age; equal sizes favor younger then stable ID',()=>{
  for(const [leftSize,rightSize,leftBirth,rightBirth,winner] of [[100,50,9,0,1],[50,50,0,9,1],[50,50,0,0,0]]){
@@ -78,7 +78,7 @@ test('contests favor smaller ant before age; equal sizes favor younger then stab
    // Reverse iteration order: logical priority must remain identical.
    f.s.ants=new Map([[b.id,b],[a.id,a]]);
    f.s.tick();assert.equal(f.w.occupied[f.at(3,2)],winner===0?a.id:b.id);
-   assert.equal(a.energy,leftSize-2);assert.equal(b.energy,rightSize-2);
+   assert.equal(a.energy,leftSize-C.DEFAULT.costs.move);assert.equal(b.energy,rightSize-C.DEFAULT.costs.move);
  }
 });
 test('same-cycle deposits and sends are invisible to evaluated energy and recv instructions',()=>{
@@ -98,27 +98,27 @@ test('neighbor observations reflect old grid, separate FIFO queues, marks stay l
 test('harvest and deposit respect size, sources, capacity, and fee conservation',()=>{
  const f=fixture(cl('A',100,'harvest\ndeposit here, r0'),cl('B',100,'move here'));
  const a=f.add(0,2,2);f.add(1,7,7);a.energy=20;a.registers[0]=100;f.w.energy[a.tile]=100;
- const before=total(f.s);f.s.tick();assert.equal(a.energy,58);assert.equal(f.w.energy[a.tile],60);assert.equal(total(f.s),before-4);
+ const before=total(f.s);f.s.tick();assert.equal(a.energy,48);assert.equal(f.w.energy[a.tile],70);assert.equal(total(f.s),before-3);
  f.s.tick();assert.equal(a.energy,0);assert.equal(a.ip,0);assert.equal(f.w.energy[a.tile],116);
- assert.equal(total(f.s),before-8);
+ assert.equal(total(f.s),before-6);
 });
 test('coma preserves memory and registers but restarts at first instruction, revive next tick',()=>{
  const f=fixture(cl('A',200,'deposit right, r0\nmove here'),cl('B',60,'mov 12 -> r1\nmove here',2));
  const a=f.add(0,1,1),b=f.add(1,2,1);b.ip=1;b.memory[0]=4;b.registers[0]=8;f.s.setEnergy(b,0);assert.equal(b.ip,0);a.registers[0]=20;
- f.s.tick();assert.equal(b.energy,20);assert.equal(b.ip,0);assert.equal(b.registers[1],0);
+ f.s.tick();assert.equal(b.energy,20);assert.equal(b.ip,0);assert.equal(b.registers[1],0);assert.equal(f.s.result,null);
  f.s.tick();assert.equal(b.registers[1],12);assert.equal(b.ip,1);assert.equal(b.memory[0],4);assert.equal(b.registers[0],8);
 });
 test('fee depletion resets program counter; harvest may revive a paid pending action',()=>{
  const f=fixture(cl('A',60,'mov 1 -> r0\nharvest'),cl('B',60,'move here'));
  const a=f.add(0,2,2);f.add(1,7,7);a.energy=3;f.w.energy[a.tile]=20;
  f.s.tick();assert.equal(a.energy,2);assert.equal(a.ip,1);
- f.s.tick();assert.equal(a.energy,20);assert.equal(a.ip,0);
+ f.s.tick();assert.equal(a.energy,18);assert.equal(a.ip,0);
 });
 test('attack transfers bounded energy and a second attack on coma kills',()=>{
  const f=fixture(cl('A',50,'attack right'),cl('B',100,'mark r0'),{transfer:{attack:0.5}});
- const a=f.add(0,2,2),b=f.add(1,3,2);a.energy=20;b.energy=10;b.registers[0]=33;
+ const a=f.add(0,2,2),b=f.add(1,3,2);f.add(1,7,7);a.energy=20;b.energy=10;b.registers[0]=33;
  f.s.tick();assert.equal(b.energy,0);assert.equal(a.energy,25);assert.equal(f.w.marks[b.tile],33);
- f.s.tick();assert.equal(f.s.ants.has(b.id),false);assert.equal(f.w.occupied[b.tile],-1);assert.equal(f.s.result.winner,0);
+ f.s.tick();assert.equal(f.s.ants.has(b.id),false);assert.equal(f.w.occupied[b.tile],-1);assert.equal(f.s.result,null);
 });
 test('spawn cost includes quadratic code and memory; successful child starts full and acts next cycle',()=>{
  const q=code('queen',2000,0,'spawn worker, right'),worker=code('worker',100,4,'mov 12 -> r0\nmove here'),longer=code('worker',100,4,'mov 12 -> r0\nmove here\nmove here');
@@ -135,7 +135,7 @@ test('spawn cost includes quadratic code and memory; successful child starts ful
 test('unaffordable spawn and invalid obstacles pay only opcode fee',()=>{
  const f=fixture(colony('A',[code('queen',100,0,'spawn worker,right\nmove right'),code('worker',100,0,'move here')]),cl('B',100,'move here'));
  const a=f.add(0,1,1);f.add(1,7,7);f.s.tick();assert.equal(f.s.ants.size,2);assert.equal(a.energy,100-C.DEFAULT.costs.spawn);
- f.w.blocked[f.at(2,1)]=1;f.s.tick();assert.equal(a.tile,f.at(1,1));assert.equal(a.energy,62);
+ f.w.blocked[f.at(2,1)]=1;f.s.tick();assert.equal(a.tile,f.at(1,1));assert.equal(a.energy,100-C.DEFAULT.costs.spawn-C.DEFAULT.costs.move);
 });
 test('fractional addresses and action quantities produce deterministic faults',()=>{
  const f=fixture(cl('A',100,'mov 0.5 -> r0\nload [r0] -> r1\ndeposit here, r0',1),cl('B',100,'move here'));
@@ -175,4 +175,19 @@ test('contested simultaneous combat can kill a target and cancel its pending act
  const f=fixture(colony('A',[code('queen',40,0,'attack right'),code('other',50,0,'attack left')]),cl('B',100,'mark r0'),{transfer:{attack:1}});
  const a=f.add(0,1,1),b=f.add(1,2,1),c=f.add(0,3,1,0,'other');a.energy=20;c.energy=25;b.energy=12;b.registers[0]=99;
  f.s.tick();assert.equal(f.s.ants.has(b.id),false);assert.equal(f.w.marks[f.at(2,1)],C.EMPTY);
+});
+test('new default tuning matches the approved 64x64 arena and combat economics',()=>{
+ const w=C.DEFAULT.world,t=C.DEFAULT.transfer,c=C.DEFAULT.costs;
+ assert.deepEqual([w.width,w.height,w.obstacleScale,w.obstacleThreshold,w.resourceScale,w.resourceThreshold,w.resourceMin,w.resourceMax,w.queenDistance],[64,64,5.5,.18,4,-.02,120,1400,10]);
+ assert.equal(t.attack,.65);assert.equal(t.harvest,.30);assert.equal(c.move,1);
+});
+test('an all-comatose colony loses while its living ants remain on the grid',()=>{
+ const f=fixture(cl('A',100,'move here'),cl('B',100,'move here'));
+ f.add(0,1,1);const b=f.add(1,7,7);b.energy=0;
+ f.s.tick();assert.equal(f.s.result.winner,0);assert.equal(f.s.result.reason,'Opponent has no active ants');assert.equal(f.s.ants.has(b.id),true);
+});
+test('simultaneous final energy depletion draws even if both colonies retain living ants',()=>{
+ const f=fixture(cl('A',1,'move here'),cl('B',1,'move here'));
+ f.add(0,1,1);f.add(1,7,7);f.s.tick();
+ assert.equal(f.s.result.winner,null);assert.equal(f.s.result.reason,'No active ants remain');assert.equal(f.s.ants.size,2);
 });

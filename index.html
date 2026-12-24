@@ -40,7 +40,7 @@
     <section class="simulation" aria-label="Match simulation">
       <div class="scoreboard">
         <div class="score team-a-card">
-          <span class="score-name" id="team-a-name">Apex (G2-09)</span>
+          <span class="score-name" id="team-a-name">Apex (G2-14)</span>
           <div class="score-number" id="team-a-count">1</div>
           <div class="score-detail"><span id="team-a-awake">1 active</span><span id="team-a-energy">0 energy</span></div>
           <div class="meter"><i id="team-a-meter"></i></div>
@@ -51,7 +51,7 @@
           <div class="meter cycle-meter"><i id="cycle-meter"></i></div>
         </div>
         <div class="score team-b-card">
-          <span class="score-name" id="team-b-name">Vanguard (G2-02)</span>
+          <span class="score-name" id="team-b-name">Vanguard (G2-13)</span>
           <div class="score-number" id="team-b-count">1</div>
           <div class="score-detail"><span id="team-b-awake">1 active</span><span id="team-b-energy">0 energy</span></div>
           <div class="meter"><i id="team-b-meter"></i></div>
@@ -121,6 +121,7 @@ start:
  <h3>Instruction syntax</h3><div id="opcode-reference"></div>
  <h3>Communication and sensing</h3><p><code>sense</code> pops a local observation (x, y, info); an empty queue returns (-1, -1, 0). <code>recv</code> and <code>read</code> return <code>EMPTY</code> if no value is present. <code>mark</code> writes to the current tile, and marking EMPTY clears it. A send or deposit to a neighboring ant is resolved at commit, after all instructions are evaluated.</p>
  <h3>Spawning</h3><p>Energy cost = base + α·size + k<sub>m</sub>·memory² + k<sub>n</sub>·instructions². Labels, comments, and constant definitions do not count as instructions. A queen is a large ant, not a separate entity. All costs are configurable in Settings.</p>
+ <h3>Victory</h3><p>A colony loses when it has no active ants at the end of a committed cycle. If both colonies become inactive or the cycle limit is reached with both active, the game is a draw.</p>
  </div>
 </dialog>
 </body>

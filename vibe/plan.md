@@ -13,3 +13,6 @@ All four planned implementation stages completed. Core tests and simulated-DOM U
 
 ## Authorized extension: evolutionary tournament
 Completed two mirrored 16-colony tournaments (480 matches total), selected the top three generation-two candidates using declared tie-breaks, and embedded them as default colonies. All matches were official draws. See tournament/README.md and 02-tournament-report.md for the outcomes and reproducible workflow. Core engine unchanged; 25 tests passed. Actual browser rendering remains pending.
+
+## Authorized tuning and replay
+Completed the 64×64 resource/combat tuning and active-ant victory condition. Replayed all 480 historical matchups with fixed colony programs and identical seed/seat assignments. The top three changed to G2-14, G2-13, and G2-09; 110 games had decisive outcomes. Both historical and tuned data retained, and new defaults embedded. All 30 tests passed; actual browser check remains pending. See 03-tuning-replay-report.md and tournament/tuned/README.md.

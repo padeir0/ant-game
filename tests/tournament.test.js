@@ -1,7 +1,8 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const T=require('../tools/tournament.js'),C=require('../src/config.js'),A=require('../src/assembler.js'),B=require('../src/colonies.js');
-const one=require('../tournament/generation-1.json'),two=require('../tournament/generation-2.json'),summary=require('../tournament/summary.json'),champs=require('../tournament/champions.json');
+const one=require('../tournament/generation-1.json'),two=require('../tournament/generation-2.json'),summary=require('../tournament/summary.json');
+const tunedOne=require('../tournament/tuned/generation-1.json'),tunedTwo=require('../tournament/tuned/generation-2.json'),tunedSummary=require('../tournament/tuned/summary.json'),champs=require('../tournament/tuned/champions.json');
 function validateRound(round){
  assert.equal(round.entrants.length,16);
  assert.equal(new Set(round.entrants.map(c=>c.id)).size,16);
@@ -40,17 +41,32 @@ test('all 16 second-generation candidates are mutations of first-generation top 
   const p=top.find(c=>c.id===child.parent);assert.ok(p);assert.notDeepEqual(p.genes,child.genes);
  }
 });
-test('built-in colonies are exactly the top three second-round programs in ranked order',()=>{
+test('tuned replay preserves the exact historical schedules and colony programs',()=>{
+ for(const [old,replay] of [[one,tunedOne],[two,tunedTwo]]){
+  validateRound(replay);assert.deepEqual(replay.entrants,old.entrants);
+  assert.deepEqual(replay.matches.map(({a,b,seed})=>({a,b,seed})),old.matches.map(({a,b,seed})=>({a,b,seed})));
+ }
+ assert.deepEqual(tunedSummary.config,C.DEFAULT);
+});
+test('all tuned replay outcomes obey active-ant victory rule',()=>{
+ for(const round of [tunedOne,tunedTwo])for(const m of round.matches){
+  const awake=m.teams.map(t=>t.awake);
+  if(m.winner){const win=m.winner===m.a?0:1;assert.ok(awake[win]>0);assert.equal(awake[1-win],0);}
+  else if(awake[0]||awake[1]){assert.ok(awake[0]>0&&awake[1]>0);assert.equal(m.cycles,C.DEFAULT.limits.maxCycles);}
+  else assert.equal(m.reason,'No active ants remain');
+ }
+});
+test('built-in colonies are exactly the tuned top three second-round programs in ranked order',()=>{
  const defaults=B.builtins();
  assert.equal(defaults.length,3);assert.deepEqual(defaults,champs);
  for(let i=0;i<3;i++){
-  const entrant=two.entrants.find(c=>c.id===two.leaderboard[i].id);
+  const entrant=tunedTwo.entrants.find(c=>c.id===tunedTwo.leaderboard[i].id);
   assert.equal(defaults[i].origin.id,entrant.id);
   assert.deepEqual(defaults[i].classes,entrant.classes);
  }
 });
-test('a recorded match can be replayed exactly using the shared seed and default engine',()=>{
- const match=two.matches.find(m=>m.a===two.leaderboard[0].id||m.b===two.leaderboard[0].id);
- const a=two.entrants.find(c=>c.id===match.a),b=two.entrants.find(c=>c.id===match.b);
+test('a tuned recorded match can be replayed exactly using the shared seed and current default engine',()=>{
+ const match=tunedTwo.matches.find(m=>m.a===tunedTwo.leaderboard[0].id||m.b===tunedTwo.leaderboard[0].id);
+ const a=tunedTwo.entrants.find(c=>c.id===match.a),b=tunedTwo.entrants.find(c=>c.id===match.b);
  assert.deepEqual(T.runOne(a,b,match.seed,C.DEFAULT),match);
 });

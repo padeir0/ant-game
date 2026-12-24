@@ -3,7 +3,7 @@
 
 /**
  * Reproducible, two-generation tournament using the actual MVP simulation.
- * Run: node tools/tournament.js [--maps=1] [--out=tournament] [--seed=ant-evolution-v1]
+ * Run: node tools/tournament.js [--maps=1] [--out=tournament/new-evolution] [--seed=ant-evolution-v1]
  * Each pair plays two mirrored games per map. The normal match cycle limit is kept.
  */
 const fs=require('node:fs'),path=require('node:path');
@@ -172,7 +172,7 @@ function publicColony(c,rankNo){
 function main(){
  const args=process.argv.slice(2);
  const opt=(key,def)=>args.find(x=>x.startsWith('--'+key+'='))?.split('=').slice(1).join('=')??def;
- const seed=opt('seed',SEED),maps=Number(opt('maps',1)),out=path.resolve(ROOT,opt('out','tournament'));
+ const seed=opt('seed',SEED),maps=Number(opt('maps',1)),out=path.resolve(ROOT,opt('out','tournament/new-evolution'));
  if(!Number.isSafeInteger(maps)||maps<1||maps>8)throw Error('--maps must be 1–8');
  fs.mkdirSync(out,{recursive:true});const config=C.validate(), start=Date.now();
  const progress=r=>(done,total)=>console.log('Generation '+r+': '+done+'/'+total+' games, '+Math.round((Date.now()-start)/1000)+'s elapsed');
@@ -190,4 +190,4 @@ function main(){
  console.log('Complete in '+Math.round((Date.now()-start)/1000)+' seconds.');
 }
 if(require.main===module)main();
-module.exports={makeWorker,makeQueen,candidate,initial,mutate,runOne,rank,tournament};
+module.exports={makeWorker,makeQueen,candidate,initial,mutate,runOne,rank,tournament,publicColony};

@@ -6,7 +6,7 @@ A dependency-free, client-side programming game. Write tiny assembly programs fo
 
 Extract the archive and open **index.html** in a modern browser. No build step, server, account, network, or runtime installation is required. If you prefer static HTTP hosting, run `python3 -m http.server 8000` inside the project and open `http://localhost:8000`.
 
-The three default colonies are Apex (G2-09), Vanguard (G2-02), and Nimbus (G2-04), selected from the second of two seeded evolutionary tournaments. See [tournament results](tournament/README.md) for the full standings, caveats, and reproduction command. Start the match, pause, step a global instruction cycle, adjust playback speed, or restart. Choose a world seed to reproduce a map. Green dots represent ground energy, gray squares are obstacles, colored dots are ants, and hollow dots are comatose ants.
+The three default colonies are Apex (G2-14), Vanguard (G2-13), and Nimbus (G2-09), selected by replaying the historical two-generation tournament under the approved 64×64 tuning and active-ant victory rule. See [tuned replay results](tournament/tuned/README.md) for the full standings, comparison, and reproduction command. Start the match, pause, step a global instruction cycle, adjust playback speed, or restart. Choose a world seed to reproduce a map. Green dots represent ground energy, gray squares are obstacles, colored dots are ants, and hollow dots are comatose ants.
 
 ### Edit a colony
 
@@ -19,7 +19,7 @@ The editor can be hidden. Source changes never silently change programs in the r
 
 ### Configure
 
-**Settings** exposes the JSON configuration used for instruction fees, resizing, Perlin noise, starting placements, energy transfer factors, sensing/inbox limits, spawn costs, and match limits. Apply changes and restart. Defaults are centralized in `src/config.js`.
+**Settings** exposes the JSON configuration used for instruction fees, resizing, Perlin noise, starting placements, energy transfer factors, sensing/inbox limits, spawn costs, and match limits. Apply changes and restart. Defaults are centralized in `src/config.js`. The approved terrain is 64×64, with richer energy deposits (120–1400), obstacle threshold 0.18, faster energy-stealing attacks (0.65 × size), harvest limit 0.30 × size, and movement cost 1.
 
 ## The VM
 
@@ -97,7 +97,7 @@ Every cycle:
 4. Resolve queued world intents by smaller size, then younger age, then stable entity ID. Targets are fixed tile coordinates, resolved against the working world.
 5. Publish the result. Newborn and revived ants first execute in the next cycle.
 
-A comatose ant retains data and queues, but its instruction pointer resets to zero. Energy can revive it. A later attack on it when it is still at zero removes it. The final surviving colony wins; all inactive ants or the cycle limit produce a draw, except that a sole living colony wins first.
+A comatose ant retains data and queues, but its instruction pointer resets to zero. Energy can revive it. A later attack on it when it is still at zero removes it. The only colony with active (positive-energy) ants wins at the end of the committed cycle, even if its opponent has living comatose ants. If neither colony is active, the match draws; if both remain active at the cycle limit, it draws. Same-cycle revival is counted before determining the result.
 
 Independent seeded Perlin fields produce terrain and resource amounts. The map generator computes traversable connected components and multi-source BFS resource distances using eight-neighbor movement. It validates queen positions before spawning, retries deterministically within the configured budget, or reports a map-generation error.
 
@@ -117,10 +117,10 @@ Independent seeded Perlin fields produce terrain and resource amounts. The map g
 
 ## Tournament results
 
-Each generation contained 16 distinct class-program strategies. Each pair played mirrored matches: 240 games per generation, 480 total. Every game ended in an official draw; the predeclared tie-breaker selected the three defaults by cumulative final energy differential. All candidate sources, genes, raw results, and ranking calculations are preserved in `tournament/`. Re-run with `node tools/tournament.js --maps=1 --seed=ant-evolution-v1` and regenerate defaults with `node tools/embed-champions.js`.
+Each generation contained 16 distinct class-program strategies. Each pair played mirrored matches: 240 games per generation, 480 total. The historical 48×32 baseline had only draws; the 64×64 replay with the active-ant victory rule produced 110 decisive games. The two highest-ranked programs changed, and the former champion placed third. All earlier candidate programs and pairings were kept fixed for a controlled comparison. Replay exactly with `node tools/replay-tournament.js` and regenerate the defaults with `node tools/embed-champions.js`. The original evolution runner remains available for creating fresh cohorts under the current rules (default output: tournament/new-evolution).
 
 ## Tests and limitations
 
-Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling. Tournament verification additionally checks both cohorts, the mirrored schedule, mutation lineage, exact selected defaults, and reproducibility of a recorded match. All 25 automated tests passed.
+Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging, the approved tuning and active-ant victory rule, and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling. Tournament verification additionally checks both cohorts, the mirrored schedule, mutation lineage, exact selected defaults, and reproducibility of a recorded match. All 30 automated tests passed.
 
 **A real-browser visual check is still pending:** this environment's Chromium launcher was present but its browser executable was missing. The DOM smoke test passed; it does not prove actual rendering or browser portability. Open index.html, verify the canvas, editor collapse, controls, and settings in your browser. The MVP intentionally has no server, online competition, complex debugger, or external library.

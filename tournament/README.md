@@ -1,8 +1,10 @@
-# Two-generation colony tournament
+# Historical two-generation colony tournament
+
+This directory records the original 48×32, living-ant-victory baseline experiment. These original results and cohorts are preserved for comparison. The new 64×64 active-ant-victory replay is documented in tuned/README.md. To recompute these exact historical records, use the engine and defaults at Git commit 9231d31.
 
 **Reproduction seed:** ant-evolution-v1  
 **Matches:** 240 per generation, 480 total; 30 per entrant.  
-**Rules:** Unchanged default Ant Game engine and settings, including 6,000-cycle match cap. Every initial queen has 8,000 energy.
+**Rules:** Original Ant Game engine and settings at the historical tournament, including 6,000-cycle match cap. Every initial queen has 8,000 energy.
 
 ## Method
 
