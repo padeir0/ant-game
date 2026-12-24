@@ -10,3 +10,6 @@ Decisions: use browser-compatible classic JavaScript modules (IIFE/CommonJS dual
 
 ## Current state
 All four planned implementation stages completed. Core tests and simulated-DOM UI smoke passed (21/21). Browser rendering validation remains pending due to the missing executable. See 01-mvp-report.md and 01-mvp-checkpoint.md. The user's requested delivery is an archive containing the initialized repository, not a patch to an external repository.
+
+## Authorized extension: evolutionary tournament
+Completed two mirrored 16-colony tournaments (480 matches total), selected the top three generation-two candidates using declared tie-breaks, and embedded them as default colonies. All matches were official draws. See tournament/README.md and 02-tournament-report.md for the outcomes and reproducible workflow. Core engine unchanged; 25 tests passed. Actual browser rendering remains pending.

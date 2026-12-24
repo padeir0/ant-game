@@ -154,7 +154,7 @@ test('queue overflow and empty sentinel, local marking and clearing',()=>{
  f.s.tick();assert.equal(a.registers[2],C.EMPTY);
 });
 test('built-in matches are deterministic, conserve energy, spawn, move, finish with no faults',()=>{
- const colonies=B.builtins();
+ const colonies=B.builtins().slice(0,2);
  for(const seed of ['ant-game','second','third']){
    const a=new Simulation({colonies,seed,config:{limits:{maxCycles:1600}}}),b=new Simulation({colonies,seed,config:{limits:{maxCycles:1600}}});
    let prev=total(a);

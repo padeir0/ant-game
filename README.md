@@ -6,7 +6,7 @@ A dependency-free, client-side programming game. Write tiny assembly programs fo
 
 Extract the archive and open **index.html** in a modern browser. No build step, server, account, network, or runtime installation is required. If you prefer static HTTP hosting, run `python3 -m http.server 8000` inside the project and open `http://localhost:8000`.
 
-The two supplied colonies, Wanderers and Sentinels, use different strategies. Start the match, pause, step a global instruction cycle, adjust playback speed, or restart. Choose a world seed to reproduce a map. Green dots represent ground energy, gray squares are obstacles, colored dots are ants, and hollow dots are comatose ants.
+The three default colonies are Apex (G2-09), Vanguard (G2-02), and Nimbus (G2-04), selected from the second of two seeded evolutionary tournaments. See [tournament results](tournament/README.md) for the full standings, caveats, and reproduction command. Start the match, pause, step a global instruction cycle, adjust playback speed, or restart. Choose a world seed to reproduce a map. Green dots represent ground energy, gray squares are obstacles, colored dots are ants, and hollow dots are comatose ants.
 
 ### Edit a colony
 
@@ -109,13 +109,18 @@ Independent seeded Perlin fields produce terrain and resource amounts. The map g
 - `src/vm.js` — bounded, side-effect-free instruction evaluation
 - `src/world.js` — seeded Perlin fields, BFS, connectivity and observations
 - `src/engine.js` — world state and two-phase simulation
-- `src/colonies.js` — built-in class sources
+- `src/champions.js`, `src/colonies.js` — three selected tournament defaults, legacy controllers, and editable templates
 - `src/app.js` — editor, controls, canvas renderer and local persistence
-- `tests/` — dependency-free core tests and browser-like DOM smoke test
+- `tools/`, `tournament/` — reproducible evolutionary tournament, match records, standings, and champion embedding
+- `tests/` — dependency-free core, tournament verification, and browser-like DOM smoke tests
 - `vibe/` — approved design snapshot, plan, report and checkpoint
+
+## Tournament results
+
+Each generation contained 16 distinct class-program strategies. Each pair played mirrored matches: 240 games per generation, 480 total. Every game ended in an official draw; the predeclared tie-breaker selected the three defaults by cumulative final energy differential. All candidate sources, genes, raw results, and ranking calculations are preserved in `tournament/`. Re-run with `node tools/tournament.js --maps=1 --seed=ant-evolution-v1` and regenerate defaults with `node tools/embed-champions.js`.
 
 ## Tests and limitations
 
-Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling.
+Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling. Tournament verification additionally checks both cohorts, the mirrored schedule, mutation lineage, exact selected defaults, and reproducibility of a recorded match. All 25 automated tests passed.
 
 **A real-browser visual check is still pending:** this environment's Chromium launcher was present but its browser executable was missing. The DOM smoke test passed; it does not prove actual rendering or browser portability. Open index.html, verify the canvas, editor collapse, controls, and settings in your browser. The MVP intentionally has no server, online competition, complex debugger, or external library.
