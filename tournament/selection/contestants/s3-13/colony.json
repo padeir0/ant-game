@@ -1,0 +1,54 @@
+{
+  "id": "s3-13",
+  "name": "Refit Explorer",
+  "parent": "s2-12",
+  "genes": {
+    "size": 1150,
+    "threat": 3,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4900,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "pursuit": 2,
+    "attackFirst": true
+  },
+  "description": "Shorter scan loop plus local event-guided movement seeks encounters without forfeiting food.",
+  "mutation": {
+    "changes": {
+      "size": 1150,
+      "threat": 3,
+      "food": 3,
+      "pursuit": 2,
+      "attackFirst": true,
+      "reserve": 4900
+    },
+    "rationale": "Shorter scan loop plus local event-guided movement seeks encounters without forfeiting food."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 12,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-13"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

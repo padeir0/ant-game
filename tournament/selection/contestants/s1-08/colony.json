@@ -1,0 +1,50 @@
+{
+  "id": "s1-08",
+  "name": "Vanguard Skirmisher",
+  "parent": "g2-13",
+  "genes": {
+    "size": 550,
+    "threat": 3,
+    "food": 3,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 2200,
+    "rotation": 3,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Cut expensive scans and retain enough offense to steal from neighboring ants.",
+  "mutation": {
+    "changes": {
+      "size": 550,
+      "threat": 3,
+      "food": 3,
+      "hits": 2,
+      "harvest": 1,
+      "reserve": 2200,
+      "qFood": 3
+    },
+    "rationale": "Cut expensive scans and retain enough offense to steal from neighboring ants."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 6,
+  "ancestry": [
+    "g1-15",
+    "g2-13",
+    "s1-08"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

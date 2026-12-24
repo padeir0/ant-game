@@ -1,0 +1,54 @@
+{
+  "id": "s3-02",
+  "name": "Fortress Stalker",
+  "parent": "s2-08",
+  "genes": {
+    "size": 1500,
+    "threat": 4,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 5200,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 4,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4,
+    "pursuit": 2,
+    "attackFirst": true
+  },
+  "description": "Use local FIFO enemy events to steer when moving; no global enemy coordinates.",
+  "mutation": {
+    "changes": {
+      "size": 1500,
+      "pursuit": 2,
+      "attackFirst": true,
+      "threat": 4,
+      "food": 2,
+      "reserve": 5200
+    },
+    "rationale": "Use local FIFO enemy events to steer when moving; no global enemy coordinates."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 14,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-08",
+    "s3-02"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

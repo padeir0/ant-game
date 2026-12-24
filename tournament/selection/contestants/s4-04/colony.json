@@ -1,0 +1,59 @@
+{
+  "id": "s4-04",
+  "name": "Predator Northbound",
+  "parent": "s3-12",
+  "genes": {
+    "size": 1050,
+    "threat": 4,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4750,
+    "rotation": 2,
+    "reverse": false,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 350,
+    "burst": 2
+  },
+  "description": "Change the inherited southward directional bias, test broader queen food search and cache-before-hit.",
+  "mutation": {
+    "changes": {
+      "size": 1050,
+      "rotation": 2,
+      "reverse": false,
+      "threat": 4,
+      "food": 3,
+      "drain": 350,
+      "burst": 2,
+      "qFood": 4,
+      "reserve": 4750
+    },
+    "rationale": "Change the inherited southward directional bias, test broader queen food search and cache-before-hit."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 10,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-12",
+    "s4-04"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

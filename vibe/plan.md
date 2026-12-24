@@ -16,3 +16,6 @@ Completed two mirrored 16-colony tournaments (480 matches total), selected the t
 
 ## Authorized tuning and replay
 Completed the 64×64 resource/combat tuning and active-ant victory condition. Replayed all 480 historical matchups with fixed colony programs and identical seed/seat assignments. The top three changed to G2-14, G2-13, and G2-09; 110 games had decisive outcomes. Both historical and tuned data retained, and new defaults embedded. All 30 tests passed; actual browser check remains pending. See 03-tuning-replay-report.md and tournament/tuned/README.md.
+
+## Authorized guided selection (stage 04)
+Four successive 16-new-contestant cohorts completed (960 matches), using the prior tuned champions to begin, manually reasoned strategy changes after each cohort, unchanged game engine and configuration, complete per-match action totals and periodic snapshots. Separate 246-match holdout against 32 historical entrants and nine earlier guided champions. All 96 contestant sources retained and final three embedded as defaults. See 04-guided-selection.md, 04-guided-selection-report.md, and tournament/selection/champions.md. All 36 tests passed; actual browser rendering remains pending.

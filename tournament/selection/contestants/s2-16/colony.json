@@ -1,0 +1,53 @@
+{
+  "id": "s2-16",
+  "name": "Raider Royal Guard",
+  "parent": "s1-04",
+  "genes": {
+    "size": 1000,
+    "threat": 3,
+    "food": 2,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 5000,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 6,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4
+  },
+  "description": "Broaden queen attack coverage to recover energy from enemies; keep workers roaming.",
+  "mutation": {
+    "changes": {
+      "size": 1000,
+      "threat": 3,
+      "food": 2,
+      "reserve": 5000,
+      "birthChecks": 4,
+      "qThreat": 6,
+      "qHits": 2,
+      "qFood": 2
+    },
+    "rationale": "Broaden queen attack coverage to recover energy from enemies; keep workers roaming."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 12,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-16"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

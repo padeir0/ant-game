@@ -1,0 +1,53 @@
+{
+  "id": "s2-08",
+  "name": "Bulwark Fortress",
+  "parent": "s1-15",
+  "genes": {
+    "size": 1500,
+    "threat": 4,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 5000,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 4,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4
+  },
+  "description": "Fewer expensive but durable fighters; queen protects its large reserve with guarded double attacks.",
+  "mutation": {
+    "changes": {
+      "size": 1500,
+      "threat": 4,
+      "food": 2,
+      "harvest": 2,
+      "reserve": 5000,
+      "birthChecks": 4,
+      "qThreat": 4,
+      "qHits": 2
+    },
+    "rationale": "Fewer expensive but durable fighters; queen protects its large reserve with guarded double attacks."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 1,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-08"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

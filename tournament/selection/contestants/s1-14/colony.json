@@ -1,0 +1,50 @@
+{
+  "id": "s1-14",
+  "name": "Nimbus Harvester",
+  "parent": "g2-09",
+  "genes": {
+    "size": 500,
+    "threat": 1,
+    "food": 4,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 2100,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.9,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Trade broad surveillance for draining a food tile efficiently.",
+  "mutation": {
+    "changes": {
+      "size": 500,
+      "threat": 1,
+      "food": 4,
+      "harvest": 2,
+      "fill": 0.9,
+      "reserve": 2100,
+      "qFood": 2
+    },
+    "rationale": "Trade broad surveillance for draining a food tile efficiently."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 13,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-14"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

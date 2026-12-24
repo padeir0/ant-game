@@ -1,0 +1,76 @@
+.class queen
+.size 8000
+.memory 0
+; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.
+    mov 1 -> r7
+    mov TILE_BASE -> r6
+    mov ENEMY -> r5
+    mov 0 -> r4
+    mov 4975 -> r3
+    mov 320 -> r2
+loop:
+    harvest
+    harvest
+    energy -> r1
+    set-ge r1, r3 -> r0
+    goto birth if r0
+    set-g here, r7 -> r0
+    goto loop if r0
+seek:
+    set-g bottom-left, r2 -> r0
+    goto food0 if r0
+next0:
+    set-g bottom, r2 -> r0
+    goto food1 if r0
+next1:
+    set-g bottom-right, r2 -> r0
+    goto food2 if r0
+next2:
+    set-g right, r2 -> r0
+    goto food3 if r0
+next3:
+    mov 9 -> r1
+    rand r1 -> r1
+    move r1
+    goto loop if r7
+food0:
+    mod bottom-left, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next0 if r0
+    move bottom-left
+    goto loop if r7
+food1:
+    mod bottom, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next1 if r0
+    move bottom
+    goto loop if r7
+food2:
+    mod bottom-right, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next2 if r0
+    move bottom-right
+    goto loop if r7
+food3:
+    mod right, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next3 if r0
+    move right
+    goto loop if r7
+birth:
+    mod bottom-left, r6 -> r0
+    goto birthnext0 if r0
+    spawn worker, bottom-left
+    goto seek if r7
+birthnext0:
+    mod bottom, r6 -> r0
+    goto birthnext1 if r0
+    spawn worker, bottom
+    goto seek if r7
+birthnext1:
+    mod bottom-right, r6 -> r0
+    goto birthnext2 if r0
+    spawn worker, bottom-right
+    goto seek if r7
+birthnext2:
+    goto seek if r7

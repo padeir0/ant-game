@@ -1,0 +1,56 @@
+{
+  "id": "s4-03",
+  "name": "Predator Ambusher",
+  "parent": "s3-12",
+  "genes": {
+    "size": 1250,
+    "threat": 5,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4600,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 3,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 3,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 500
+  },
+  "description": "Focus on actual combat with more covered directions and guarded repeated strikes.",
+  "mutation": {
+    "changes": {
+      "size": 1250,
+      "threat": 5,
+      "hits": 3,
+      "food": 2,
+      "drain": 500,
+      "reserve": 4600,
+      "qThreat": 3
+    },
+    "rationale": "Focus on actual combat with more covered directions and guarded repeated strikes."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 12,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-12",
+    "s4-03"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

@@ -1,0 +1,23 @@
+.class queen
+.size 8000
+.memory 0
+; Equal 8000-energy starting queen. Reserve influences hatch/roam balance.
+.const NINE 9
+.const THRESHOLD 818
+start:
+    mov 1 -> r7
+    mov NINE -> r6
+loop:
+    harvest
+    harvest
+    energy -> r0
+    mov THRESHOLD -> r1
+    set-ge r0, r1 -> r2
+    goto birth if r2
+    rand r6 -> r1
+    move r1
+    goto loop if r7
+birth:
+    rand r6 -> r1
+    spawn worker, r1
+    goto loop if r7

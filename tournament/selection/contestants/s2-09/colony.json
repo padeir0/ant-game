@@ -1,0 +1,53 @@
+{
+  "id": "s2-09",
+  "name": "Bulwark Patrol",
+  "parent": "s1-15",
+  "genes": {
+    "size": 1050,
+    "threat": 4,
+    "food": 2,
+    "harvest": 1,
+    "queenHarvest": 1,
+    "reserve": 4300,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": false,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3
+  },
+  "description": "Keep effective theft capacity but move more often to find resources and foes.",
+  "mutation": {
+    "changes": {
+      "size": 1050,
+      "threat": 4,
+      "food": 2,
+      "stay": false,
+      "reserve": 4300,
+      "birthChecks": 3,
+      "qFood": 3,
+      "qThreat": 2
+    },
+    "rationale": "Keep effective theft capacity but move more often to find resources and foes."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 7,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-09"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

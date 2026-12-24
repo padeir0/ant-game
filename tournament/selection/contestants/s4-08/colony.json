@@ -1,0 +1,57 @@
+{
+  "id": "s4-08",
+  "name": "Shock Medium",
+  "parent": "s3-09",
+  "genes": {
+    "size": 1750,
+    "threat": 4,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4500,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "drain": 650,
+    "attackFirst": true,
+    "burst": 2
+  },
+  "description": "Bring high-energy soldiers down in size to hatch more cheaply and win contests against heavier workers.",
+  "mutation": {
+    "changes": {
+      "size": 1750,
+      "threat": 4,
+      "food": 3,
+      "drain": 650,
+      "burst": 2,
+      "reserve": 4500,
+      "qFood": 3
+    },
+    "rationale": "Bring high-energy soldiers down in size to hatch more cheaply and win contests against heavier workers."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 4,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-09",
+    "s4-08"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

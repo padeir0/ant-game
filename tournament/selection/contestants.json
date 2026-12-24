@@ -1,0 +1,770 @@
+[
+  {
+    "id": "g1-01",
+    "name": "G1-01",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 14,
+    "path": "contestants/g1-01"
+  },
+  {
+    "id": "g1-02",
+    "name": "G1-02",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 12,
+    "path": "contestants/g1-02"
+  },
+  {
+    "id": "g1-03",
+    "name": "G1-03",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 16,
+    "path": "contestants/g1-03"
+  },
+  {
+    "id": "g1-04",
+    "name": "G1-04",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 9,
+    "path": "contestants/g1-04"
+  },
+  {
+    "id": "g1-05",
+    "name": "G1-05",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 7,
+    "path": "contestants/g1-05"
+  },
+  {
+    "id": "g1-06",
+    "name": "G1-06",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 11,
+    "path": "contestants/g1-06"
+  },
+  {
+    "id": "g1-07",
+    "name": "G1-07",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 15,
+    "path": "contestants/g1-07"
+  },
+  {
+    "id": "g1-08",
+    "name": "G1-08",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 13,
+    "path": "contestants/g1-08"
+  },
+  {
+    "id": "g1-09",
+    "name": "G1-09",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 2,
+    "path": "contestants/g1-09"
+  },
+  {
+    "id": "g1-10",
+    "name": "G1-10",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 3,
+    "path": "contestants/g1-10"
+  },
+  {
+    "id": "g1-11",
+    "name": "G1-11",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 5,
+    "path": "contestants/g1-11"
+  },
+  {
+    "id": "g1-12",
+    "name": "G1-12",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 8,
+    "path": "contestants/g1-12"
+  },
+  {
+    "id": "g1-13",
+    "name": "G1-13",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 4,
+    "path": "contestants/g1-13"
+  },
+  {
+    "id": "g1-14",
+    "name": "G1-14",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 1,
+    "path": "contestants/g1-14"
+  },
+  {
+    "id": "g1-15",
+    "name": "G1-15",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 6,
+    "path": "contestants/g1-15"
+  },
+  {
+    "id": "g1-16",
+    "name": "G1-16",
+    "parent": null,
+    "cohort": "historical-1",
+    "rank": 10,
+    "path": "contestants/g1-16"
+  },
+  {
+    "id": "g2-01",
+    "name": "G2-01",
+    "parent": "g1-15",
+    "cohort": "historical-2",
+    "rank": 14,
+    "path": "contestants/g2-01"
+  },
+  {
+    "id": "g2-02",
+    "name": "G2-02",
+    "parent": "g1-13",
+    "cohort": "historical-2",
+    "rank": 10,
+    "path": "contestants/g2-02"
+  },
+  {
+    "id": "g2-03",
+    "name": "G2-03",
+    "parent": "g1-14",
+    "cohort": "historical-2",
+    "rank": 9,
+    "path": "contestants/g2-03"
+  },
+  {
+    "id": "g2-04",
+    "name": "G2-04",
+    "parent": "g1-15",
+    "cohort": "historical-2",
+    "rank": 16,
+    "path": "contestants/g2-04"
+  },
+  {
+    "id": "g2-05",
+    "name": "G2-05",
+    "parent": "g1-13",
+    "cohort": "historical-2",
+    "rank": 4,
+    "path": "contestants/g2-05"
+  },
+  {
+    "id": "g2-06",
+    "name": "G2-06",
+    "parent": "g1-14",
+    "cohort": "historical-2",
+    "rank": 13,
+    "path": "contestants/g2-06"
+  },
+  {
+    "id": "g2-07",
+    "name": "G2-07",
+    "parent": "g1-15",
+    "cohort": "historical-2",
+    "rank": 7,
+    "path": "contestants/g2-07"
+  },
+  {
+    "id": "g2-08",
+    "name": "G2-08",
+    "parent": "g1-13",
+    "cohort": "historical-2",
+    "rank": 15,
+    "path": "contestants/g2-08"
+  },
+  {
+    "id": "g2-09",
+    "name": "G2-09",
+    "parent": "g1-14",
+    "cohort": "historical-2",
+    "rank": 3,
+    "path": "contestants/g2-09"
+  },
+  {
+    "id": "g2-10",
+    "name": "G2-10",
+    "parent": "g1-15",
+    "cohort": "historical-2",
+    "rank": 5,
+    "path": "contestants/g2-10"
+  },
+  {
+    "id": "g2-11",
+    "name": "G2-11",
+    "parent": "g1-13",
+    "cohort": "historical-2",
+    "rank": 12,
+    "path": "contestants/g2-11"
+  },
+  {
+    "id": "g2-12",
+    "name": "G2-12",
+    "parent": "g1-14",
+    "cohort": "historical-2",
+    "rank": 6,
+    "path": "contestants/g2-12"
+  },
+  {
+    "id": "g2-13",
+    "name": "G2-13",
+    "parent": "g1-15",
+    "cohort": "historical-2",
+    "rank": 2,
+    "path": "contestants/g2-13"
+  },
+  {
+    "id": "g2-14",
+    "name": "G2-14",
+    "parent": "g1-13",
+    "cohort": "historical-2",
+    "rank": 1,
+    "path": "contestants/g2-14"
+  },
+  {
+    "id": "g2-15",
+    "name": "G2-15",
+    "parent": "g1-14",
+    "cohort": "historical-2",
+    "rank": 8,
+    "path": "contestants/g2-15"
+  },
+  {
+    "id": "g2-16",
+    "name": "G2-16",
+    "parent": "g1-15",
+    "cohort": "historical-2",
+    "rank": 11,
+    "path": "contestants/g2-16"
+  },
+  {
+    "id": "s1-01",
+    "name": "Apex Forager",
+    "parent": "g2-14",
+    "cohort": "guided-1",
+    "rank": 11,
+    "path": "contestants/s1-01"
+  },
+  {
+    "id": "s1-02",
+    "name": "Apex Sprinter",
+    "parent": "g2-14",
+    "cohort": "guided-1",
+    "rank": 9,
+    "path": "contestants/s1-02"
+  },
+  {
+    "id": "s1-03",
+    "name": "Apex Grazer",
+    "parent": "g2-14",
+    "cohort": "guided-1",
+    "rank": 1,
+    "path": "contestants/s1-03"
+  },
+  {
+    "id": "s1-04",
+    "name": "Apex Raider",
+    "parent": "g2-14",
+    "cohort": "guided-1",
+    "rank": 3,
+    "path": "contestants/s1-04"
+  },
+  {
+    "id": "s1-05",
+    "name": "Apex Nomad",
+    "parent": "g2-14",
+    "cohort": "guided-1",
+    "rank": 12,
+    "path": "contestants/s1-05"
+  },
+  {
+    "id": "s1-06",
+    "name": "Apex Seeder",
+    "parent": "g2-14",
+    "cohort": "guided-1",
+    "rank": 16,
+    "path": "contestants/s1-06"
+  },
+  {
+    "id": "s1-07",
+    "name": "Vanguard Sentinel",
+    "parent": "g2-13",
+    "cohort": "guided-1",
+    "rank": 4,
+    "path": "contestants/s1-07"
+  },
+  {
+    "id": "s1-08",
+    "name": "Vanguard Skirmisher",
+    "parent": "g2-13",
+    "cohort": "guided-1",
+    "rank": 6,
+    "path": "contestants/s1-08"
+  },
+  {
+    "id": "s1-09",
+    "name": "Vanguard Tank",
+    "parent": "g2-13",
+    "cohort": "guided-1",
+    "rank": 5,
+    "path": "contestants/s1-09"
+  },
+  {
+    "id": "s1-10",
+    "name": "Vanguard Guard Queen",
+    "parent": "g2-13",
+    "cohort": "guided-1",
+    "rank": 8,
+    "path": "contestants/s1-10"
+  },
+  {
+    "id": "s1-11",
+    "name": "Vanguard Economy",
+    "parent": "g2-13",
+    "cohort": "guided-1",
+    "rank": 14,
+    "path": "contestants/s1-11"
+  },
+  {
+    "id": "s1-12",
+    "name": "Nimbus Navigator",
+    "parent": "g2-09",
+    "cohort": "guided-1",
+    "rank": 7,
+    "path": "contestants/s1-12"
+  },
+  {
+    "id": "s1-13",
+    "name": "Nimbus Wanderer",
+    "parent": "g2-09",
+    "cohort": "guided-1",
+    "rank": 10,
+    "path": "contestants/s1-13"
+  },
+  {
+    "id": "s1-14",
+    "name": "Nimbus Harvester",
+    "parent": "g2-09",
+    "cohort": "guided-1",
+    "rank": 13,
+    "path": "contestants/s1-14"
+  },
+  {
+    "id": "s1-15",
+    "name": "Nimbus Bulwark",
+    "parent": "g2-09",
+    "cohort": "guided-1",
+    "rank": 2,
+    "path": "contestants/s1-15"
+  },
+  {
+    "id": "s1-16",
+    "name": "Nimbus Pioneer",
+    "parent": "g2-09",
+    "cohort": "guided-1",
+    "rank": 15,
+    "path": "contestants/s1-16"
+  },
+  {
+    "id": "s2-01",
+    "name": "Grazer Careful Birth",
+    "parent": "s1-03",
+    "cohort": "guided-2",
+    "rank": 16,
+    "path": "contestants/s2-01"
+  },
+  {
+    "id": "s2-02",
+    "name": "Grazer Deep Reserve",
+    "parent": "s1-03",
+    "cohort": "guided-2",
+    "rank": 6,
+    "path": "contestants/s2-02"
+  },
+  {
+    "id": "s2-03",
+    "name": "Grazer Fast Harvest",
+    "parent": "s1-03",
+    "cohort": "guided-2",
+    "rank": 13,
+    "path": "contestants/s2-03"
+  },
+  {
+    "id": "s2-04",
+    "name": "Grazer Nurse",
+    "parent": "s1-03",
+    "cohort": "guided-2",
+    "rank": 4,
+    "path": "contestants/s2-04"
+  },
+  {
+    "id": "s2-05",
+    "name": "Grazer Armed",
+    "parent": "s1-03",
+    "cohort": "guided-2",
+    "rank": 11,
+    "path": "contestants/s2-05"
+  },
+  {
+    "id": "s2-06",
+    "name": "Grazer Rush",
+    "parent": "s1-03",
+    "cohort": "guided-2",
+    "rank": 14,
+    "path": "contestants/s2-06"
+  },
+  {
+    "id": "s2-07",
+    "name": "Bulwark Mobile",
+    "parent": "s1-15",
+    "cohort": "guided-2",
+    "rank": 9,
+    "path": "contestants/s2-07"
+  },
+  {
+    "id": "s2-08",
+    "name": "Bulwark Fortress",
+    "parent": "s1-15",
+    "cohort": "guided-2",
+    "rank": 1,
+    "path": "contestants/s2-08"
+  },
+  {
+    "id": "s2-09",
+    "name": "Bulwark Patrol",
+    "parent": "s1-15",
+    "cohort": "guided-2",
+    "rank": 7,
+    "path": "contestants/s2-09"
+  },
+  {
+    "id": "s2-10",
+    "name": "Bulwark Nurse",
+    "parent": "s1-15",
+    "cohort": "guided-2",
+    "rank": 8,
+    "path": "contestants/s2-10"
+  },
+  {
+    "id": "s2-11",
+    "name": "Bulwark Monarch",
+    "parent": "s1-15",
+    "cohort": "guided-2",
+    "rank": 10,
+    "path": "contestants/s2-11"
+  },
+  {
+    "id": "s2-12",
+    "name": "Raider Refit",
+    "parent": "s1-04",
+    "cohort": "guided-2",
+    "rank": 3,
+    "path": "contestants/s2-12"
+  },
+  {
+    "id": "s2-13",
+    "name": "Raider Heavy",
+    "parent": "s1-04",
+    "cohort": "guided-2",
+    "rank": 2,
+    "path": "contestants/s2-13"
+  },
+  {
+    "id": "s2-14",
+    "name": "Raider Scout",
+    "parent": "s1-04",
+    "cohort": "guided-2",
+    "rank": 15,
+    "path": "contestants/s2-14"
+  },
+  {
+    "id": "s2-15",
+    "name": "Raider Nurse",
+    "parent": "s1-04",
+    "cohort": "guided-2",
+    "rank": 5,
+    "path": "contestants/s2-15"
+  },
+  {
+    "id": "s2-16",
+    "name": "Raider Royal Guard",
+    "parent": "s1-04",
+    "cohort": "guided-2",
+    "rank": 12,
+    "path": "contestants/s2-16"
+  },
+  {
+    "id": "s3-01",
+    "name": "Fortress Drain Guard",
+    "parent": "s2-08",
+    "cohort": "guided-3",
+    "rank": 7,
+    "path": "contestants/s3-01"
+  },
+  {
+    "id": "s3-02",
+    "name": "Fortress Stalker",
+    "parent": "s2-08",
+    "cohort": "guided-3",
+    "rank": 14,
+    "path": "contestants/s3-02"
+  },
+  {
+    "id": "s3-03",
+    "name": "Fortress Interceptor",
+    "parent": "s2-08",
+    "cohort": "guided-3",
+    "rank": 11,
+    "path": "contestants/s3-03"
+  },
+  {
+    "id": "s3-04",
+    "name": "Fortress Royal Raid",
+    "parent": "s2-08",
+    "cohort": "guided-3",
+    "rank": 9,
+    "path": "contestants/s3-04"
+  },
+  {
+    "id": "s3-05",
+    "name": "Fortress Resupply",
+    "parent": "s2-08",
+    "cohort": "guided-3",
+    "rank": 8,
+    "path": "contestants/s3-05"
+  },
+  {
+    "id": "s3-06",
+    "name": "Fortress Endurance",
+    "parent": "s2-08",
+    "cohort": "guided-3",
+    "rank": 6,
+    "path": "contestants/s3-06"
+  },
+  {
+    "id": "s3-07",
+    "name": "Heavy Pursuer",
+    "parent": "s2-13",
+    "cohort": "guided-3",
+    "rank": 13,
+    "path": "contestants/s3-07"
+  },
+  {
+    "id": "s3-08",
+    "name": "Heavy Drainer",
+    "parent": "s2-13",
+    "cohort": "guided-3",
+    "rank": 4,
+    "path": "contestants/s3-08"
+  },
+  {
+    "id": "s3-09",
+    "name": "Heavy Shock Troops",
+    "parent": "s2-13",
+    "cohort": "guided-3",
+    "rank": 2,
+    "path": "contestants/s3-09"
+  },
+  {
+    "id": "s3-10",
+    "name": "Heavy Nomad",
+    "parent": "s2-13",
+    "cohort": "guided-3",
+    "rank": 16,
+    "path": "contestants/s3-10"
+  },
+  {
+    "id": "s3-11",
+    "name": "Heavy Hunter Queen",
+    "parent": "s2-13",
+    "cohort": "guided-3",
+    "rank": 15,
+    "path": "contestants/s3-11"
+  },
+  {
+    "id": "s3-12",
+    "name": "Refit Fast Predator",
+    "parent": "s2-12",
+    "cohort": "guided-3",
+    "rank": 1,
+    "path": "contestants/s3-12"
+  },
+  {
+    "id": "s3-13",
+    "name": "Refit Explorer",
+    "parent": "s2-12",
+    "cohort": "guided-3",
+    "rank": 12,
+    "path": "contestants/s3-13"
+  },
+  {
+    "id": "s3-14",
+    "name": "Refit Cooperative Assault",
+    "parent": "s2-12",
+    "cohort": "guided-3",
+    "rank": 5,
+    "path": "contestants/s3-14"
+  },
+  {
+    "id": "s3-15",
+    "name": "Refit Sweeper",
+    "parent": "s2-12",
+    "cohort": "guided-3",
+    "rank": 10,
+    "path": "contestants/s3-15"
+  },
+  {
+    "id": "s3-16",
+    "name": "Refit Conservative",
+    "parent": "s2-12",
+    "cohort": "guided-3",
+    "rank": 3,
+    "path": "contestants/s3-16"
+  },
+  {
+    "id": "s4-01",
+    "name": "Predator Longstride",
+    "parent": "s3-12",
+    "cohort": "guided-4",
+    "rank": 1,
+    "path": "contestants/s4-01"
+  },
+  {
+    "id": "s4-02",
+    "name": "Predator Vanguard",
+    "parent": "s3-12",
+    "cohort": "guided-4",
+    "rank": 3,
+    "path": "contestants/s4-02"
+  },
+  {
+    "id": "s4-03",
+    "name": "Predator Ambusher",
+    "parent": "s3-12",
+    "cohort": "guided-4",
+    "rank": 12,
+    "path": "contestants/s4-03"
+  },
+  {
+    "id": "s4-04",
+    "name": "Predator Northbound",
+    "parent": "s3-12",
+    "cohort": "guided-4",
+    "rank": 10,
+    "path": "contestants/s4-04"
+  },
+  {
+    "id": "s4-05",
+    "name": "Predator Rescue",
+    "parent": "s3-12",
+    "cohort": "guided-4",
+    "rank": 16,
+    "path": "contestants/s4-05"
+  },
+  {
+    "id": "s4-06",
+    "name": "Predator High Guard",
+    "parent": "s3-12",
+    "cohort": "guided-4",
+    "rank": 15,
+    "path": "contestants/s4-06"
+  },
+  {
+    "id": "s4-07",
+    "name": "Shock Lancers",
+    "parent": "s3-09",
+    "cohort": "guided-4",
+    "rank": 2,
+    "path": "contestants/s4-07"
+  },
+  {
+    "id": "s4-08",
+    "name": "Shock Medium",
+    "parent": "s3-09",
+    "cohort": "guided-4",
+    "rank": 4,
+    "path": "contestants/s4-08"
+  },
+  {
+    "id": "s4-09",
+    "name": "Shock Forage",
+    "parent": "s3-09",
+    "cohort": "guided-4",
+    "rank": 6,
+    "path": "contestants/s4-09"
+  },
+  {
+    "id": "s4-10",
+    "name": "Shock Rapid Attack",
+    "parent": "s3-09",
+    "cohort": "guided-4",
+    "rank": 13,
+    "path": "contestants/s4-10"
+  },
+  {
+    "id": "s4-11",
+    "name": "Shock Royal Patrol",
+    "parent": "s3-09",
+    "cohort": "guided-4",
+    "rank": 5,
+    "path": "contestants/s4-11"
+  },
+  {
+    "id": "s4-12",
+    "name": "Conservative Expedition",
+    "parent": "s3-16",
+    "cohort": "guided-4",
+    "rank": 9,
+    "path": "contestants/s4-12"
+  },
+  {
+    "id": "s4-13",
+    "name": "Conservative Relay",
+    "parent": "s3-16",
+    "cohort": "guided-4",
+    "rank": 14,
+    "path": "contestants/s4-13"
+  },
+  {
+    "id": "s4-14",
+    "name": "Conservative Heavy",
+    "parent": "s3-16",
+    "cohort": "guided-4",
+    "rank": 7,
+    "path": "contestants/s4-14"
+  },
+  {
+    "id": "s4-15",
+    "name": "Conservative Hasty",
+    "parent": "s3-16",
+    "cohort": "guided-4",
+    "rank": 11,
+    "path": "contestants/s4-15"
+  },
+  {
+    "id": "s4-16",
+    "name": "Conservative Balanced",
+    "parent": "s3-16",
+    "cohort": "guided-4",
+    "rank": 8,
+    "path": "contestants/s4-16"
+  }
+]

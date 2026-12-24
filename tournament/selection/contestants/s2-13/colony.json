@@ -1,0 +1,52 @@
+{
+  "id": "s2-13",
+  "name": "Raider Heavy",
+  "parent": "s1-04",
+  "genes": {
+    "size": 1700,
+    "threat": 4,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4000,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4
+  },
+  "description": "Test large transfer cap against costly smaller soldiers; higher size sacrifices contest priority.",
+  "mutation": {
+    "changes": {
+      "size": 1700,
+      "threat": 4,
+      "food": 3,
+      "harvest": 2,
+      "reserve": 4000,
+      "birthChecks": 4,
+      "qThreat": 2
+    },
+    "rationale": "Test large transfer cap against costly smaller soldiers; higher size sacrifices contest priority."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 2,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

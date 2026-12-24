@@ -1,0 +1,59 @@
+{
+  "id": "s4-10",
+  "name": "Shock Rapid Attack",
+  "parent": "s3-09",
+  "genes": {
+    "size": 2000,
+    "threat": 4,
+    "food": 1,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4300,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 3,
+    "stay": false,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "drain": 0,
+    "attackFirst": true,
+    "burst": 3
+  },
+  "description": "Remove the slow caching setup, attack before harvesting, then travel quickly. Compare whether action cadence matters more than headroom.",
+  "mutation": {
+    "changes": {
+      "size": 2000,
+      "threat": 4,
+      "food": 1,
+      "drain": 0,
+      "hits": 3,
+      "stay": false,
+      "burst": 3,
+      "reserve": 4300,
+      "qFood": 2
+    },
+    "rationale": "Remove the slow caching setup, attack before harvesting, then travel quickly. Compare whether action cadence matters more than headroom."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 13,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-09",
+    "s4-10"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

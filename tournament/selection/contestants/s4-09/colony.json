@@ -1,0 +1,59 @@
+{
+  "id": "s4-09",
+  "name": "Shock Forage",
+  "parent": "s3-09",
+  "genes": {
+    "size": 2100,
+    "threat": 2,
+    "food": 4,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4200,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.94,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "drain": 650,
+    "attackFirst": true,
+    "burst": 2
+  },
+  "description": "Favor resource acquisition and stored energy while retaining a limited attack-first guard.",
+  "mutation": {
+    "changes": {
+      "size": 2100,
+      "threat": 2,
+      "food": 4,
+      "drain": 650,
+      "attackFirst": true,
+      "burst": 2,
+      "fill": 0.94,
+      "reserve": 4200,
+      "qFood": 4
+    },
+    "rationale": "Favor resource acquisition and stored energy while retaining a limited attack-first guard."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 6,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-09",
+    "s4-09"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

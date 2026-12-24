@@ -1,0 +1,50 @@
+{
+  "id": "s1-07",
+  "name": "Vanguard Sentinel",
+  "parent": "g2-13",
+  "genes": {
+    "size": 650,
+    "threat": 6,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 2800,
+    "rotation": 3,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Retain Vanguard’s six-direction defense and double strike, guard repeat attacks and retain queen energy.",
+  "mutation": {
+    "changes": {
+      "size": 650,
+      "threat": 6,
+      "food": 2,
+      "hits": 2,
+      "reserve": 2800,
+      "qFood": 3,
+      "qThreat": 2
+    },
+    "rationale": "Retain Vanguard’s six-direction defense and double strike, guard repeat attacks and retain queen energy."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 4,
+  "ancestry": [
+    "g1-15",
+    "g2-13",
+    "s1-07"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

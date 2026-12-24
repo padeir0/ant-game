@@ -61,7 +61,7 @@ Exactly the historical 480 pairings were replayed using the same 32 colony progr
 | 15 | g2-08 | 11 | 0 | 29 | 1 | 29 | 2091 |
 | 16 | g2-04 | 3 | 0 | 28 | 2 | 28 | -1250 |
 
-## New built-in defaults
+## Built-in defaults at the time of this replay
 
 | Rank | Colony | Program | Previous rank | W–D–L | Points |
 |---:|---|---|---:|---:|---:|
@@ -75,8 +75,10 @@ The former first-place G2-09 is now third. Former G2-02 (second) and G2-04 (thir
 
 ```sh
 node tools/replay-tournament.js
-node tools/embed-champions.js
+node tools/embed-champions.js tournament/tuned/champions.json
 npm test
 ```
 
 The preserved baseline inputs are in the parent tournament directory. This tuned directory records complete match results, unchanged entrants, final standings, the actual configuration, and selected champion source. To evolve a new cohort from the newly ranked initial parents rather than replay the old descendants, run `node tools/tournament.js` (writes to tournament/new-evolution by default) as a separate experiment.
+
+The current built-ins are from the later four-generation guided selection; see [selection/README.md](../selection/README.md). The historical embedding command above intentionally restores these earlier defaults.

@@ -1,0 +1,54 @@
+{
+  "id": "s2-15",
+  "name": "Raider Nurse",
+  "parent": "s1-04",
+  "genes": {
+    "size": 950,
+    "threat": 3,
+    "food": 2,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 4500,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.9,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "share": 140,
+    "birthChecks": 3
+  },
+  "description": "Test donation from defended workers to reduce coma-induced population collapse.",
+  "mutation": {
+    "changes": {
+      "size": 950,
+      "threat": 3,
+      "food": 2,
+      "share": 140,
+      "fill": 0.9,
+      "reserve": 4500,
+      "birthChecks": 3,
+      "qThreat": 2
+    },
+    "rationale": "Test donation from defended workers to reduce coma-induced population collapse."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 5,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-15"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

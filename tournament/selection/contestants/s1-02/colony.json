@@ -1,0 +1,48 @@
+{
+  "id": "s1-02",
+  "name": "Apex Sprinter",
+  "parent": "g2-14",
+  "genes": {
+    "size": 420,
+    "threat": 1,
+    "food": 2,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 1600,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Smaller quick worker and cheap movement; test whether reduced spawn investment improves persistence.",
+  "mutation": {
+    "changes": {
+      "size": 420,
+      "threat": 1,
+      "food": 2,
+      "reserve": 1600,
+      "qFood": 2
+    },
+    "rationale": "Smaller quick worker and cheap movement; test whether reduced spawn investment improves persistence."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 9,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-02"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

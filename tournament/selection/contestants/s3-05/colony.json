@@ -1,0 +1,54 @@
+{
+  "id": "s3-05",
+  "name": "Fortress Resupply",
+  "parent": "s2-08",
+  "genes": {
+    "size": 1450,
+    "threat": 3,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 5000,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.88,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 3,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4,
+    "share": 240
+  },
+  "description": "Nurse variants in round two remained undefeated; test donation with better soldier bodies.",
+  "mutation": {
+    "changes": {
+      "size": 1450,
+      "threat": 3,
+      "food": 3,
+      "share": 240,
+      "fill": 0.88,
+      "reserve": 5000,
+      "qThreat": 3
+    },
+    "rationale": "Nurse variants in round two remained undefeated; test donation with better soldier bodies."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 8,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-08",
+    "s3-05"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

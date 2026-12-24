@@ -1,0 +1,123 @@
+.class worker
+.size 1150
+.memory 0
+; Local worker: optional guarded combat, exploit ground energy, then forage.
+    mov 1 -> r7
+    mov TILE_BASE -> r6
+    mov ENEMY -> r5
+    mov 0 -> r4
+    mov 1012 -> r3
+    mov 160 -> r2
+loop:
+    mod bottom-left, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit0 if r0
+    mod bottom, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit1 if r0
+    mod bottom-right, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit2 if r0
+    harvest
+    harvest
+    energy -> r1
+    set-l r1, r3 -> r0
+    goto feedDone if r0
+    mod bottom-left, r6 -> r0
+    set-ne r0, r7 -> r0
+    goto feedNext0 if r0
+    mov 180 -> r1
+    deposit bottom-left, r1
+    goto feedDone if r7
+feedNext0:
+    mod bottom, r6 -> r0
+    set-ne r0, r7 -> r0
+    goto feedNext1 if r0
+    mov 180 -> r1
+    deposit bottom, r1
+    goto feedDone if r7
+feedNext1:
+feedDone:
+    energy -> r1
+    set-ge r1, r3 -> r0
+    goto seek if r0
+    set-g here, r7 -> r0
+    goto loop if r0
+seek:
+    set-g bottom-left, r2 -> r0
+    goto food0 if r0
+next0:
+    set-g bottom, r2 -> r0
+    goto food1 if r0
+next1:
+    mov 9 -> r1
+    rand r1 -> r1
+    move r1
+    harvest
+    set-g here, r7 -> r0
+    goto loop if r0
+    move r1
+    goto loop if r7
+food0:
+    mod bottom-left, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next0 if r0
+    move bottom-left
+    goto loop if r7
+food1:
+    mod bottom, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next1 if r0
+    move bottom
+    goto loop if r7
+hit0:
+    energy -> r1
+    mov 862 -> r0
+    set-l r1, r0 -> r0
+    goto strike0 if r0
+    mov 400 -> r1
+    deposit here, r1
+strike0:
+    mod bottom-left, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom-left
+    mod bottom-left, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom-left
+    goto loop if r7
+hit1:
+    energy -> r1
+    mov 862 -> r0
+    set-l r1, r0 -> r0
+    goto strike1 if r0
+    mov 400 -> r1
+    deposit here, r1
+strike1:
+    mod bottom, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom
+    mod bottom, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom
+    goto loop if r7
+hit2:
+    energy -> r1
+    mov 862 -> r0
+    set-l r1, r0 -> r0
+    goto strike2 if r0
+    mov 400 -> r1
+    deposit here, r1
+strike2:
+    mod bottom-right, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom-right
+    mod bottom-right, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom-right
+    goto loop if r7

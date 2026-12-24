@@ -1,0 +1,50 @@
+{
+  "id": "s1-05",
+  "name": "Apex Nomad",
+  "parent": "g2-14",
+  "genes": {
+    "size": 650,
+    "threat": 2,
+    "food": 0,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 4500,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": false,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Preserve the parent’s rapid random exploration while protecting the mobile queen.",
+  "mutation": {
+    "changes": {
+      "size": 650,
+      "threat": 2,
+      "food": 0,
+      "stay": false,
+      "reserve": 4500,
+      "qFood": 4,
+      "qThreat": 2
+    },
+    "rationale": "Preserve the parent’s rapid random exploration while protecting the mobile queen."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 12,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-05"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

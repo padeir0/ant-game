@@ -1,0 +1,56 @@
+{
+  "id": "s4-14",
+  "name": "Conservative Heavy",
+  "parent": "s3-16",
+  "genes": {
+    "size": 1850,
+    "threat": 2,
+    "food": 4,
+    "harvest": 3,
+    "queenHarvest": 2,
+    "reserve": 4600,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.95,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 1,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "burst": 2
+  },
+  "description": "Larger bodies retain energy through barren terrain and harvest more per action.",
+  "mutation": {
+    "changes": {
+      "size": 1850,
+      "threat": 2,
+      "food": 4,
+      "harvest": 3,
+      "fill": 0.95,
+      "reserve": 4600,
+      "qFood": 4,
+      "burst": 2
+    },
+    "rationale": "Larger bodies retain energy through barren terrain and harvest more per action."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 7,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-16",
+    "s4-14"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

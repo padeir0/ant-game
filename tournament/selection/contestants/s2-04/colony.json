@@ -1,0 +1,52 @@
+{
+  "id": "s2-04",
+  "name": "Grazer Nurse",
+  "parent": "s1-03",
+  "genes": {
+    "size": 900,
+    "threat": 0,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4000,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.88,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true,
+    "share": 160,
+    "birthChecks": 3
+  },
+  "description": "Test local donation by nearly full workers to nearby allies, including comatose ants.",
+  "mutation": {
+    "changes": {
+      "size": 900,
+      "share": 160,
+      "food": 2,
+      "fill": 0.88,
+      "reserve": 4000,
+      "birthChecks": 3
+    },
+    "rationale": "Test local donation by nearly full workers to nearby allies, including comatose ants."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 4,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-03",
+    "s2-04"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

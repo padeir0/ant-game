@@ -1,0 +1,57 @@
+{
+  "id": "s4-13",
+  "name": "Conservative Relay",
+  "parent": "s3-16",
+  "genes": {
+    "size": 1400,
+    "threat": 2,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4950,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.9,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 1,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "share": 220,
+    "burst": 2
+  },
+  "description": "Resupply variants donated substantially and remained undefeated; test local revival and distributed energy without broad combat.",
+  "mutation": {
+    "changes": {
+      "size": 1400,
+      "threat": 2,
+      "food": 3,
+      "share": 220,
+      "fill": 0.9,
+      "burst": 2,
+      "reserve": 4950,
+      "qFood": 4
+    },
+    "rationale": "Resupply variants donated substantially and remained undefeated; test local revival and distributed energy without broad combat."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 14,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-16",
+    "s4-13"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

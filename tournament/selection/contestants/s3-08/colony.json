@@ -1,0 +1,54 @@
+{
+  "id": "s3-08",
+  "name": "Heavy Drainer",
+  "parent": "s2-13",
+  "genes": {
+    "size": 1700,
+    "threat": 4,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4500,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "drain": 750,
+    "attackFirst": true
+  },
+  "description": "Large body gives 1105 attack cap; make room for actual theft by dropping a local reserve before a strike.",
+  "mutation": {
+    "changes": {
+      "size": 1700,
+      "drain": 750,
+      "attackFirst": true,
+      "threat": 4,
+      "food": 3,
+      "reserve": 4500
+    },
+    "rationale": "Large body gives 1105 attack cap; make room for actual theft by dropping a local reserve before a strike."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 4,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-08"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

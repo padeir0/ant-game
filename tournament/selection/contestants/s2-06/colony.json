@@ -1,0 +1,53 @@
+{
+  "id": "s2-06",
+  "name": "Grazer Rush",
+  "parent": "s1-03",
+  "genes": {
+    "size": 700,
+    "threat": 1,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4500,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": false,
+    "fill": 0.92,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3
+  },
+  "description": "Faster exploration and reserve-protected queen, contrasting the slow stay-and-fill parent.",
+  "mutation": {
+    "changes": {
+      "size": 700,
+      "threat": 1,
+      "food": 2,
+      "stay": false,
+      "harvest": 2,
+      "reserve": 4500,
+      "birthChecks": 3,
+      "qFood": 3
+    },
+    "rationale": "Faster exploration and reserve-protected queen, contrasting the slow stay-and-fill parent."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 14,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-03",
+    "s2-06"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "s1-04",
+  "name": "Apex Raider",
+  "parent": "g2-14",
+  "genes": {
+    "size": 950,
+    "threat": 4,
+    "food": 2,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 2800,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Larger capacity raises theft and harvest throughput; check twice before repeated attack.",
+  "mutation": {
+    "changes": {
+      "size": 950,
+      "threat": 4,
+      "food": 2,
+      "hits": 2,
+      "reserve": 2800,
+      "qThreat": 2
+    },
+    "rationale": "Larger capacity raises theft and harvest throughput; check twice before repeated attack."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 3,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

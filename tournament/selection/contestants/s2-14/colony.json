@@ -1,0 +1,52 @@
+{
+  "id": "s2-14",
+  "name": "Raider Scout",
+  "parent": "s1-04",
+  "genes": {
+    "size": 740,
+    "threat": 3,
+    "food": 1,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 4200,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": false,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 3,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3
+  },
+  "description": "Use a lighter compact attack-and-roam controller, balanced by stronger queen reserve.",
+  "mutation": {
+    "changes": {
+      "size": 740,
+      "threat": 3,
+      "food": 1,
+      "stay": false,
+      "reserve": 4200,
+      "birthChecks": 3,
+      "qThreat": 3
+    },
+    "rationale": "Use a lighter compact attack-and-roam controller, balanced by stronger queen reserve."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 15,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-14"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

@@ -83,3 +83,5 @@ npm test
 ```
 
 The two generation JSON files contain all 32 class programs, full match logs, and standings; summary.json contains tuning, ranking, and champion source; champions.json contains the selected three programs. The embedding script generates src/champions.js, which the application loads as its built-in default colony list. The former Wanderers and Sentinels remain available programmatically via legacyBuiltins() for comparison.
+
+For the later four-generation artificial selection and all 96 archived original/new contestants, see [selection/README.md](selection/README.md).

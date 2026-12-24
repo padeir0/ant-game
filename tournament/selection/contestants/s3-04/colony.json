@@ -1,0 +1,54 @@
+{
+  "id": "s3-04",
+  "name": "Fortress Royal Raid",
+  "parent": "s2-08",
+  "genes": {
+    "size": 1400,
+    "threat": 3,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 4700,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 6,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4,
+    "qDrain": 1800
+  },
+  "description": "Let the queen actively drain nearby enemies when its reserve and storage allow; retain defensive soldiers.",
+  "mutation": {
+    "changes": {
+      "size": 1400,
+      "threat": 3,
+      "food": 2,
+      "reserve": 4700,
+      "qThreat": 6,
+      "qDrain": 1800,
+      "qHits": 2
+    },
+    "rationale": "Let the queen actively drain nearby enemies when its reserve and storage allow; retain defensive soldiers."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 9,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-08",
+    "s3-04"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

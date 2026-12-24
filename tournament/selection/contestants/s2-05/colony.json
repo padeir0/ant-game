@@ -1,0 +1,52 @@
+{
+  "id": "s2-05",
+  "name": "Grazer Armed",
+  "parent": "s1-03",
+  "genes": {
+    "size": 900,
+    "threat": 2,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4300,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.92,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4
+  },
+  "description": "Combine efficient grazing with short defensive scans and queen self-defense.",
+  "mutation": {
+    "changes": {
+      "size": 900,
+      "threat": 2,
+      "hits": 1,
+      "food": 2,
+      "reserve": 4300,
+      "birthChecks": 4,
+      "qThreat": 2
+    },
+    "rationale": "Combine efficient grazing with short defensive scans and queen self-defense."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 11,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-03",
+    "s2-05"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

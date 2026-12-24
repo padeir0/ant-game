@@ -1,0 +1,53 @@
+{
+  "id": "s3-16",
+  "name": "Refit Conservative",
+  "parent": "s2-12",
+  "genes": {
+    "size": 1350,
+    "threat": 2,
+    "food": 4,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 5050,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.93,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 1,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3
+  },
+  "description": "Prioritize foraging and survival to distinguish genuine offensive gains from endurance alone.",
+  "mutation": {
+    "changes": {
+      "size": 1350,
+      "threat": 2,
+      "food": 4,
+      "harvest": 2,
+      "fill": 0.93,
+      "reserve": 5050,
+      "qThreat": 1
+    },
+    "rationale": "Prioritize foraging and survival to distinguish genuine offensive gains from endurance alone."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 3,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-16"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

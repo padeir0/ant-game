@@ -1,0 +1,58 @@
+{
+  "id": "s4-01",
+  "name": "Predator Longstride",
+  "parent": "s3-12",
+  "genes": {
+    "size": 1200,
+    "threat": 3,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4700,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 450,
+    "burst": 3,
+    "qBurst": 2
+  },
+  "description": "Only Predator won in round three. Retain energy-cache combat, increase range with persistent three-step travel to find more enemies.",
+  "mutation": {
+    "changes": {
+      "size": 1200,
+      "threat": 3,
+      "food": 2,
+      "drain": 450,
+      "burst": 3,
+      "reserve": 4700,
+      "qBurst": 2
+    },
+    "rationale": "Only Predator won in round three. Retain energy-cache combat, increase range with persistent three-step travel to find more enemies."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 1,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-12",
+    "s4-01"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

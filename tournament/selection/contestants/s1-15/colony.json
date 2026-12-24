@@ -1,0 +1,50 @@
+{
+  "id": "s1-15",
+  "name": "Nimbus Bulwark",
+  "parent": "g2-09",
+  "genes": {
+    "size": 1050,
+    "threat": 5,
+    "food": 2,
+    "harvest": 1,
+    "queenHarvest": 1,
+    "reserve": 4000,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 3,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Prioritize queen longevity and bigger defenders.",
+  "mutation": {
+    "changes": {
+      "size": 1050,
+      "threat": 5,
+      "food": 2,
+      "hits": 2,
+      "reserve": 4000,
+      "qFood": 3,
+      "qThreat": 3
+    },
+    "rationale": "Prioritize queen longevity and bigger defenders."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 2,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

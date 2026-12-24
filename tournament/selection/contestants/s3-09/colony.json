@@ -1,0 +1,55 @@
+{
+  "id": "s3-09",
+  "name": "Heavy Shock Troops",
+  "parent": "s2-13",
+  "genes": {
+    "size": 2200,
+    "threat": 4,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4000,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "drain": 850,
+    "attackFirst": true
+  },
+  "description": "One large hit can disable smaller workers and the high body improves endurance; test spawn investment tradeoff.",
+  "mutation": {
+    "changes": {
+      "size": 2200,
+      "threat": 4,
+      "food": 3,
+      "harvest": 2,
+      "drain": 850,
+      "attackFirst": true,
+      "reserve": 4000
+    },
+    "rationale": "One large hit can disable smaller workers and the high body improves endurance; test spawn investment tradeoff."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 2,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-09"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "s4-11",
+  "name": "Shock Royal Patrol",
+  "parent": "s3-09",
+  "genes": {
+    "size": 1850,
+    "threat": 3,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4550,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 4,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "drain": 650,
+    "attackFirst": true,
+    "burst": 2,
+    "qBurst": 3
+  },
+  "description": "Keep queen mobile and defend locally; more movement attempts expose the colony to fresh energy and foes.",
+  "mutation": {
+    "changes": {
+      "size": 1850,
+      "threat": 3,
+      "food": 2,
+      "drain": 650,
+      "burst": 2,
+      "reserve": 4550,
+      "qThreat": 4,
+      "qFood": 3,
+      "qBurst": 3
+    },
+    "rationale": "Keep queen mobile and defend locally; more movement attempts expose the colony to fresh energy and foes."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 5,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-09",
+    "s4-11"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

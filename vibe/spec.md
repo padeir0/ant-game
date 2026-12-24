@@ -454,5 +454,6 @@ No visual realism, physics simulation, health system, separate food inventories,
 | D28 | Exact `.const` and `.enum` declaration syntax, assembled instruction counting conventions, and additional `abs`, `sqrt`, `sin`, `cos`, and `atan2` instructions. | Proposed |
 | D29 | An all-comatose colony loses at the end of a committed cycle if its opponent remains active; simultaneous inactivity draws. | Confirmed |
 | D30 | Apply the approved resource-rich combat tuning with a 64×64 world; retain the base spawn formula, other opcode fees, and unchanged individual ant mechanics. | Confirmed |
+| D31 | Four further 16-contestant generations via code/log-informed mutations of the immediately previous three champions; preserve all contestants and match logs, document final champions. | Confirmed |
 
 **Before implementation:** approve the proposed defaults, particularly the shared neighborhood/sensing tile encoding, direction codes, numeric validation and payload semantics, constant declaration syntax and additional math instructions, exact commit ordering and target binding, retention of data across coma, map-generation and placement parameters, and unresolved contract details. The victory rule and current numerical tuning were subsequently approved (D29–D30). No Git repository is required for reviewing this document.

@@ -1,0 +1,50 @@
+{
+  "id": "s1-13",
+  "name": "Nimbus Wanderer",
+  "parent": "g2-09",
+  "genes": {
+    "size": 650,
+    "threat": 2,
+    "food": 1,
+    "harvest": 1,
+    "queenHarvest": 1,
+    "reserve": 3500,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Short, economical worker program paired with mobile reserve-aware queen.",
+  "mutation": {
+    "changes": {
+      "size": 650,
+      "threat": 2,
+      "food": 1,
+      "harvest": 1,
+      "reserve": 3500,
+      "qFood": 3,
+      "qMobile": true
+    },
+    "rationale": "Short, economical worker program paired with mobile reserve-aware queen."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 10,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-13"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

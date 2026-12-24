@@ -1,0 +1,48 @@
+{
+  "id": "s1-12",
+  "name": "Nimbus Navigator",
+  "parent": "g2-09",
+  "genes": {
+    "size": 650,
+    "threat": 4,
+    "food": 4,
+    "harvest": 1,
+    "queenHarvest": 1,
+    "reserve": 2500,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Keep Nimbus’s moderate defense; add opportunistic resource navigation.",
+  "mutation": {
+    "changes": {
+      "size": 650,
+      "threat": 4,
+      "food": 4,
+      "reserve": 2500,
+      "qFood": 4
+    },
+    "rationale": "Keep Nimbus’s moderate defense; add opportunistic resource navigation."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 7,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-12"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

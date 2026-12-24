@@ -1,0 +1,51 @@
+{
+  "id": "s2-03",
+  "name": "Grazer Fast Harvest",
+  "parent": "s1-03",
+  "genes": {
+    "size": 1100,
+    "threat": 0,
+    "food": 4,
+    "harvest": 3,
+    "queenHarvest": 2,
+    "reserve": 4200,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.96,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3
+  },
+  "description": "Heavy workers persist longer; drain patches with three inexpensive harvests.",
+  "mutation": {
+    "changes": {
+      "size": 1100,
+      "harvest": 3,
+      "food": 4,
+      "fill": 0.96,
+      "reserve": 4200,
+      "birthChecks": 3
+    },
+    "rationale": "Heavy workers persist longer; drain patches with three inexpensive harvests."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 13,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-03",
+    "s2-03"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

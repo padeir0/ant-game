@@ -1,0 +1,51 @@
+{
+  "id": "s1-10",
+  "name": "Vanguard Guard Queen",
+  "parent": "g2-13",
+  "genes": {
+    "size": 650,
+    "threat": 4,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 3800,
+    "rotation": 3,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 6,
+    "qHits": 2,
+    "qMobile": true
+  },
+  "description": "Queen actively defends and refuels by attacking; workers have shorter guard loops.",
+  "mutation": {
+    "changes": {
+      "size": 650,
+      "threat": 4,
+      "food": 2,
+      "hits": 2,
+      "reserve": 3800,
+      "qThreat": 6,
+      "qHits": 2,
+      "qFood": 3
+    },
+    "rationale": "Queen actively defends and refuels by attacking; workers have shorter guard loops."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 8,
+  "ancestry": [
+    "g1-15",
+    "g2-13",
+    "s1-10"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

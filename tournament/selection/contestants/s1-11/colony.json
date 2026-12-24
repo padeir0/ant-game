@@ -1,0 +1,51 @@
+{
+  "id": "s1-11",
+  "name": "Vanguard Economy",
+  "parent": "g2-13",
+  "genes": {
+    "size": 480,
+    "threat": 2,
+    "food": 3,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 1900,
+    "rotation": 3,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Reduce instruction count and worker cost; focus scarce turns on finding energy.",
+  "mutation": {
+    "changes": {
+      "size": 480,
+      "threat": 2,
+      "food": 3,
+      "hits": 1,
+      "harvest": 1,
+      "reserve": 1900,
+      "qFood": 4,
+      "qThreat": 0
+    },
+    "rationale": "Reduce instruction count and worker cost; focus scarce turns on finding energy."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 14,
+  "ancestry": [
+    "g1-15",
+    "g2-13",
+    "s1-11"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

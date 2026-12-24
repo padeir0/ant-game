@@ -56,9 +56,9 @@ test('all tuned replay outcomes obey active-ant victory rule',()=>{
   else assert.equal(m.reason,'No active ants remain');
  }
 });
-test('built-in colonies are exactly the tuned top three second-round programs in ranked order',()=>{
- const defaults=B.builtins();
- assert.equal(defaults.length,3);assert.deepEqual(defaults,champs);
+test('historical tuned champion snapshot preserves the top three second-round programs in ranked order',()=>{
+ const defaults=champs;
+ assert.equal(defaults.length,3);
  for(let i=0;i<3;i++){
   const entrant=tunedTwo.entrants.find(c=>c.id===tunedTwo.leaderboard[i].id);
   assert.equal(defaults[i].origin.id,entrant.id);

@@ -1,0 +1,50 @@
+{
+  "id": "s1-03",
+  "name": "Apex Grazer",
+  "parent": "g2-14",
+  "genes": {
+    "size": 800,
+    "threat": 0,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 3000,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.92,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Invest in durable resource specialists and a queen that does not spend its last energy.",
+  "mutation": {
+    "changes": {
+      "size": 800,
+      "threat": 0,
+      "food": 3,
+      "harvest": 2,
+      "fill": 0.92,
+      "reserve": 3000,
+      "qFood": 4
+    },
+    "rationale": "Invest in durable resource specialists and a queen that does not spend its last energy."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 1,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-03"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

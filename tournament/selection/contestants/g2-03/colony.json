@@ -1,0 +1,28 @@
+{
+  "id": "g2-03",
+  "name": "G2-03",
+  "description": "Evolved ant policy: 570 energy worker · 3 threat checks · 1 food checks.",
+  "queen": "queen",
+  "genes": {
+    "size": 570,
+    "threat": 3,
+    "food": 1,
+    "harvest": 1,
+    "doubleHit": false,
+    "queenHarvest": 1,
+    "reserve": 451,
+    "rotation": 2,
+    "reverse": false
+  },
+  "parent": "g1-14",
+  "cohort": "historical-2",
+  "rank": 9,
+  "ancestry": [
+    "g1-14",
+    "g2-03"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

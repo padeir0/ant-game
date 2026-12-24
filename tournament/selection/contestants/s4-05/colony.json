@@ -1,0 +1,59 @@
+{
+  "id": "s4-05",
+  "name": "Predator Rescue",
+  "parent": "s3-12",
+  "genes": {
+    "size": 1150,
+    "threat": 3,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4900,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.88,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 400,
+    "share": 180,
+    "burst": 2
+  },
+  "description": "Combine economical movement, surplus donation, and the successful predator tactic; tests cooperation with offensive headroom.",
+  "mutation": {
+    "changes": {
+      "size": 1150,
+      "threat": 3,
+      "food": 2,
+      "share": 180,
+      "fill": 0.88,
+      "drain": 400,
+      "burst": 2,
+      "reserve": 4900
+    },
+    "rationale": "Combine economical movement, surplus donation, and the successful predator tactic; tests cooperation with offensive headroom."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 16,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-12",
+    "s4-05"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

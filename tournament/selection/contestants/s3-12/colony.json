@@ -1,0 +1,54 @@
+{
+  "id": "s3-12",
+  "name": "Refit Fast Predator",
+  "parent": "s2-12",
+  "genes": {
+    "size": 1050,
+    "threat": 4,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4800,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 400
+  },
+  "description": "Refit was unbeaten and queen survived all matches; economical worker can beat larger targets to contested moves.",
+  "mutation": {
+    "changes": {
+      "size": 1050,
+      "threat": 4,
+      "food": 2,
+      "attackFirst": true,
+      "drain": 400,
+      "reserve": 4800
+    },
+    "rationale": "Refit was unbeaten and queen survived all matches; economical worker can beat larger targets to contested moves."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 1,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-12"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

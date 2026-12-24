@@ -4,95 +4,159 @@
   const champions = [
   {
     "id": "champion-1",
-    "name": "Apex (G2-14)",
-    "description": "Tournament #1 — Evolved ant policy: 650 energy worker · 2 threat checks · 0 food checks.",
+    "name": "Predator Longstride (S4-01)",
+    "description": "Guided selection #1 — Only Predator won in round three. Retain energy-cache combat, increase range with persistent three-step travel to find more enemies.",
     "queen": "queen",
     "classes": [
       {
         "file": "queen.ant",
-        "source": ".class queen\n.size 8000\n.memory 0\n; Equal 8000-energy starting queen. Reserve influences hatch/roam balance.\n.const NINE 9\n.const THRESHOLD 872\nstart:\n    mov 1 -> r7\n    mov NINE -> r6\nloop:\n    harvest\n    harvest\n    energy -> r0\n    mov THRESHOLD -> r1\n    set-ge r0, r1 -> r2\n    goto birth if r2\n    rand r6 -> r1\n    move r1\n    goto loop if r7\nbirth:\n    rand r6 -> r1\n    spawn worker, r1\n    goto loop if r7\n"
+        "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 6092 -> r3\n    mov 320 -> r2\nloop:\n    harvest\n    harvest\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nbirth:\n    mod bottom-left, r6 -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mod bottom, r6 -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mod bottom-right, r6 -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
       },
       {
         "file": "worker.ant",
-        "source": ".class worker\n.size 650\n.memory 0\n; Generated worker: harvest, scan for threats, optionally seek energy, explore.\n.const NINE 9\nstart:\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\nloop:\n    harvest\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov NINE -> r0\n    rand r0 -> r1\n    move r1\n    goto loop if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        "source": ".class worker\n.size 1200\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1020 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod bottom-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 900 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 900 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike1:\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 900 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
       }
     ],
     "origin": {
-      "id": "g2-14",
-      "parent": "g1-13",
+      "id": "s4-01",
+      "parent": "s3-12",
       "genes": {
-        "size": 650,
-        "threat": 2,
-        "food": 0,
-        "harvest": 1,
-        "doubleHit": false,
+        "size": 1200,
+        "threat": 3,
+        "food": 2,
+        "harvest": 2,
         "queenHarvest": 2,
-        "reserve": 180,
+        "reserve": 4700,
         "rotation": 6,
-        "reverse": true
-      }
+        "reverse": true,
+        "hits": 2,
+        "stay": true,
+        "fill": 0.85,
+        "foodMin": 20,
+        "qStay": true,
+        "qFood": 2,
+        "qFoodMin": 40,
+        "qThreat": 2,
+        "qHits": 1,
+        "qMobile": true,
+        "birthChecks": 3,
+        "attackFirst": true,
+        "drain": 450,
+        "burst": 3,
+        "qBurst": 2
+      },
+      "ancestry": [
+        "g1-13",
+        "g2-14",
+        "s1-04",
+        "s2-12",
+        "s3-12",
+        "s4-01"
+      ]
     }
   },
   {
     "id": "champion-2",
-    "name": "Vanguard (G2-13)",
-    "description": "Tournament #2 — Evolved ant policy: 650 energy worker · 6 threat checks · 2 food checks.",
+    "name": "Shock Lancers (S4-07)",
+    "description": "Guided selection #2 — Shock Troops had high stored energy but no wins. Shorter scans and directional bursts seek encounters; heavy attack capacity remains.",
     "queen": "queen",
     "classes": [
       {
         "file": "queen.ant",
-        "source": ".class queen\n.size 8000\n.memory 0\n; Equal 8000-energy starting queen. Reserve influences hatch/roam balance.\n.const NINE 9\n.const THRESHOLD 1338\nstart:\n    mov 1 -> r7\n    mov NINE -> r6\nloop:\n    harvest\n    harvest\n    energy -> r0\n    mov THRESHOLD -> r1\n    set-ge r0, r1 -> r2\n    goto birth if r2\n    rand r6 -> r1\n    move r1\n    goto loop if r7\nbirth:\n    rand r6 -> r1\n    spawn worker, r1\n    goto loop if r7\n"
+        "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 6692 -> r3\n    mov 320 -> r2\nloop:\n    harvest\n    harvest\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mod bottom-left, r6 -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mod bottom, r6 -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mod bottom-right, r6 -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    mod right, r6 -> r0\n    goto birthnext3 if r0\n    spawn worker, right\n    goto seek if r7\nbirthnext3:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
       },
       {
         "file": "worker.ant",
-        "source": ".class worker\n.size 650\n.memory 0\n; Generated worker: harvest, scan for threats, optionally seek energy, explore.\n.const NINE 9\nstart:\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\nloop:\n    harvest\n    harvest\n    mod right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod top-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mod top-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mod left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit5 if r0\n    mov 0 -> r4\n    set-g right, here -> r0\n    goto checkfood0 if r0\nfoodnext0:\n    set-g top-right, here -> r0\n    goto checkfood1 if r0\nfoodnext1:\n    mov NINE -> r0\n    rand r0 -> r1\n    move r1\n    goto loop if r7\nhit0:\n    attack right\n    attack right\n    goto loop if r7\nhit1:\n    attack top-right\n    attack top-right\n    goto loop if r7\nhit2:\n    attack top\n    attack top\n    goto loop if r7\nhit3:\n    attack top-left\n    attack top-left\n    goto loop if r7\nhit4:\n    attack left\n    attack left\n    goto loop if r7\nhit5:\n    attack bottom-left\n    attack bottom-left\n    goto loop if r7\ncheckfood0:\n    mod right, r6 -> r0\n    set-e r0, r4 -> r0\n    goto gofood0 if r0\n    goto foodnext0 if r7\ngofood0:\n    move right\n    goto loop if r7\ncheckfood1:\n    mod top-right, r6 -> r0\n    set-e r0, r4 -> r0\n    goto gofood1 if r0\n    goto foodnext1 if r7\ngofood1:\n    move top-right\n    goto loop if r7\n"
+        "source": ".class worker\n.size 2400\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 2040 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod bottom-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike1:\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
       }
     ],
     "origin": {
-      "id": "g2-13",
-      "parent": "g1-15",
+      "id": "s4-07",
+      "parent": "s3-09",
       "genes": {
-        "size": 650,
-        "threat": 6,
+        "size": 2400,
+        "threat": 3,
         "food": 2,
         "harvest": 2,
-        "doubleHit": true,
         "queenHarvest": 2,
-        "reserve": 582,
-        "rotation": 3,
-        "reverse": true
-      }
+        "reserve": 4100,
+        "rotation": 6,
+        "reverse": true,
+        "hits": 2,
+        "stay": true,
+        "fill": 0.85,
+        "foodMin": 20,
+        "qStay": true,
+        "qFood": 3,
+        "qFoodMin": 40,
+        "qThreat": 2,
+        "qHits": 1,
+        "qMobile": true,
+        "birthChecks": 4,
+        "drain": 950,
+        "attackFirst": true,
+        "burst": 3
+      },
+      "ancestry": [
+        "g1-13",
+        "g2-14",
+        "s1-04",
+        "s2-13",
+        "s3-09",
+        "s4-07"
+      ]
     }
   },
   {
     "id": "champion-3",
-    "name": "Nimbus (G2-09)",
-    "description": "Tournament #3 — Evolved ant policy: 650 energy worker · 4 threat checks · 0 food checks.",
+    "name": "Predator Vanguard (S4-02)",
+    "description": "Guided selection #3 — Faster smaller attack-first workers expand while the queen preserves a strong reserve; test cheaper spawn overhead and contest priority.",
     "queen": "queen",
     "classes": [
       {
         "file": "queen.ant",
-        "source": ".class queen\n.size 8000\n.memory 0\n; Equal 8000-energy starting queen. Reserve influences hatch/roam balance.\n.const NINE 9\n.const THRESHOLD 1152\nstart:\n    mov 1 -> r7\n    mov NINE -> r6\nloop:\n    harvest\n    energy -> r0\n    mov THRESHOLD -> r1\n    set-ge r0, r1 -> r2\n    goto birth if r2\n    rand r6 -> r1\n    move r1\n    goto loop if r7\nbirth:\n    rand r6 -> r1\n    spawn worker, r1\n    goto loop if r7\n"
+        "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 5805 -> r3\n    mov 320 -> r2\nloop:\n    harvest\n    harvest\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    set-g here, r7 -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mod bottom, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mod bottom-left, r6 -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mod bottom, r6 -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mod bottom-right, r6 -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
       },
       {
         "file": "worker.ant",
-        "source": ".class worker\n.size 650\n.memory 0\n; Generated worker: harvest, scan for threats, optionally seek energy, explore.\n.const NINE 9\nstart:\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\nloop:\n    harvest\n    mod top-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod top, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod top-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mod left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mov NINE -> r0\n    rand r0 -> r1\n    move r1\n    goto loop if r7\nhit0:\n    attack top-right\n    goto loop if r7\nhit1:\n    attack top\n    goto loop if r7\nhit2:\n    attack top-left\n    goto loop if r7\nhit3:\n    attack left\n    goto loop if r7\n"
+        "source": ".class worker\n.size 850\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 722 -> r3\n    mov 160 -> r2\nloop:\n    mod bottom-left, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mod bottom, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mod bottom-right, r6 -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\nseek:\n    set-g bottom-left, r2 -> r0\n    goto food0 if r0\nnext0:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    harvest\n    set-g here, r7 -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 637 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 320 -> r1\n    deposit here, r1\nstrike0:\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mod bottom-left, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 637 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 320 -> r1\n    deposit here, r1\nstrike1:\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mod bottom, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 637 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 320 -> r1\n    deposit here, r1\nstrike2:\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mod bottom-right, r6 -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
       }
     ],
     "origin": {
-      "id": "g2-09",
-      "parent": "g1-14",
+      "id": "s4-02",
+      "parent": "s3-12",
       "genes": {
-        "size": 650,
-        "threat": 4,
-        "food": 0,
-        "harvest": 1,
-        "doubleHit": false,
-        "queenHarvest": 1,
-        "reserve": 451,
-        "rotation": 2,
-        "reverse": true
-      }
+        "size": 850,
+        "threat": 3,
+        "food": 1,
+        "harvest": 2,
+        "queenHarvest": 2,
+        "reserve": 4800,
+        "rotation": 6,
+        "reverse": true,
+        "hits": 2,
+        "stay": false,
+        "fill": 0.85,
+        "foodMin": 20,
+        "qStay": true,
+        "qFood": 3,
+        "qFoodMin": 40,
+        "qThreat": 2,
+        "qHits": 1,
+        "qMobile": true,
+        "birthChecks": 3,
+        "attackFirst": true,
+        "drain": 320,
+        "burst": 3
+      },
+      "ancestry": [
+        "g1-13",
+        "g2-14",
+        "s1-04",
+        "s2-12",
+        "s3-12",
+        "s4-02"
+      ]
     }
   }
 ];

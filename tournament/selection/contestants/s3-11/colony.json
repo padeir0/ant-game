@@ -1,0 +1,56 @@
+{
+  "id": "s3-11",
+  "name": "Heavy Hunter Queen",
+  "parent": "s2-13",
+  "genes": {
+    "size": 1600,
+    "threat": 4,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4600,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 5,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4,
+    "attackFirst": true,
+    "qDrain": 1600
+  },
+  "description": "Aggressive queen checks more adjacent directions and occasionally frees storage to drain enemies.",
+  "mutation": {
+    "changes": {
+      "size": 1600,
+      "threat": 4,
+      "food": 2,
+      "attackFirst": true,
+      "reserve": 4600,
+      "qThreat": 5,
+      "qDrain": 1600,
+      "qHits": 2
+    },
+    "rationale": "Aggressive queen checks more adjacent directions and occasionally frees storage to drain enemies."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 15,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-11"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

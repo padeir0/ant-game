@@ -1,0 +1,59 @@
+{
+  "id": "s4-16",
+  "name": "Conservative Balanced",
+  "parent": "s3-16",
+  "genes": {
+    "size": 1450,
+    "threat": 3,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4950,
+    "rotation": 0,
+    "reverse": false,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.9,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 1,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "burst": 2
+  },
+  "description": "Test balanced first-strike order, new bearing, and more efficient exploration while retaining a food-based economy.",
+  "mutation": {
+    "changes": {
+      "size": 1450,
+      "threat": 3,
+      "food": 3,
+      "rotation": 0,
+      "reverse": false,
+      "attackFirst": true,
+      "fill": 0.9,
+      "reserve": 4950,
+      "qFood": 4,
+      "burst": 2
+    },
+    "rationale": "Test balanced first-strike order, new bearing, and more efficient exploration while retaining a food-based economy."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 8,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-16",
+    "s4-16"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

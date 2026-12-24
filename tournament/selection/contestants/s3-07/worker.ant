@@ -1,0 +1,114 @@
+.class worker
+.size 1700
+.memory 0
+; Local worker: optional guarded combat, exploit ground energy, then forage.
+    mov 1 -> r7
+    mov TILE_BASE -> r6
+    mov ENEMY -> r5
+    mov 0 -> r4
+    mov 1445 -> r3
+    mov 160 -> r2
+loop:
+    mod bottom-left, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit0 if r0
+    mod bottom, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit1 if r0
+    mod bottom-right, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit2 if r0
+    mod right, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit3 if r0
+    harvest
+    harvest
+    energy -> r1
+    set-ge r1, r3 -> r0
+    goto seek if r0
+    set-g here, r7 -> r0
+    goto loop if r0
+seek:
+    sense -> r0, r1, r2
+    mod r2, r6 -> r2
+    set-e r2, r5 -> r2
+    goto chase if r2
+    sense -> r0, r1, r2
+    mod r2, r6 -> r2
+    set-e r2, r5 -> r2
+    goto chase if r2
+    sense -> r0, r1, r2
+    mod r2, r6 -> r2
+    set-e r2, r5 -> r2
+    goto chase if r2
+    mov 160 -> r2
+    goto normalMove if r7
+chase:
+    position -> r2, r3
+    set-g r0, r2 -> r4
+    set-l r0, r2 -> r0
+    sub r4, r0 -> r0
+    set-g r1, r3 -> r4
+    set-l r1, r3 -> r1
+    sub r4, r1 -> r1
+    mov 3 -> r4
+    mul r1, r4 -> r1
+    add r0, r1 -> r0
+    mov 4 -> r4
+    add r0, r4 -> r0
+    move r0
+    mov 0 -> r4
+    mov 1445 -> r3
+    mov 160 -> r2
+    goto loop if r7
+normalMove:
+    set-g bottom-left, r2 -> r0
+    goto food0 if r0
+next0:
+    set-g bottom, r2 -> r0
+    goto food1 if r0
+next1:
+    mov 9 -> r1
+    rand r1 -> r1
+    move r1
+    goto loop if r7
+food0:
+    mod bottom-left, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next0 if r0
+    move bottom-left
+    goto loop if r7
+food1:
+    mod bottom, r6 -> r0
+    set-ne r0, r4 -> r0
+    goto next1 if r0
+    move bottom
+    goto loop if r7
+hit0:
+    attack bottom-left
+    mod bottom-left, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom-left
+    goto loop if r7
+hit1:
+    attack bottom
+    mod bottom, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom
+    goto loop if r7
+hit2:
+    attack bottom-right
+    mod bottom-right, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack bottom-right
+    goto loop if r7
+hit3:
+    attack right
+    mod right, r6 -> r0
+    set-ne r0, r5 -> r0
+    goto loop if r0
+    attack right
+    goto loop if r7

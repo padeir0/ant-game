@@ -1,0 +1,58 @@
+{
+  "id": "s4-07",
+  "name": "Shock Lancers",
+  "parent": "s3-09",
+  "genes": {
+    "size": 2400,
+    "threat": 3,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4100,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "drain": 950,
+    "attackFirst": true,
+    "burst": 3
+  },
+  "description": "Shock Troops had high stored energy but no wins. Shorter scans and directional bursts seek encounters; heavy attack capacity remains.",
+  "mutation": {
+    "changes": {
+      "size": 2400,
+      "threat": 3,
+      "food": 2,
+      "drain": 950,
+      "burst": 3,
+      "harvest": 2,
+      "reserve": 4100,
+      "qFood": 3
+    },
+    "rationale": "Shock Troops had high stored energy but no wins. Shorter scans and directional bursts seek encounters; heavy attack capacity remains."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 2,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-09",
+    "s4-07"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

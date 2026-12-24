@@ -1,0 +1,48 @@
+{
+  "id": "s2-01",
+  "name": "Grazer Careful Birth",
+  "parent": "s1-03",
+  "genes": {
+    "size": 800,
+    "threat": 0,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4000,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.92,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": false,
+    "birthChecks": 3
+  },
+  "description": "Grazer won six despite no combat, but 561 of 1584 birth attempts failed. Check open tiles and hatch on food with a larger reserve.",
+  "mutation": {
+    "changes": {
+      "birthChecks": 3,
+      "reserve": 4000,
+      "qMobile": false
+    },
+    "rationale": "Grazer won six despite no combat, but 561 of 1584 birth attempts failed. Check open tiles and hatch on food with a larger reserve."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 16,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-03",
+    "s2-01"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

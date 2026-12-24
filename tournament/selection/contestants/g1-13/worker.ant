@@ -1,0 +1,27 @@
+.class worker
+.size 650
+.memory 0
+; Generated worker: harvest, scan for threats, optionally seek energy, explore.
+.const NINE 9
+start:
+    mov 1 -> r7
+    mov TILE_BASE -> r6
+    mov ENEMY -> r5
+loop:
+    harvest
+    mod bottom-left, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit0 if r0
+    mod left, r6 -> r0
+    set-e r0, r5 -> r0
+    goto hit1 if r0
+    mov NINE -> r0
+    rand r0 -> r1
+    move r1
+    goto loop if r7
+hit0:
+    attack bottom-left
+    goto loop if r7
+hit1:
+    attack left
+    goto loop if r7

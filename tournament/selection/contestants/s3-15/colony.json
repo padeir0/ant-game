@@ -1,0 +1,55 @@
+{
+  "id": "s3-15",
+  "name": "Refit Sweeper",
+  "parent": "s2-12",
+  "genes": {
+    "size": 1150,
+    "threat": 6,
+    "food": 1,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 5000,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 3,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 400
+  },
+  "description": "Trade movement cadence for broad local combat and three guarded repeated strikes.",
+  "mutation": {
+    "changes": {
+      "size": 1150,
+      "threat": 6,
+      "food": 1,
+      "attackFirst": true,
+      "hits": 3,
+      "drain": 400,
+      "reserve": 5000
+    },
+    "rationale": "Trade movement cadence for broad local combat and three guarded repeated strikes."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 10,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-15"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

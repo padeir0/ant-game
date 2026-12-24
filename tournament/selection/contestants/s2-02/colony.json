@@ -1,0 +1,49 @@
+{
+  "id": "s2-02",
+  "name": "Grazer Deep Reserve",
+  "parent": "s1-03",
+  "genes": {
+    "size": 1000,
+    "threat": 0,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 5500,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.92,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4
+  },
+  "description": "Grazer queen survived 26/30; preserve more energy and move to new food after birthing.",
+  "mutation": {
+    "changes": {
+      "size": 1000,
+      "reserve": 5500,
+      "birthChecks": 4,
+      "qFood": 4
+    },
+    "rationale": "Grazer queen survived 26/30; preserve more energy and move to new food after birthing."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 6,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-03",
+    "s2-02"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

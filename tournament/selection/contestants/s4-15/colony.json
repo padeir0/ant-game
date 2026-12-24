@@ -1,0 +1,56 @@
+{
+  "id": "s4-15",
+  "name": "Conservative Hasty",
+  "parent": "s3-16",
+  "genes": {
+    "size": 1050,
+    "threat": 2,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4700,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": false,
+    "fill": 0.93,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 1,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "burst": 4
+  },
+  "description": "Compare fast expansion to the parent’s slower gather-and-fill strategy.",
+  "mutation": {
+    "changes": {
+      "size": 1050,
+      "threat": 2,
+      "food": 2,
+      "harvest": 2,
+      "stay": false,
+      "burst": 4,
+      "reserve": 4700,
+      "qFood": 3
+    },
+    "rationale": "Compare fast expansion to the parent’s slower gather-and-fill strategy."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 11,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-16",
+    "s4-15"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

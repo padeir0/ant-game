@@ -1,0 +1,53 @@
+{
+  "id": "s3-06",
+  "name": "Fortress Endurance",
+  "parent": "s2-08",
+  "genes": {
+    "size": 2000,
+    "threat": 2,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 4600,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.95,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4
+  },
+  "description": "Large body survives long gaps in food and lowers scan cost. Compare a survival-oriented child with offensive alternatives.",
+  "mutation": {
+    "changes": {
+      "size": 2000,
+      "threat": 2,
+      "food": 2,
+      "harvest": 2,
+      "fill": 0.95,
+      "reserve": 4600,
+      "qThreat": 2
+    },
+    "rationale": "Large body survives long gaps in food and lowers scan cost. Compare a survival-oriented child with offensive alternatives."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 6,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-08",
+    "s3-06"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

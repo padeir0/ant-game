@@ -1,0 +1,58 @@
+{
+  "id": "s4-02",
+  "name": "Predator Vanguard",
+  "parent": "s3-12",
+  "genes": {
+    "size": 850,
+    "threat": 3,
+    "food": 1,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4800,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": false,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 320,
+    "burst": 3
+  },
+  "description": "Faster smaller attack-first workers expand while the queen preserves a strong reserve; test cheaper spawn overhead and contest priority.",
+  "mutation": {
+    "changes": {
+      "size": 850,
+      "threat": 3,
+      "drain": 320,
+      "food": 1,
+      "burst": 3,
+      "stay": false,
+      "reserve": 4800,
+      "qFood": 3
+    },
+    "rationale": "Faster smaller attack-first workers expand while the queen preserves a strong reserve; test cheaper spawn overhead and contest priority."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 3,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-12",
+    "s4-02"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

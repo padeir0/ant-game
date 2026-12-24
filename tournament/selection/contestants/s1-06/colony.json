@@ -1,0 +1,49 @@
+{
+  "id": "s1-06",
+  "name": "Apex Seeder",
+  "parent": "g2-14",
+  "genes": {
+    "size": 280,
+    "threat": 0,
+    "food": 1,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 1300,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": false
+  },
+  "description": "Low-cost brood, resource-following workers, and hatching bursts on food.",
+  "mutation": {
+    "changes": {
+      "size": 280,
+      "threat": 0,
+      "food": 1,
+      "reserve": 1300,
+      "qFood": 3,
+      "qMobile": false
+    },
+    "rationale": "Low-cost brood, resource-following workers, and hatching bursts on food."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 16,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-06"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

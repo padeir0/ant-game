@@ -1,0 +1,53 @@
+{
+  "id": "s2-11",
+  "name": "Bulwark Monarch",
+  "parent": "s1-15",
+  "genes": {
+    "size": 1050,
+    "threat": 4,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 5700,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 4,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3
+  },
+  "description": "High queen reserve plus active defense addresses rare queen depletion; contribute fewer children.",
+  "mutation": {
+    "changes": {
+      "size": 1050,
+      "threat": 4,
+      "food": 2,
+      "harvest": 2,
+      "reserve": 5700,
+      "birthChecks": 3,
+      "qThreat": 4,
+      "qFood": 4
+    },
+    "rationale": "High queen reserve plus active defense addresses rare queen depletion; contribute fewer children."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 10,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-11"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

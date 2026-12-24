@@ -1,0 +1,54 @@
+{
+  "id": "s2-10",
+  "name": "Bulwark Nurse",
+  "parent": "s1-15",
+  "genes": {
+    "size": 1050,
+    "threat": 3,
+    "food": 2,
+    "harvest": 1,
+    "queenHarvest": 1,
+    "reserve": 4600,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.88,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "share": 200,
+    "birthChecks": 3
+  },
+  "description": "Explore revival and resource redistribution without sacrificing the large soldier body.",
+  "mutation": {
+    "changes": {
+      "size": 1050,
+      "threat": 3,
+      "food": 2,
+      "share": 200,
+      "fill": 0.88,
+      "reserve": 4600,
+      "birthChecks": 3,
+      "qThreat": 2
+    },
+    "rationale": "Explore revival and resource redistribution without sacrificing the large soldier body."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 8,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-10"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "s4-06",
+  "name": "Predator High Guard",
+  "parent": "s3-12",
+  "genes": {
+    "size": 1400,
+    "threat": 3,
+    "food": 3,
+    "harvest": 3,
+    "queenHarvest": 2,
+    "reserve": 5100,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "attackFirst": true,
+    "drain": 500
+  },
+  "description": "Increase body and refueling cadence; retain queen rather than repeatedly risking her capacity.",
+  "mutation": {
+    "changes": {
+      "size": 1400,
+      "threat": 3,
+      "food": 3,
+      "drain": 500,
+      "harvest": 3,
+      "reserve": 5100,
+      "qFood": 4,
+      "qThreat": 2
+    },
+    "rationale": "Increase body and refueling cadence; retain queen rather than repeatedly risking her capacity."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 15,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-12",
+    "s4-06"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

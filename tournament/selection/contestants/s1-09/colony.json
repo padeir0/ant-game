@@ -1,0 +1,51 @@
+{
+  "id": "s1-09",
+  "name": "Vanguard Tank",
+  "parent": "g2-13",
+  "genes": {
+    "size": 1250,
+    "threat": 4,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 3200,
+    "rotation": 3,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Heavier soldiers convert each successful attack and harvest into more energy.",
+  "mutation": {
+    "changes": {
+      "size": 1250,
+      "threat": 4,
+      "food": 3,
+      "hits": 2,
+      "harvest": 2,
+      "reserve": 3200,
+      "qFood": 3,
+      "qThreat": 2
+    },
+    "rationale": "Heavier soldiers convert each successful attack and harvest into more energy."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 5,
+  "ancestry": [
+    "g1-15",
+    "g2-13",
+    "s1-09"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "s4-12",
+  "name": "Conservative Expedition",
+  "parent": "s3-16",
+  "genes": {
+    "size": 1350,
+    "threat": 2,
+    "food": 4,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4800,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.9,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 4,
+    "qFoodMin": 40,
+    "qThreat": 1,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3,
+    "burst": 3,
+    "qBurst": 2
+  },
+  "description": "Round-three conservative had 12.2 active workers and high final energy; explore beyond nearby exhausted food.",
+  "mutation": {
+    "changes": {
+      "size": 1350,
+      "threat": 2,
+      "food": 4,
+      "burst": 3,
+      "fill": 0.9,
+      "reserve": 4800,
+      "qFood": 4,
+      "qBurst": 2
+    },
+    "rationale": "Round-three conservative had 12.2 active workers and high final energy; explore beyond nearby exhausted food."
+  },
+  "queen": "queen",
+  "cohort": "guided-4",
+  "rank": 9,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-12",
+    "s3-16",
+    "s4-12"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

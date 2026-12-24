@@ -1,0 +1,55 @@
+{
+  "id": "s3-03",
+  "name": "Fortress Interceptor",
+  "parent": "s2-08",
+  "genes": {
+    "size": 1250,
+    "threat": 6,
+    "food": 1,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 5000,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 4,
+    "qHits": 2,
+    "qMobile": true,
+    "birthChecks": 4,
+    "attackFirst": true,
+    "drain": 450
+  },
+  "description": "Broader front coverage and earlier attacks, with lighter soldiers to win movement contests.",
+  "mutation": {
+    "changes": {
+      "size": 1250,
+      "threat": 6,
+      "food": 1,
+      "hits": 2,
+      "attackFirst": true,
+      "drain": 450,
+      "reserve": 5000
+    },
+    "rationale": "Broader front coverage and earlier attacks, with lighter soldiers to win movement contests."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 11,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-08",
+    "s3-03"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

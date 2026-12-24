@@ -1,0 +1,48 @@
+{
+  "id": "s1-01",
+  "name": "Apex Forager",
+  "parent": "g2-14",
+  "genes": {
+    "size": 650,
+    "threat": 2,
+    "food": 3,
+    "harvest": 1,
+    "queenHarvest": 2,
+    "reserve": 2200,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 1,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 0,
+    "qHits": 1,
+    "qMobile": true
+  },
+  "description": "Keep Apex’s cheap two-direction defense, add food seeking and a sustainable queen reserve.",
+  "mutation": {
+    "changes": {
+      "size": 650,
+      "threat": 2,
+      "food": 3,
+      "reserve": 2200,
+      "qFood": 3
+    },
+    "rationale": "Keep Apex’s cheap two-direction defense, add food seeking and a sustainable queen reserve."
+  },
+  "queen": "queen",
+  "cohort": "guided-1",
+  "rank": 11,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-01"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

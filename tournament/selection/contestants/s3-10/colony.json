@@ -1,0 +1,55 @@
+{
+  "id": "s3-10",
+  "name": "Heavy Nomad",
+  "parent": "s2-13",
+  "genes": {
+    "size": 1700,
+    "threat": 3,
+    "food": 2,
+    "harvest": 2,
+    "queenHarvest": 2,
+    "reserve": 4700,
+    "rotation": 6,
+    "reverse": true,
+    "hits": 2,
+    "stay": false,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 2,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 4,
+    "pursuit": 1,
+    "attackFirst": true
+  },
+  "description": "Move more often to reach resource patches and enemy sightings instead of remaining near home.",
+  "mutation": {
+    "changes": {
+      "size": 1700,
+      "threat": 3,
+      "food": 2,
+      "stay": false,
+      "pursuit": 1,
+      "attackFirst": true,
+      "reserve": 4700
+    },
+    "rationale": "Move more often to reach resource patches and enemy sightings instead of remaining near home."
+  },
+  "queen": "queen",
+  "cohort": "guided-3",
+  "rank": 16,
+  "ancestry": [
+    "g1-13",
+    "g2-14",
+    "s1-04",
+    "s2-13",
+    "s3-10"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}

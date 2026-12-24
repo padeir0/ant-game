@@ -1,0 +1,53 @@
+{
+  "id": "s2-07",
+  "name": "Bulwark Mobile",
+  "parent": "s1-15",
+  "genes": {
+    "size": 1150,
+    "threat": 3,
+    "food": 3,
+    "harvest": 2,
+    "queenHarvest": 1,
+    "reserve": 4700,
+    "rotation": 2,
+    "reverse": true,
+    "hits": 2,
+    "stay": true,
+    "fill": 0.85,
+    "foodMin": 20,
+    "qStay": true,
+    "qFood": 3,
+    "qFoodMin": 40,
+    "qThreat": 2,
+    "qHits": 1,
+    "qMobile": true,
+    "birthChecks": 3
+  },
+  "description": "Parent had nine awake workers and queen survival 28/30; shorten defense for better food access.",
+  "mutation": {
+    "changes": {
+      "size": 1150,
+      "threat": 3,
+      "food": 3,
+      "hits": 2,
+      "harvest": 2,
+      "reserve": 4700,
+      "birthChecks": 3,
+      "qThreat": 2
+    },
+    "rationale": "Parent had nine awake workers and queen survival 28/30; shorten defense for better food access."
+  },
+  "queen": "queen",
+  "cohort": "guided-2",
+  "rank": 9,
+  "ancestry": [
+    "g1-14",
+    "g2-09",
+    "s1-15",
+    "s2-07"
+  ],
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ]
+}
