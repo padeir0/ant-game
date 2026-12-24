@@ -1,0 +1,86 @@
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else (root.AntGame ??= {}).Config = api;
+})(globalThis, function () {
+  'use strict';
+  const OP_NAMES = Object.freeze([
+    'mov','load','store','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2',
+    'set-g','set-l','set-ge','set-le','set-e','set-ne','goto','energy','position','sense','send','recv',
+    'mark','read','move','harvest','deposit','attack','spawn','rand'
+  ]);
+  const DIR_NAMES = Object.freeze(['top-left','top','top-right','left','here','right','bottom-left','bottom','bottom-right']);
+  const DX = Object.freeze([-1,0,1,-1,0,1,-1,0,1]);
+  const DY = Object.freeze([-1,-1,-1,0,0,0,1,1,1]);
+  const DIR = Object.freeze(Object.assign(Object.create(null), Object.fromEntries(DIR_NAMES.map((n,i)=>[n,i])),
+    {nw:0,n:1,ne:2,w:3,stay:4,e:5,sw:6,s:7,se:8}));
+  const EMPTY = -2147483648;
+  const CONSTANTS = Object.freeze(Object.assign(Object.create(null), {EMPTY, GROUND:0, FRIEND:1, ENEMY:2, OBSTACLE:3, OUTSIDE:4, TILE_BASE:8}));
+  const freeze = o => {
+    if (o && typeof o === 'object' && !Object.isFrozen(o)) {
+      for (const x of Object.values(o)) freeze(x);
+      Object.freeze(o);
+    }
+    return o;
+  };
+  const DEFAULT = freeze({
+    world: { width:48, height:32, obstacleScale:8, resourceScale:5.5, obstacleThreshold:0.14,
+      resourceThreshold:0.025, resourceMin:90, resourceMax:900, resourceDistance:4, queenDistance:18, retries:24 },
+    spawn: { alpha:1, memoryCoeff:0.6, codeCoeff:0.018 },
+    transfer: { harvest:0.4, attack:0.30, deposit:0.70 },
+    sensing: { radius:2, capacity:64, inboxCapacity:16 },
+    limits: { maxCycles:6000, maxAnts:256, maxSize:20000, maxMemory:1024, maxInstructions:512, maxClasses:24 },
+    costs: Object.assign(Object.fromEntries(OP_NAMES.map(op=>[op,1])), {
+      sense:3, send:2, recv:1, mark:2, read:1, move:2, harvest:2, deposit:2, attack:3, spawn:36,
+      sqrt:2,sin:2,cos:2,atan2:2
+    })
+  });
+  function merge(base, input, path='config') {
+    if (input === undefined) return structuredClone(base);
+    if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error(path+' must be an object');
+    const result = {};
+    for (const k of Object.keys(input)) if (!Object.hasOwn(base,k)) throw Error('Unknown setting '+path+'.'+k);
+    for (const [k,v] of Object.entries(base)) {
+      result[k] = typeof v === 'object' ? merge(v,input[k],path+'.'+k) : (Object.hasOwn(input,k)?input[k]:v);
+    }
+    return result;
+  }
+  function number(value, path, lo, hi, integer=false) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value<lo || value>hi || (integer && !Number.isSafeInteger(value)))
+      throw Error(path+' must be '+(integer?'an integer':'a number')+' in ['+lo+', '+hi+']');
+  }
+  function validate(input={}) {
+    const c=merge(DEFAULT,input);
+    const w=c.world, l=c.limits, q=c.sensing;
+    number(w.width,'world.width',8,96,true); number(w.height,'world.height',8,96,true);
+    number(w.obstacleScale,'world.obstacleScale',0.25,100); number(w.resourceScale,'world.resourceScale',0.25,100);
+    for(const k of ['obstacleThreshold','resourceThreshold']) number(w[k],'world.'+k,-0.8,0.8);
+    number(w.resourceMin,'world.resourceMin',1,1000000,true); number(w.resourceMax,'world.resourceMax',w.resourceMin,1000000,true);
+    number(w.resourceDistance,'world.resourceDistance',0,96,true); number(w.queenDistance,'world.queenDistance',1,w.width*w.height-1,true);
+    number(w.retries,'world.retries',1,64,true);
+    number(c.spawn.alpha,'spawn.alpha',1,1000);
+    number(c.spawn.memoryCoeff,'spawn.memoryCoeff',0.000001,1000);
+    number(c.spawn.codeCoeff,'spawn.codeCoeff',0.000001,1000);
+    for (const k of Object.keys(c.transfer)) number(c.transfer[k],'transfer.'+k,0,10);
+    number(q.radius,'sensing.radius',1,8,true);
+    number(q.capacity,'sensing.capacity',1,1024,true); number(q.inboxCapacity,'sensing.inboxCapacity',1,1024,true);
+    number(l.maxCycles,'limits.maxCycles',1,1000000,true); number(l.maxAnts,'limits.maxAnts',2,2048,true);
+    number(l.maxSize,'limits.maxSize',1,10000000,true); number(l.maxMemory,'limits.maxMemory',0,8192,true);
+    number(l.maxInstructions,'limits.maxInstructions',1,4096,true); number(l.maxClasses,'limits.maxClasses',1,64,true);
+    for (const op of OP_NAMES) number(c.costs[op],'costs.'+op,1,10000000,true);
+    return freeze(c);
+  }
+  const spawnCost = (cls,c) => Math.ceil(c.costs.spawn + c.spawn.alpha*cls.size + c.spawn.memoryCoeff*cls.memory**2 + c.spawn.codeCoeff*cls.code.length**2);
+  function hash(text) {
+    let h=2166136261; for (let i=0;i<text.length;i++) h=Math.imul(h^text.charCodeAt(i),16777619);
+    return h>>>0;
+  }
+  function rng(seed) {
+    let a=seed>>>0; return () => {
+      a=(a+0x6D2B79F5)>>>0; let t=a;
+      t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61);
+      return ((t^(t>>>14))>>>0)/4294967296;
+    };
+  }
+  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,validate,spawnCost,hash,rng});
+});

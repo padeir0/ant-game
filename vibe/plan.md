@@ -7,3 +7,6 @@ Scope: user approved the specification and explicitly authorized creation of thi
 4. Test language, map, simulation, and browser interaction; report results and package the verified repository.
 
 Decisions: use browser-compatible classic JavaScript modules (IIFE/CommonJS dual export) so index.html can be opened directly from disk. No runtime dependencies, build step, backend, or arbitrary JS execution. Use the specification's proposed defaults for the MVP; record actual choices in README and the implementation report. Node's built-in test runner is for development only.
+
+## Current state
+All four planned implementation stages completed. Core tests and simulated-DOM UI smoke passed (21/21). Browser rendering validation remains pending due to the missing executable. See 01-mvp-report.md and 01-mvp-checkpoint.md. The user's requested delivery is an archive containing the initialized repository, not a patch to an external repository.

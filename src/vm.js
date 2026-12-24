@@ -1,0 +1,72 @@
+(function(root,factory){
+ const api=factory(typeof module==='object'&&module.exports?require('./config.js'):root.AntGame.Config);
+ if(typeof module==='object'&&module.exports)module.exports=api;else root.AntGame.VM=api;
+})(globalThis,function(C){
+ 'use strict';
+ function createState(cls){
+   return{registers:new Float64Array(8),memory:new Float64Array(cls.memory),ip:0,
+     inbox:[],sensing:[],visible:new Map(),neighbors:new Float64Array(9)};
+ }
+ const binary={
+   add:(a,b)=>a+b,sub:(a,b)=>a-b,mul:(a,b)=>a*b,div:(a,b)=>a/b,mod:(a,b)=>a%b,atan2:Math.atan2,
+   'set-g':(a,b)=>+(a>b),'set-l':(a,b)=>+(a<b),'set-ge':(a,b)=>+(a>=b),'set-le':(a,b)=>+(a<=b),
+   'set-e':(a,b)=>+(a===b),'set-ne':(a,b)=>+(a!==b)
+ };
+ const unary={floor:Math.floor,ceil:Math.ceil,abs:Math.abs,sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos};
+ function evaluate(ant,local,config,random){
+   // Return a delta exclusively; don't mutate ant, queues, memory, or world.
+   const instr=ant.cls.code[ant.ip], {op,args,line}=instr, fee=config.costs[op];
+   if(ant.energy<fee)return {fee:ant.energy,affordable:false,ip:ant.ip,writes:[]};
+   const next={fee,affordable:true,ip:(ant.ip+1)%ant.cls.code.length,writes:[]};
+   const get=o=>o.type==='imm'?o.value:o.type==='reg'?ant.registers[o.index]:local.neighbors[o.index];
+   const write=(i,v)=>{if(!Number.isFinite(v))throw Error('Nonfinite numerical result');next.writes.push([i,v]);};
+   const addr=o=>{const i=get(o);if(!Number.isSafeInteger(i)||i<0||i>=ant.memory.length)throw Error('Memory address out of bounds: '+i);return i;};
+   const dir=o=>{const d=get(o);if(!Number.isInteger(d)||d<0||d>8)throw Error('Invalid direction '+d);return d;};
+   const action=(kind,d=4,extra={})=>{next.action={kind,x:local.x+C.DX[d],y:local.y+C.DY[d],dir:d,...extra};};
+   try{
+     if(Object.hasOwn(binary,op))write(args[2],binary[op](get(args[0]),get(args[1])));
+     else if(Object.hasOwn(unary,op))write(args[1],unary[op](get(args[0])));
+     else switch(op){
+       case 'mov':write(args[1],get(args[0]));break;
+       case 'load':write(args[1],ant.memory[addr(args[0])]);break;
+       case 'store':next.memoryWrite=[addr(args[1]),get(args[0])];break;
+       case 'goto':if(get(args[1])!==0)next.ip=args[0];break;
+       case 'energy':write(args[0],ant.energy);break;
+       case 'position':write(args[0],local.x);write(args[1],local.y);break;
+       case 'sense':{
+         const e=ant.sensing[0]||[-1,-1,0];for(let i=0;i<3;i++)write(args[i],e[i]);next.popSense=ant.sensing.length>0;break;
+       }
+       case 'recv':write(args[0],ant.inbox.length?ant.inbox[0]:C.EMPTY);next.popInbox=ant.inbox.length>0;break;
+       case 'read':write(args[0],local.mark);break;
+       case 'rand':{
+         const bound=get(args[0]);if(!Number.isSafeInteger(bound)||bound<=0)throw Error('rand bound must be a positive safe integer');
+         write(args[1],Math.floor(random()*bound));break;
+       }
+       case 'move':action(op,dir(args[0]));break;
+       case 'attack':action(op,dir(args[0]));break;
+       case 'harvest':action(op);break;
+       case 'mark':action(op,4,{value:get(args[0])});break;
+       case 'send':{
+         const value=get(args[1]);if(value===C.EMPTY)throw Error('EMPTY is reserved for the empty inbox');
+         action(op,dir(args[0]),{value});break;
+       }
+       case 'deposit':{
+         const amount=get(args[1]);if(!Number.isSafeInteger(amount)||amount<0)throw Error('Deposit amount must be a nonnegative safe integer');
+         action(op,dir(args[0]),{amount});break;
+       }
+       case 'spawn':action(op,dir(args[1]),{className:args[0]});break;
+       default:throw Error('Unhandled opcode '+op);
+     }
+   }catch(error){return {fee,affordable:true,ip:next.ip,writes:[],fault:{line,message:error.message}};}
+   return next;
+ }
+ function apply(ant,result){
+   if(!result.affordable)return;
+   for(const [r,v] of result.writes)ant.registers[r]=v;
+   if(result.memoryWrite)ant.memory[result.memoryWrite[0]]=result.memoryWrite[1];
+   if(result.popSense)ant.sensing.shift();
+   if(result.popInbox)ant.inbox.shift();
+   ant.ip=result.ip;
+ }
+ return Object.freeze({createState,evaluate,apply});
+});

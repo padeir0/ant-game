@@ -1,0 +1,150 @@
+(function(root,factory){
+ const node=typeof module==='object'&&module.exports;
+ const api=factory(node?require('./config.js'):root.AntGame.Config,node?require('./assembler.js'):root.AntGame.Assembler,
+   node?require('./world.js'):root.AntGame.World,node?require('./vm.js'):root.AntGame.VM);
+ if(node)module.exports=api;else root.AntGame.Engine=api;
+})(globalThis,function(C,A,W,V){
+ 'use strict';
+ const compare=(a,b)=>a.size-b.size||b.birth-a.birth||a.id-b.id;
+ class Simulation{
+   constructor({colonies,config={},seed='ant-game',world=null,spawnQueens=true}){
+     if(!Array.isArray(colonies)||colonies.length!==2)throw Error('Select exactly two colonies');
+     this.config=C.validate(config);
+     this.colonies=Object.freeze(colonies.map(c=>A.compileColony(c,this.config)));
+     this.seed=String(seed);this.world=world||W.generate(this.config,this.seed);
+     this.ants=new Map();this.nextId=1;this.cycle=0;this.result=null;this.log=[];
+     this.metrics={spawns:0,kills:0,moves:0,harvested:0,transferred:0,stolen:0,fees:0,spawnOverhead:0};
+     if(spawnQueens){
+       if(!W.validPlacements(this.world,this.world.queens,this.config.world.resourceDistance,this.config.world.queenDistance))throw Error('Invalid initial queen placement');
+       for(let team=0;team<2;team++){
+         if(!this.addAnt(team,this.colonies[team].queen,this.world.queens[team],0))throw Error('Cannot place queen');
+       }
+     }
+   }
+   addAnt(team,className,tile,birth=this.cycle){
+     const w=this.world, cls=this.colonies[team]?.classes[className];
+     if(!cls||!Number.isInteger(tile)||tile<0||tile>=w.blocked.length||w.blocked[tile]||w.occupied[tile]!==-1||this.ants.size>=this.config.limits.maxAnts)return null;
+     const ant={id:this.nextId++,team,cls,size:cls.size,energy:cls.size,tile,birth,lastDir:4,...V.createState(cls)};
+     this.ants.set(ant.id,ant);w.occupied[tile]=ant.id;return ant;
+   }
+   setEnergy(ant,value){
+     if(!Number.isSafeInteger(value)||value<0||value>ant.size)throw Error('Internal energy invariant violated');
+     ant.energy=value;if(value===0)ant.ip=0;
+   }
+   removeAnt(ant){this.world.occupied[ant.tile]=-1;this.ants.delete(ant.id);this.metrics.kills++;}
+   note(text){
+     this.log.push({cycle:this.cycle,message:text});if(this.log.length>120)this.log.shift();
+   }
+   observe(ant){
+     const w=this.world,[x,y]=W.coords(w,ant.tile), radius=this.config.sensing.radius, visible=new Map();
+     for(let d=0;d<9;d++)ant.neighbors[d]=W.tileInfo(w,this.ants,ant.team,x+C.DX[d],y+C.DY[d]);
+     for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+       const i=W.index(w,x+dx,y+dy);if(i<0)continue;
+       const info=W.tileInfo(w,this.ants,ant.team,x+dx,y+dy);visible.set(i,info);
+       if(ant.visible.get(i)!==info){
+         ant.sensing.push([x+dx,y+dy,info]);
+         if(ant.sensing.length>this.config.sensing.capacity)ant.sensing.shift();
+       }
+     }
+     ant.visible=visible;
+     return {x,y,neighbors:ant.neighbors,mark:w.marks[ant.tile]};
+   }
+   tick(){
+     if(this.result)return false;
+     const active=[];
+     // Snapshot phase: all observations are derived from the previous committed world.
+     for(const ant of this.ants.values()){
+       const local=this.observe(ant);
+       if(ant.energy>0)active.push({ant,local});
+     }
+     // Evaluation phase: no energy, world, or writable VM state is mutated here.
+     const pending=active.map(({ant,local})=>({ant,result:V.evaluate(ant,local,this.config,C.rng(C.hash(this.seed+'|'+this.cycle+'|'+ant.id)))}));
+     // Commit phase, first private state and opcode fees. Fees use start-of-cycle affordability.
+     for(const {ant,result} of pending){
+       V.apply(ant,result);
+       this.metrics.fees+=result.fee;
+       this.setEnergy(ant,ant.energy-result.fee);
+       if(result.fault)this.note(this.colonies[ant.team].name+' #'+ant.id+' '+ant.cls.file+':'+result.fault.line+' '+result.fault.message);
+     }
+     // All action operands and targets are fixed before any action is committed.
+     pending.sort((a,b)=>compare(a.ant,b.ant));
+     for(const {ant,result} of pending)if(result.action&&this.ants.has(ant.id))this.commit(ant,result.action);
+     this.cycle++;
+     this.finishIfNeeded();
+     return true;
+   }
+   commit(ant,intent){
+     const w=this.world,c=this.config, i=W.index(w,intent.x,intent.y);
+     if(i<0||w.blocked[i])return;
+     const target=w.occupied[i]===-1?null:this.ants.get(w.occupied[i]);
+     const limit=kind=>Math.floor(c.transfer[kind]*ant.size);
+     const transfer=(from,to,n)=>{
+       if(n<=0)return;
+       this.setEnergy(from,from.energy-n);this.setEnergy(to,to.energy+n);
+     };
+     switch(intent.kind){
+       case 'move':
+         if(intent.dir===4||target)return;
+         w.occupied[ant.tile]=-1;w.occupied[i]=ant.id;ant.tile=i;ant.lastDir=intent.dir;this.metrics.moves++;
+         break;
+       case 'harvest':{
+         const amount=Math.min(limit('harvest'),w.energy[i],ant.size-ant.energy);
+         w.energy[i]-=amount;this.setEnergy(ant,ant.energy+amount);this.metrics.harvested+=amount;break;
+       }
+       case 'deposit':{
+         const budget=Math.min(intent.amount,limit('deposit'),ant.energy);
+         if(target&&target.id!==ant.id){
+           const amount=Math.min(budget,target.size-target.energy);transfer(ant,target,amount);this.metrics.transferred+=amount;
+         }else{
+           // Depositing beneath oneself puts energy on the ground.
+           const amount=Math.min(budget,Number.MAX_SAFE_INTEGER-w.energy[i]);
+           this.setEnergy(ant,ant.energy-amount);w.energy[i]+=amount;this.metrics.transferred+=amount;
+         }break;
+       }
+       case 'attack':{
+         if(!target||target.id===ant.id)return;
+         if(target.energy===0){this.removeAnt(target);break;}
+         const amount=Math.min(limit('attack'),target.energy,ant.size-ant.energy);
+         transfer(target,ant,amount);this.metrics.stolen+=amount;break;
+       }
+       case 'spawn':{
+         if(target||intent.dir===4||this.ants.size>=c.limits.maxAnts)return;
+         const cls=this.colonies[ant.team].classes[intent.className];if(!cls)return;
+         const additional=C.spawnCost(cls,c)-c.costs.spawn;
+         if(ant.energy<additional)return;
+         const child=this.addAnt(ant.team,cls.name,i,this.cycle+1);
+         if(child){
+           this.setEnergy(ant,ant.energy-additional);
+           this.metrics.spawns++;this.metrics.spawnOverhead+=additional-child.size;
+         }break;
+       }
+       case 'send':
+         if(target&&target.id!==ant.id&&target.inbox.length<c.sensing.inboxCapacity)target.inbox.push(intent.value);break;
+       case 'mark':w.marks[i]=intent.value;break;
+     }
+   }
+   finishIfNeeded(){
+     const counts=[0,0],active=[0,0];
+     for(const ant of this.ants.values()){counts[ant.team]++;if(ant.energy>0)active[ant.team]++;}
+     if(counts[0]&& !counts[1])this.result={winner:0,reason:'Only surviving colony'};
+     else if(counts[1]&&!counts[0])this.result={winner:1,reason:'Only surviving colony'};
+     else if(!active[0]&&!active[1])this.result={winner:null,reason:'No active ants remain'};
+     else if(this.cycle>=this.config.limits.maxCycles)this.result={winner:null,reason:'Cycle limit reached'};
+   }
+   stats(){
+     const teams=[{count:0,awake:0,energy:0},{count:0,awake:0,energy:0}];
+     for(const a of this.ants.values()){const t=teams[a.team];t.count++;t.energy+=a.energy;if(a.energy>0)t.awake++;}
+     return{teams,cycle:this.cycle,result:this.result,metrics:{...this.metrics}};
+   }
+   advance(n){let count=0;for(let i=0;i<n&&this.tick();i++)count++;return count;}
+   snapshot(){
+     const w=this.world;
+     return {cycle:this.cycle,result:this.result,energy:Array.from(w.energy),marks:Array.from(w.marks),blocked:Array.from(w.blocked),
+       occupied:Array.from(w.occupied),ants:[...this.ants.values()].sort((a,b)=>a.id-b.id).map(a=>({
+         id:a.id,team:a.team,className:a.cls.name,tile:a.tile,birth:a.birth,energy:a.energy,ip:a.ip,registers:Array.from(a.registers),
+         memory:Array.from(a.memory),inbox:[...a.inbox],sensing:[...a.sensing],neighbors:Array.from(a.neighbors)
+       })),metrics:{...this.metrics}};
+   }
+ }
+ return Object.freeze({Simulation,compare});
+});
