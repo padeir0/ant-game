@@ -130,3 +130,10 @@ Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installati
 ## Automatic local parameter optimization
 
 The guided champions now have a reproducible, resumable offline optimizer. It exposes 38 colony-policy parameters, tests legal one-coordinate mutations with identical opponents, map seeds and mirrored seats, and accepts strict fitness improvements. Run `npm run optimize -- --help` or read [the parameter reference and optimizer instructions](tournament/optimization/README.md). A budget-limited pilot is saved in `tournament/optimization/pilot/`; it is not a certified local maximum. The optimizer explicitly retains the historical 64×64 rules and cost profile, not the cheaper reproduction defaults. The original pilot snapshot and checkpoint remain immutable. Resume the old fingerprint on revision `efa2a1e` in a separate checkout, or run a fresh historical search on the current revision with a new output directory.
+
+## Full playable-colony round robin
+
+See [the five-colony tournament](tournament/round-robin/README.md) for
+160 mirrored games on eight shared maps, evaluated at both 6,000 and 24,000
+cycles. The prior game configuration and all colony programs are unchanged.
+Separate horizon reports, raw match JSON and CSV tables are included.

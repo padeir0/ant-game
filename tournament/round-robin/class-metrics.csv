@@ -1,0 +1,33 @@
+horizon,id,colony,class,born,spawnAttempts,spawned,harvested,stolen,enemyStolen,enemyKills,deposited,marks,moves,moveAttempts
+"standard","champion-1","Longstride","queen",64,2106,2078,2704713,80291,80291,52,0,0,17463,27323
+"standard","champion-1","Longstride","worker",2078,0,0,5941722,741424,740954,263,822147,0,236076,405670
+"standard","champion-2","Shock Lancers","queen",64,742,731,1957518,168481,168481,47,0,0,12089,16487
+"standard","champion-2","Shock Lancers","worker",731,0,0,3342821,684762,683319,387,873145,0,114559,198624
+"standard","champion-3","Vanguard","queen",64,1951,1924,1823771,52115,52115,29,0,0,11768,16070
+"standard","champion-3","Vanguard","worker",1924,0,0,6243405,595900,595894,184,741116,0,410045,701197
+"standard","federation","Federation","queen",64,2031,1988,2491884,22059,22059,21,0,0,11645,17963
+"standard","federation","Federation","worker",1597,0,0,5029391,231536,231536,88,639865,0,158595,235421
+"standard","federation","Federation","scout",1463,0,0,6084838,0,0,0,0,346315,404738,465231
+"standard","federation","Federation","defender",795,0,0,3008656,888861,888861,477,976048,0,90727,119791
+"standard","federation","Federation","sub-queen",67,1956,1934,2669093,49161,49161,12,0,0,12696,18336
+"standard","empire","Empire","queen",64,1887,1803,2603685,136730,136730,23,0,0,9268,14582
+"standard","empire","Empire","worker",1362,0,0,4261335,134986,134986,40,437222,0,104809,175656
+"standard","empire","Empire","scout",1573,0,0,5725471,0,0,0,0,318403,356806,424116
+"standard","empire","Empire","legionary",704,0,0,2510460,659001,659001,411,707551,0,53723,81911
+"standard","empire","Empire","governor",71,1981,1907,2780901,17146,17135,11,0,0,9177,13998
+"extended","champion-1","Longstride","queen",64,3114,3075,4352515,270716,270716,174,0,0,45961,69153
+"extended","champion-1","Longstride","worker",3075,0,0,9209262,1162340,1161573,528,1320033,0,417331,697812
+"extended","champion-2","Shock Lancers","queen",64,876,865,2496554,238141,238141,99,0,0,23964,32129
+"extended","champion-2","Shock Lancers","worker",865,0,0,6381867,1493017,1491574,890,1726953,0,259054,435647
+"extended","champion-3","Vanguard","queen",64,2140,2111,2127269,97781,97781,61,0,0,20861,28297
+"extended","champion-3","Vanguard","worker",2111,0,0,7809117,819636,819630,347,1001069,0,545777,923470
+"extended","federation","Federation","queen",64,2577,2519,3307445,29527,29527,42,0,0,22788,35638
+"extended","federation","Federation","worker",1952,0,0,8384941,296201,296190,161,997674,0,302159,448877
+"extended","federation","Federation","scout",1805,0,0,15663816,0,0,0,0,876282,1096558,1262304
+"extended","federation","Federation","defender",978,0,0,6340593,1936846,1936846,1105,1882567,0,224072,296375
+"extended","federation","Federation","sub-queen",69,2309,2285,3204091,113562,113562,24,0,0,19234,27974
+"extended","empire","Empire","queen",64,2599,2482,3758251,160170,160170,60,0,0,20001,32898
+"extended","empire","Empire","worker",1860,0,0,8692544,184221,184221,140,851785,0,241673,422267
+"extended","empire","Empire","scout",2180,0,0,16597144,0,0,0,0,905140,1064284,1290077
+"extended","empire","Empire","legionary",990,0,0,6329803,1575042,1575042,1156,1648306,0,155560,251478
+"extended","empire","Empire","governor",72,2725,2620,3950595,32021,32010,31,0,0,16654,26477

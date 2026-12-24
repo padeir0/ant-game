@@ -31,3 +31,12 @@ Changed only the two quadratic spawning coefficients; retained the previous prof
 
 ## Memory-enabled Empire (stage 08)
 Only memory coefficient reduced to 0.03. Stage 07 profile preserved as SPECIALIZATION. Implemented five memory-using classes and 60 logged games: pilot, mirrored default benchmark, extended diagnostic and cost-matched navigation ablation. Empire is the fifth playable option. All 57 automated tests passed. See [strategy and benchmarks](../tournament/empire/README.md) and [report](08-empire-report.md). Actual browser rendering pending.
+
+## Full playable-colony round robin (stage 09)
+Ran all ten pairings of the five current built-ins on eight fresh maps, both
+seats; 160 real trajectories evaluated at both 6,000 and 24,000 cycles.
+Standard: Shock Lancers first, 1 decisive game of 160. Extended: Federation
+first with 148 points, Empire second with 144, 135 decisive of 160.
+No policy or game changes. See [round-robin reports](../tournament/round-robin/README.md).
+61 automated tests passed, including independent engine replays of all ten
+standard pairings and one extended match.
