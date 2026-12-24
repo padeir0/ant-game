@@ -15,7 +15,7 @@ test('complete search neighborhoods contain only distinct legal one-coordinate m
   const ns=X.neighbors(b,mode);assert.ok(ns.length>40);assert.equal(new Set(ns.map(c=>c.key)).size,ns.length);
   for(const c of ns){
    assert.notEqual(c.key,b.key);assert.deepEqual(Object.keys(c.genes).filter(k=>c.genes[k]!==b.genes[k]),[c.change.parameter]);
-   assert.ok(c.hatchThreshold<=8000);assert.ok(A.compileColony(c,C.DEFAULT));
+   assert.ok(c.hatchThreshold<=8000);assert.ok(A.compileColony(c,C.HISTORICAL));
   }
  }
  assert.equal(X.build({...base[0].genes,size:7000,reserve:7800}),null);
@@ -48,6 +48,6 @@ test('parallel objective evaluation matches the production simulator',async()=>{
  const c=base[0],opponent=require('../tournament/selection/generation-4.json').entrants[1];
  const [r]=await O.evaluate([c],[opponent],1,'optimization-replay','training',2);
  const seeds=O.jobs([c],[opponent],1,'optimization-replay','training');
- assert.deepEqual(r.matches,[T.runOne(c,opponent,seeds[0].seed,C.DEFAULT),T.runOne(opponent,c,seeds[1].seed,C.DEFAULT)]);
+ assert.deepEqual(r.matches,[T.runOne(c,opponent,seeds[0].seed,C.HISTORICAL),T.runOne(opponent,c,seeds[1].seed,C.HISTORICAL)]);
  assert.deepEqual(r.fitness,O.fitness(c,r.matches));
 });

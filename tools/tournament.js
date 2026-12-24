@@ -52,9 +52,9 @@ function makeWorker(g){
  );
  return lines.join('\n')+'\n';
 }
-function makeQueen(g,worker){
- const child=A.compileClass(worker,C.DEFAULT,'worker.ant');
- const threshold=C.spawnCost(child,C.DEFAULT)+g.reserve;
+function makeQueen(g,worker,config=C.HISTORICAL){
+ const child=A.compileClass(worker,config,'worker.ant');
+ const threshold=C.spawnCost(child,config)+g.reserve;
  const lines=[
   '.class queen','.size 8000','.memory 0',
   '; Equal 8000-energy starting queen. Reserve influences hatch/roam balance.',
@@ -68,12 +68,12 @@ function makeQueen(g,worker){
  if(g.queenHarvest===2)lines.splice(lines.indexOf('    harvest')+1,0,'    harvest');
  return lines.join('\n')+'\n';
 }
-function candidate(id,name,g,parent=null){
- const worker=makeWorker(g),queen=makeQueen(g,worker);
+function candidate(id,name,g,parent=null,config=C.HISTORICAL){
+ const worker=makeWorker(g),queen=makeQueen(g,worker,config);
  return {id,name,description:'Evolved ant policy: '+g.size+' energy worker · '+g.threat+' threat checks · '+g.food+' food checks.',queen:'queen',
   classes:[{file:'queen.ant',source:queen},{file:'worker.ant',source:worker}],genes:{...g},parent};
 }
-function initial(seed){
+function initial(seed,config=C.HISTORICAL){
  const rng=C.rng(C.hash(seed+'|initial')), result=[];
  // Cross 4 body sizes with 4 controller variants; queen reserve is a small
  // additional seeded perturbation, while queen body size remains identical.
@@ -86,11 +86,11 @@ function initial(seed){
  ];
  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
   const n=result.length+1, g={size:sizes[i],...profiles[j],reserve:integer(rng,150,650),rotation:integer(rng,0,7),reverse:!!integer(rng,0,1)};
-  result.push(candidate('g1-'+ord(n),'G1-'+ord(n),g));
+  result.push(candidate('g1-'+ord(n),'G1-'+ord(n),g,null,config));
  }
  return result;
 }
-function mutate(top,seed){
+function mutate(top,seed,config=C.HISTORICAL){
  const rng=C.rng(C.hash(seed+'|mutation')), result=[],seen=new Set(top.map(c=>JSON.stringify(c.genes)));
  const changes=['size','threat','food','reserve','rotation','reverse','harvest','doubleHit','queenHarvest'];
  for(let i=0;i<16;i++){
@@ -116,7 +116,7 @@ function mutate(top,seed){
    key=JSON.stringify(g);
   }while(seen.has(key));
   seen.add(key);
-  result.push(candidate('g2-'+ord(i+1),'G2-'+ord(i+1),g,parent.id));
+  result.push(candidate('g2-'+ord(i+1),'G2-'+ord(i+1),g,parent.id,config));
  }
  return result;
 }
@@ -176,11 +176,11 @@ function main(){
  if(!Number.isSafeInteger(maps)||maps<1||maps>8)throw Error('--maps must be 1–8');
  fs.mkdirSync(out,{recursive:true});const config=C.validate(), start=Date.now();
  const progress=r=>(done,total)=>console.log('Generation '+r+': '+done+'/'+total+' games, '+Math.round((Date.now()-start)/1000)+'s elapsed');
- const first=tournament(initial(seed),{seed,round:1,maps,config,onProgress:progress(1)});
+ const first=tournament(initial(seed,config),{seed,round:1,maps,config,onProgress:progress(1)});
  fs.writeFileSync(path.join(out,'generation-1.json'),JSON.stringify(first,null,2)+'\n');
  console.log('Generation 1 top 3',first.leaderboard.slice(0,3).map(r=>[r.id,r.points,r.wins,r.draws,r.losses]));
  const parents=first.leaderboard.slice(0,3).map(r=>first.entrants.find(c=>c.id===r.id));
- const second=tournament(mutate(parents,seed),{seed,round:2,maps,config,onProgress:progress(2)});
+ const second=tournament(mutate(parents,seed,config),{seed,round:2,maps,config,onProgress:progress(2)});
  fs.writeFileSync(path.join(out,'generation-2.json'),JSON.stringify(second,null,2)+'\n');
  console.log('Generation 2 top 3',second.leaderboard.slice(0,3).map(r=>[r.id,r.points,r.wins,r.draws,r.losses]));
  const champions=second.leaderboard.slice(0,3).map((r,i)=>publicColony(second.entrants.find(c=>c.id===r.id),i+1));

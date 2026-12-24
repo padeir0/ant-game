@@ -5,7 +5,7 @@
 const fs=require('node:fs'),path=require('node:path'),{Worker,isMainThread,parentPort,workerData}=require('node:worker_threads');
 const C=require('../src/config.js'),A=require('../src/assembler.js'),W=require('../src/world.js'),{Simulation}=require('../src/engine.js'),T=require('./tournament.js');
 const OUT=path.resolve(__dirname,'../tournament/selection');
-const config=C.validate();
+const config=C.validate(C.HISTORICAL);
 const teamLog=()=>({harvest:0,harvestEnergy:0,move:0,moved:0,spawn:0,spawned:0,spawnOverhead:0,attack:0,enemyAttacks:0,friendlyAttacks:0,enemyEnergy:0,friendlyEnergy:0,enemyKills:0,friendlyKills:0,deposit:0,donated:0});
 class Observed extends Simulation{
  constructor(opts){super(opts);this.actions=[{queen:teamLog(),worker:teamLog()},{queen:teamLog(),worker:teamLog()}];}

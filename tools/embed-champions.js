@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const A=require('../src/assembler.js'),C=require('../src/config.js');
 const root=path.resolve(__dirname,'..');
-const filename=path.resolve(root,process.argv[2]||'tournament/optimization/release/champions.json');
+const filename=path.resolve(root,process.argv[2]||'tournament/specialization/champions.json');
 const champs=JSON.parse(fs.readFileSync(filename,'utf8'));
 if(!Array.isArray(champs)||champs.length!==3||new Set(champs.map(c=>c.id)).size!==3)throw Error('Expected exactly three distinct ranked champions');
 champs.forEach(c=>A.compileColony(c,C.DEFAULT));

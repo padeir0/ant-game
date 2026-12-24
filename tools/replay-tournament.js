@@ -2,7 +2,7 @@
 'use strict';
 /**
  * Controlled re-evaluation of the historical tournament's exact entrants,
- * seeds, and seat assignments under the current engine and default config.
+ * seeds, and seat assignments under the current engine and archived 64×64 tuning profile.
  * No remutation: the comparison keeps the original 32 strategy programs fixed.
  */
 const fs=require('node:fs'),path=require('node:path');
@@ -10,7 +10,7 @@ const C=require('../src/config.js'),A=require('../src/assembler.js'),T=require('
 const root=path.resolve(__dirname,'..'),baseline=path.join(root,'tournament');
 const arg=process.argv.find(x=>x.startsWith('--out='));
 const out=path.resolve(root,arg?arg.slice(6):'tournament/tuned');
-const config=C.validate();
+const config=C.validate(C.HISTORICAL);
 const oldSummary=JSON.parse(fs.readFileSync(path.join(baseline,'summary.json'),'utf8'));
 fs.mkdirSync(out,{recursive:true});
 const start=Date.now(), rounds=[];

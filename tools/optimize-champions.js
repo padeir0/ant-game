@@ -11,7 +11,7 @@ const guided=[1,2,3,4].flatMap(n=>require('../tournament/selection/generation-'+
 const all=[...old,...guided],lookup=new Map(all.map(c=>[c.id,c]));
 const TRAIN=['s4-01','s4-07','s4-02','s3-09','s4-11','g2-13'];
 const HOLD=['g2-14','g2-09','s1-03','s2-08','s3-16','s4-16'];
-const config=C.validate(),FIELDS=['points','wins','energyDiff','meanEnergyDiff','activeDiff','populationDiff'];
+const config=C.validate(C.HISTORICAL),FIELDS=['points','wins','energyDiff','meanEnergyDiff','activeDiff','populationDiff'];
 const files=['src/engine.js','src/world.js','src/assembler.js','src/vm.js','src/config.js','tools/selection-strategy.js','tools/optimization-parameters.js','tools/selection-runner.js','tools/optimize-champions.js'];
 const version=()=>X.hash(files.map(f=>fs.readFileSync(path.join(ROOT,f),'utf8')));
 function fitness(candidate,matches){

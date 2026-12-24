@@ -26,7 +26,7 @@
   const DEFAULT = freeze({
     world: { width:64, height:64, obstacleScale:5.5, resourceScale:4, obstacleThreshold:0.18,
       resourceThreshold:-0.02, resourceMin:120, resourceMax:1400, resourceDistance:4, queenDistance:10, retries:24 },
-    spawn: { alpha:1, memoryCoeff:0.6, codeCoeff:0.018 },
+    spawn: { alpha:1, memoryCoeff:0.3, codeCoeff:0.005 },
     transfer: { harvest:0.30, attack:0.65, deposit:0.70 },
     sensing: { radius:2, capacity:64, inboxCapacity:16 },
     limits: { maxCycles:6000, maxAnts:256, maxSize:20000, maxMemory:1024, maxInstructions:512, maxClasses:24 },
@@ -35,6 +35,8 @@
       sqrt:2,sin:2,cos:2,atan2:2
     })
   });
+  // Frozen configuration of the archived 64×64 tournaments and optimizer.
+  const HISTORICAL=freeze({...DEFAULT,spawn:{alpha:1,memoryCoeff:0.6,codeCoeff:0.018}});
   function merge(base, input, path='config') {
     if (input === undefined) return structuredClone(base);
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error(path+' must be an object');
@@ -82,5 +84,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,HISTORICAL,validate,spawnCost,hash,rng});
 });

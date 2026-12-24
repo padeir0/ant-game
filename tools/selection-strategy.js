@@ -69,9 +69,9 @@ function worker(g){
  ins(lines,'seek:');if(g.pursuit)pursue(lines,g);movement(lines,order.slice(0,g.food),'loop',g.burst,{randomHere:g.randomHere,burstHarvest:g.burstHarvest,burstStop:g.burstStop});hits();
  return source('worker',g.size,lines);
 }
-function queen(g,child){
+function queen(g,child,config=C.HISTORICAL){
  const lines=['; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.'];
- const cost=C.spawnCost(A.compileClass(child,C.DEFAULT),C.DEFAULT);
+ const cost=C.spawnCost(A.compileClass(child,config),config);
  pre(lines,cost+g.reserve,g.qFoodMin);
  const order=ordered(g,true);ins(lines,'loop:');
  for(let i=0;i<g.queenHarvest;i++)ins(lines,'harvest');
@@ -106,6 +106,6 @@ function make(parent,id,name,patch,rationale){
  const g={...genes(parent),...patch};delete g.doubleHit;
  const w=worker(g),q=queen(g,w);
  const c={id,name,parent:parent.id,genes:g,description:rationale,mutation:{changes:patch,rationale},queen:'queen',classes:[{file:'queen.ant',source:q},{file:'worker.ant',source:w}]};
- A.compileColony(c,C.DEFAULT);return c;
+ A.compileColony(c,C.HISTORICAL);return c;
 }
 module.exports={make,genes,worker,queen};

@@ -65,3 +65,9 @@ test('standalone scripts load in a browser-like context and wire match, editor, 
  $('restart').click();$('seed').value='different';$('seed').dispatchEvent({type:'input'});$('step').click();
  assert.match($('map-info').textContent,/different/);assert.equal($('cycle').textContent,'1');
 });
+test('Federation is selectable and exposes all five class files',()=>{
+ const {$}=harness();assert.equal($('colony-a').children.length,4);
+ $('colony-a').value='federation';$('colony-a').dispatchEvent({type:'change'});
+ $('restart').click();assert.equal($('cycle').textContent,'0');assert.match($('compile-message').textContent,/valid/);
+ assert.equal($('queen-class').children.length,5);
+});

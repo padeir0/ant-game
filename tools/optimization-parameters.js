@@ -63,14 +63,14 @@ function build(genes){
  }
  // Reject wasteful over-cap deposits, or caches that can send the ant into coma
  // even before an attack. Inactive values are harmless when their feature is off.
- const safe=(amount,body,trigger)=>amount<=Math.floor(C.DEFAULT.transfer.deposit*body)&&amount<=Math.floor(body*trigger)-10;
+ const safe=(amount,body,trigger)=>amount<=Math.floor(C.HISTORICAL.transfer.deposit*body)&&amount<=Math.floor(body*trigger)-10;
  if(g.threat&&g.drain&&!safe(g.drain,g.size,g.drainTrigger))return null;
  if(g.qThreat&&g.qDrain&&!safe(g.qDrain,8000,g.qDrainTrigger))return null;
- if(g.share&&(g.share>Math.floor(C.DEFAULT.transfer.deposit*g.size)||g.share>Math.floor(g.size*g.fill)-10))return null;
+ if(g.share&&(g.share>Math.floor(C.HISTORICAL.transfer.deposit*g.size)||g.share>Math.floor(g.size*g.fill)-10))return null;
  let worker,queen,compiled;
- try{worker=S.worker(g);queen=S.queen(g,worker);compiled=A.compileColony({queen:'queen',classes:[{file:'queen.ant',source:queen},{file:'worker.ant',source:worker}]},C.DEFAULT);}
+ try{worker=S.worker(g);queen=S.queen(g,worker);compiled=A.compileColony({queen:'queen',classes:[{file:'queen.ant',source:queen},{file:'worker.ant',source:worker}]},C.HISTORICAL);}
  catch(e){if(e instanceof A.AssemblyError)return null;throw e;}
- const spawnCost=C.spawnCost(compiled.classes.worker,C.DEFAULT),hatchThreshold=spawnCost+g.reserve;
+ const spawnCost=C.spawnCost(compiled.classes.worker,C.HISTORICAL),hatchThreshold=spawnCost+g.reserve;
  // Hatch threshold above initial capacity would create an intentionally sterile queen.
  if(hatchThreshold>8000)return null;
  const classes=[{file:'queen.ant',source:queen},{file:'worker.ant',source:worker}],key=hash(classes);

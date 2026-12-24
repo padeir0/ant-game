@@ -25,3 +25,6 @@ Implemented 38-parameter registry, deterministic bounded-neighborhood ascent, ch
 
 ## Final repository release (stage 06)
 User authorized shipping the best-found tuned pilot candidates as the three default colonies; frozen release snapshot, separate prior guided programs, original tournament records and all previous reports preserved. See FINAL-REPORT.md and 06-final-release-checkpoint.md. No new matches or changes to the optimizer/game rules in this stage. 44 automated tests passed. Local optimum remains unverified (budget-exhausted), graphical browser check pending.
+
+## Specialized colony and cheaper reproduction (stage 07)
+Changed only the two quadratic spawning coefficients; retained the previous profile for exact archived reproduction. Authored five roles, recalibrated champion hatch thresholds, completed 156 actual engine matches (including the extended diagnostic), embedded Federation as a fourth option. All 49 automated tests passed. See [stage report](07-specialization-report.md) and [strategy and benchmarks](../tournament/specialization/README.md).

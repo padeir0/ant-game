@@ -1,0 +1,110 @@
+[
+  {
+    "id": "federation",
+    "classes": [
+      {
+        "name": "queen",
+        "size": 8000,
+        "memory": 0,
+        "instructions": 204,
+        "historical": 8786,
+        "current": 8245
+      },
+      {
+        "name": "worker",
+        "size": 1100,
+        "memory": 0,
+        "instructions": 89,
+        "historical": 1279,
+        "current": 1176
+      },
+      {
+        "name": "scout",
+        "size": 650,
+        "memory": 0,
+        "instructions": 50,
+        "historical": 731,
+        "current": 699
+      },
+      {
+        "name": "defender",
+        "size": 2100,
+        "memory": 0,
+        "instructions": 128,
+        "historical": 2431,
+        "current": 2218
+      },
+      {
+        "name": "sub-queen",
+        "size": 3600,
+        "memory": 0,
+        "instructions": 168,
+        "historical": 4145,
+        "current": 3778
+      }
+    ]
+  },
+  {
+    "id": "champion-1",
+    "classes": [
+      {
+        "name": "queen",
+        "size": 8000,
+        "memory": 0,
+        "instructions": 58,
+        "historical": 8097,
+        "current": 8053
+      },
+      {
+        "name": "worker",
+        "size": 1150,
+        "memory": 0,
+        "instructions": 95,
+        "historical": 1349,
+        "current": 1232
+      }
+    ]
+  },
+  {
+    "id": "champion-2",
+    "classes": [
+      {
+        "name": "queen",
+        "size": 8000,
+        "memory": 0,
+        "instructions": 65,
+        "historical": 8113,
+        "current": 8058
+      },
+      {
+        "name": "worker",
+        "size": 2400,
+        "memory": 0,
+        "instructions": 94,
+        "historical": 2596,
+        "current": 2481
+      }
+    ]
+  },
+  {
+    "id": "champion-3",
+    "classes": [
+      {
+        "name": "queen",
+        "size": 8000,
+        "memory": 0,
+        "instructions": 61,
+        "historical": 8103,
+        "current": 8055
+      },
+      {
+        "name": "worker",
+        "size": 850,
+        "memory": 0,
+        "instructions": 45,
+        "historical": 923,
+        "current": 897
+      }
+    ]
+  }
+]

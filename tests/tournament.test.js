@@ -9,14 +9,14 @@ function validateRound(round){
  assert.equal(new Set(round.entrants.map(c=>JSON.stringify(c.classes))).size,16);
  const ids=new Set(round.entrants.map(c=>c.id)),pairings=new Map();
  for(const entrant of round.entrants){
-  const c=A.compileColony(entrant,C.DEFAULT);
+  const c=A.compileColony(entrant,C.HISTORICAL);
   assert.equal(c.classes[c.queen].size,8000);
  }
  assert.equal(round.matches.length,16*15*summary.maps);
  for(const m of round.matches){
   assert.ok(ids.has(m.a)&&ids.has(m.b)&&m.a!==m.b);
   assert.ok(m.winner===null||m.winner===m.a||m.winner===m.b);
-  assert.ok(m.cycles>0&&m.cycles<=C.DEFAULT.limits.maxCycles);
+  assert.ok(m.cycles>0&&m.cycles<=C.HISTORICAL.limits.maxCycles);
   const key=[m.a,m.b].sort().join('|')+'|'+m.seed;
   (pairings.get(key)||pairings.set(key,[]).get(key)).push(m);
  }
@@ -46,13 +46,13 @@ test('tuned replay preserves the exact historical schedules and colony programs'
   validateRound(replay);assert.deepEqual(replay.entrants,old.entrants);
   assert.deepEqual(replay.matches.map(({a,b,seed})=>({a,b,seed})),old.matches.map(({a,b,seed})=>({a,b,seed})));
  }
- assert.deepEqual(tunedSummary.config,C.DEFAULT);
+ assert.deepEqual(tunedSummary.config,C.HISTORICAL);
 });
 test('all tuned replay outcomes obey active-ant victory rule',()=>{
  for(const round of [tunedOne,tunedTwo])for(const m of round.matches){
   const awake=m.teams.map(t=>t.awake);
   if(m.winner){const win=m.winner===m.a?0:1;assert.ok(awake[win]>0);assert.equal(awake[1-win],0);}
-  else if(awake[0]||awake[1]){assert.ok(awake[0]>0&&awake[1]>0);assert.equal(m.cycles,C.DEFAULT.limits.maxCycles);}
+  else if(awake[0]||awake[1]){assert.ok(awake[0]>0&&awake[1]>0);assert.equal(m.cycles,C.HISTORICAL.limits.maxCycles);}
   else assert.equal(m.reason,'No active ants remain');
  }
 });
@@ -65,8 +65,8 @@ test('historical tuned champion snapshot preserves the top three second-round pr
   assert.deepEqual(defaults[i].classes,entrant.classes);
  }
 });
-test('a tuned recorded match can be replayed exactly using the shared seed and current default engine',()=>{
+test('a tuned recorded match can be replayed exactly using the shared seed and archived 64x64 profile',()=>{
  const match=tunedTwo.matches.find(m=>m.a===tunedTwo.leaderboard[0].id||m.b===tunedTwo.leaderboard[0].id);
  const a=tunedTwo.entrants.find(c=>c.id===match.a),b=tunedTwo.entrants.find(c=>c.id===match.b);
- assert.deepEqual(T.runOne(a,b,match.seed,C.DEFAULT),match);
+ assert.deepEqual(T.runOne(a,b,match.seed,C.HISTORICAL),match);
 });

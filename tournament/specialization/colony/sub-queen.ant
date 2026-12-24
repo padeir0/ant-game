@@ -1,0 +1,206 @@
+.class sub-queen
+.size 3600
+.memory 0
+; sub-queen: independent local reproduction; rotate child roles and retain an energy margin.
+    mov 1 -> r7
+    mov TILE_BASE -> r6
+    mov ENEMY -> r5
+    mov 0 -> r4
+    mov 240 -> r2
+    mov 8 -> r1
+    rand r1 -> r1
+    mov 4 -> r0
+    set-ge r1, r0 -> r0
+    add r1, r0 -> r1
+    move r1
+    harvest
+    move r1
+    harvest
+    move r1
+    harvest
+    move r1
+loop:
+    harvest
+    harvest
+    mod bottom-right, r6 -> r0
+    set-e r0, r5 -> r0
+    goto attack0 if r0
+    mod right, r6 -> r0
+    set-e r0, r5 -> r0
+    goto attack1 if r0
+    mov 0 -> r3
+    set-e r4, r3 -> r0
+    goto birth0 if r0
+    mov 1 -> r3
+    set-e r4, r3 -> r0
+    goto birth1 if r0
+    mov 2 -> r3
+    set-e r4, r3 -> r0
+    goto birth2 if r0
+    goto birth3 if r7
+birth0:
+    energy -> r1
+    mov 1899 -> r3
+    set-l r1, r3 -> r0
+    goto forage if r0
+    mod bottom-left, r6 -> r0
+    goto nextbirth0_0 if r0
+    spawn scout, bottom-left
+    goto afterbirth if r7
+nextbirth0_0:
+    mod bottom, r6 -> r0
+    goto nextbirth0_1 if r0
+    spawn scout, bottom
+    goto afterbirth if r7
+nextbirth0_1:
+    mod right, r6 -> r0
+    goto nextbirth0_2 if r0
+    spawn scout, right
+    goto afterbirth if r7
+nextbirth0_2:
+    mod top-right, r6 -> r0
+    goto nextbirth0_3 if r0
+    spawn scout, top-right
+    goto afterbirth if r7
+nextbirth0_3:
+    goto moveNow if r7
+birth1:
+    energy -> r1
+    mov 2376 -> r3
+    set-l r1, r3 -> r0
+    goto forage if r0
+    mod bottom-left, r6 -> r0
+    goto nextbirth1_0 if r0
+    spawn worker, bottom-left
+    goto afterbirth if r7
+nextbirth1_0:
+    mod bottom, r6 -> r0
+    goto nextbirth1_1 if r0
+    spawn worker, bottom
+    goto afterbirth if r7
+nextbirth1_1:
+    mod right, r6 -> r0
+    goto nextbirth1_2 if r0
+    spawn worker, right
+    goto afterbirth if r7
+nextbirth1_2:
+    mod top-right, r6 -> r0
+    goto nextbirth1_3 if r0
+    spawn worker, top-right
+    goto afterbirth if r7
+nextbirth1_3:
+    goto moveNow if r7
+birth2:
+    energy -> r1
+    mov 3418 -> r3
+    set-l r1, r3 -> r0
+    goto forage if r0
+    mod bottom-left, r6 -> r0
+    goto nextbirth2_0 if r0
+    spawn defender, bottom-left
+    goto afterbirth if r7
+nextbirth2_0:
+    mod bottom, r6 -> r0
+    goto nextbirth2_1 if r0
+    spawn defender, bottom
+    goto afterbirth if r7
+nextbirth2_1:
+    mod right, r6 -> r0
+    goto nextbirth2_2 if r0
+    spawn defender, right
+    goto afterbirth if r7
+nextbirth2_2:
+    mod top-right, r6 -> r0
+    goto nextbirth2_3 if r0
+    spawn defender, top-right
+    goto afterbirth if r7
+nextbirth2_3:
+    goto moveNow if r7
+birth3:
+    energy -> r1
+    mov 2376 -> r3
+    set-l r1, r3 -> r0
+    goto forage if r0
+    mod bottom-left, r6 -> r0
+    goto nextbirth3_0 if r0
+    spawn worker, bottom-left
+    goto afterbirth if r7
+nextbirth3_0:
+    mod bottom, r6 -> r0
+    goto nextbirth3_1 if r0
+    spawn worker, bottom
+    goto afterbirth if r7
+nextbirth3_1:
+    mod right, r6 -> r0
+    goto nextbirth3_2 if r0
+    spawn worker, right
+    goto afterbirth if r7
+nextbirth3_2:
+    mod top-right, r6 -> r0
+    goto nextbirth3_3 if r0
+    spawn worker, top-right
+    goto afterbirth if r7
+nextbirth3_3:
+    goto moveNow if r7
+afterbirth:
+    add r4, r7 -> r4
+    mov 4 -> r3
+    mod r4, r3 -> r4
+    goto forage if r7
+forage:
+    set-g here, r7 -> r0
+    goto loop if r0
+moveNow:
+    set-g bottom-right, r2 -> r0
+    goto food0 if r0
+foodnext0:
+    set-g right, r2 -> r0
+    goto food1 if r0
+foodnext1:
+    set-g top-right, r2 -> r0
+    goto food2 if r0
+foodnext2:
+    set-g top-left, r2 -> r0
+    goto food3 if r0
+foodnext3:
+    mov 8 -> r1
+    rand r1 -> r1
+    mov 4 -> r0
+    set-ge r1, r0 -> r0
+    add r1, r0 -> r1
+    move r1
+    harvest
+    set-g here, r7 -> r0
+    goto loop if r0
+    move r1
+    harvest
+    set-g here, r7 -> r0
+    goto loop if r0
+    move r1
+    goto loop if r7
+food0:
+    mod bottom-right, r6 -> r0
+    goto foodnext0 if r0
+    move bottom-right
+    goto loop if r7
+food1:
+    mod right, r6 -> r0
+    goto foodnext1 if r0
+    move right
+    goto loop if r7
+food2:
+    mod top-right, r6 -> r0
+    goto foodnext2 if r0
+    move top-right
+    goto loop if r7
+food3:
+    mod top-left, r6 -> r0
+    goto foodnext3 if r0
+    move top-left
+    goto loop if r7
+attack0:
+    attack bottom-right
+    goto loop if r7
+attack1:
+    attack right
+    goto loop if r7

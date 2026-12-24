@@ -1,5 +1,7 @@
 # Ant Game — final repository release
 
+> Historical stage 06 release. The current playable version adds Federation and cheaper spawning; see [stage 07 report](tournament/specialization/README.md). The original profile, sources and scores below remain preserved.
+
 This release includes the standalone browser game, complete Git history, documentation, all historical tournament and guided selection records, all contestant source files, the 38-parameter optimizer, its pilot checkpoints, and the three tuned pilot policies selected by the user as defaults. No engine, VM, map generation, match configuration or scoring changes were made for this release.
 
 ## Current defaults

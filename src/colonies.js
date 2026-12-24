@@ -1,8 +1,8 @@
 (function(root,factory){
  const node=typeof module==='object'&&module.exports;
- const api=factory(node?require('./champions.js'):root.AntGame.Champions);
+ const api=factory(node?require('./champions.js'):root.AntGame.Champions,node?require('./challenger.js'):root.AntGame.Challenger);
  if(node)module.exports=api;else root.AntGame.Colonies=api;
-})(globalThis,function(champions){
+})(globalThis,function(champions,challenger){
  'use strict';
  const queen=(worker,size,threshold)=>`.class queen
 .size ${size}
@@ -68,7 +68,7 @@ loop:
      classes:[{file:'queen.ant',source:queen('raider',8000,530)},{file:'raider.ant',source:raider}]}
  ];
  const copy=x=>JSON.parse(JSON.stringify(x));
- function builtins(){return copy(champions);}
+ function builtins(){return copy([...champions,challenger]);}
  function legacyBuiltins(){return copy(builtin);}
  function starter(name='worker'){
    return `.class ${name}
