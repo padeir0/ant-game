@@ -11,7 +11,7 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 test('map presets have distinct deterministic density and valid connected queen sites',()=>{
  const stats={};
  for(const type of Object.keys(C.MAP_TYPES)){
-  const config=C.validate({world:{type}});assert.equal(config.limits.maxCycles,24000);
+  const config=C.validate({world:{type}});assert.equal(config.limits.maxCycles,32000);
   const maps=Array.from({length:12},(_,j)=>W.generate(config,'terrain-'+j));
   for(const [j,w] of maps.entries()){
    assert.deepEqual(w,W.generate(config,'terrain-'+j));

@@ -574,3 +574,12 @@ Acceptance: exact fee schedule, all seven queen starting energies, native vector
 | D80 | Report frozen before/after policies on two independent holdout seeds, both seats, three maps, solo and full round-robin. Rank by official points then average per-game final energy share, not by redefining game winners. Add same-colony old-versus-new comparisons and actual attempted-instruction fees/usage, successful actions and exact conservation. Distinguish survival, consumption, and draw-heavy rankings. | Delegated evaluation design |
 
 Acceptance: all three instruction contracts, free single-cycle execution and fee overrides verified; exact golden archive replays; no benchmark faults, accurate measured attempts and energy reconciliation; editable exact default assembly; sequential selection, holdout and direct comparisons. No guarantee of globally optimal programs, higher raw depletion in every map, or decisive verdicts under unchanged match termination.
+
+## Stage 19 — extended cycle limit and per-map round robin
+
+| ID | Decision | State |
+|---|---|---|
+| D81 | Increase the modern default match cycle cap from 24,000 to 32,000. Keep historical profiles, explicit overrides, official termination rules, fees, timing, roster and maps unchanged. | User-authorized |
+| D82 | Run a full seven-colony round robin on Rich Cave, Desert and Maze, using the same two stage-18 holdout seeds and both seat orders. Report official points per map and overall, with mean final energy share as the existing reporting tie-break; compare the exact 24,000-cycle paired schedule. | User-authorized tournament; delegated sample and comparison design |
+
+Acceptance: default cap 32,000 on all presets, archived profiles and source definitions preserved, 252 complete measured games (84/map), exact energy and fee accounting, no VM faults, reproducible results and unchanged earlier decisive outcomes. No policy tuning or game-scoring changes.

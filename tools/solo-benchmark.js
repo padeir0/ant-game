@@ -13,7 +13,7 @@ class SoloSimulation extends Simulation{
  }
  note(message){this.faults=(this.faults||0)+1;super.note(message);}
 }
-function runSolo(colony,type,seed,seat=0,{cycles=C.DEFAULT.limits.maxCycles,sandFraction,profile=C.DEFAULT}={}){
+function runSolo(colony,type,seed,seat=0,{profile=C.DEFAULT,cycles=profile.limits.maxCycles,sandFraction}={}){
  const map=C.withMap(profile,type);
  const config=C.validate({...map,world:{...map.world,...(sandFraction===undefined?{}:{sandFraction})},limits:{...map.limits,maxCycles:cycles}});
  const world=W.generate(config,seed),initial=sum(world.energy);

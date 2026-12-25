@@ -30,4 +30,4 @@ function summarize(rows=read()){
  return {games:rows.length,phaseCounts:Object.fromEntries([...new Set(rows.map(r=>r.phase))].map(p=>[p,group(p).length])),soloBefore:solo(group('solo-holdout-before')),soloAfter:solo(group('solo-holdout-after')),duelBefore:duels(group('duel-holdout-before')),duelAfter:duels(group('duel-holdout-after')),cross:cross(group('cross-holdout'))};
 }
 if(require.main===module)fs.writeFileSync(path.join(root,'summary.json'),JSON.stringify(summarize(),null,2)+'\n');
-module.exports={read,summarize};
+module.exports={read,summarize,duels};

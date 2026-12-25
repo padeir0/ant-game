@@ -77,3 +77,7 @@ D69–D73: update action base fees, free memory access, double built-in queen si
 ## Native navigation opcodes and sequential policy retuning (stage 18)
 
 D74–D80: add three zero-fee native instructions without variable latency; freeze stage-17 sources/profile; tune solo acquisition/survival before versus combat, select frozen policies, evaluate both generations on independent paired solo/round-robin holdouts and cross-generation direct matches. See [briefing](18-competitive-retuning.md), [report](../tournament/competitive/README.md) and raw data/selection therein. Incremental patch after stage 17. No engine ordering, costs, movement semantics or game-termination changes. Author acceptance pending.
+
+## Extended round robin (stage 19)
+
+D81–D82: 32,000-cycle default, exact stage-18 policies and fees, two matched holdout seeds, mirrored seats on all three maps; compare new tournament to old 24,000-cycle results. See [briefing](19-cycle-tournament.md) and [tournament](../tournament/cycle-32000/README.md). Incremental on stage 18. Author acceptance pending.

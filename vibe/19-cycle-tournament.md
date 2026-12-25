@@ -1,0 +1,3 @@
+# Stage 19 — 32,000-cycle round robin
+
+Base: exact stage-18 retuning patch (SHA-256 cd186fb0c28b42243e40243b1ebc2a425267668cb13f77b7d69621c0d596e055) applied after stages 15–17. D81–D82. Increase default maximum match cycles to 32,000 while preserving archive limits and explicit overrides. Use the current seven unchanged colony definitions, all three presets, two matched stage-18 holdout seeds and both seats for 252 games. Use official points and existing report tie-breaks; no scoring or policy change. Verify the cap, schedule, accounting and early-result preservation. See tournament/cycle-32000/README.md for results. Author application pending.

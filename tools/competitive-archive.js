@@ -17,5 +17,5 @@ const selected=JSON.parse(fs.readFileSync(path.join(input,'competitive-versus-tr
 assert.deepEqual(require('../tournament/competitive/selection.json'),selected);
 const phases=Object.fromEntries([...new Set(results.map(r=>r.phase))].map(p=>[p,results.filter(r=>r.phase===p).length]));
 fs.writeFileSync(path.join(out,'runs.jsonl'),results.map(r=>JSON.stringify(r)).join('\n')+'\n');
-fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({profile:C.DEFAULT,baseline:'stage17Builtins',final:'builtins',trainingSeeds:['competitive-train-v1','competitive-versus-train-v1'],holdoutSeeds:['competitive-holdout-v1','competitive-holdout-v2'],cycles:24000,phases,files:files.map(([phase,p])=>({phase,file:'competitive-'+p+'.json'}))},null,2)+'\n');
+fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({profile:C.STAGE18_HISTORICAL,baseline:'stage17Builtins',final:'builtins',trainingSeeds:['competitive-train-v1','competitive-versus-train-v1'],holdoutSeeds:['competitive-holdout-v1','competitive-holdout-v2'],cycles:24000,phases,files:files.map(([phase,p])=>({phase,file:'competitive-'+p+'.json'}))},null,2)+'\n');
 console.log(phases,results.length);

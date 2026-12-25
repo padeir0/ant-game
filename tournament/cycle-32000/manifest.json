@@ -1,0 +1,141 @@
+{
+  "profile": {
+    "world": {
+      "width": 64,
+      "height": 64,
+      "obstacleScale": 5.5,
+      "resourceScale": 4,
+      "obstacleThreshold": 0.18,
+      "resourceThreshold": -0.02,
+      "resourceMin": 120,
+      "resourceMax": 1400,
+      "resourceDistance": 4,
+      "queenDistance": 10,
+      "retries": 24,
+      "type": "rich-cave",
+      "sandFraction": 0.18
+    },
+    "spawn": {
+      "alpha": 1,
+      "memoryCoeff": 0.03,
+      "codeCoeff": 0.005,
+      "eyesightCoeff": 20
+    },
+    "transfer": {
+      "harvest": 0.3,
+      "attack": 0.65,
+      "deposit": 0.7
+    },
+    "sensing": {
+      "capacity": 64,
+      "inboxCapacity": 16,
+      "maxRange": 8
+    },
+    "limits": {
+      "maxCycles": 32000,
+      "maxAnts": 256,
+      "maxSize": 20000,
+      "maxMemory": 1024,
+      "maxInstructions": 512,
+      "maxClasses": 24
+    },
+    "costs": {
+      "mov": 0,
+      "load": 0,
+      "store": 0,
+      "add": 0,
+      "sub": 0,
+      "mul": 0,
+      "div": 0,
+      "mod": 0,
+      "floor": 0,
+      "ceil": 0,
+      "abs": 0,
+      "sqrt": 0,
+      "sin": 0,
+      "cos": 0,
+      "atan2": 0,
+      "set-g": 0,
+      "set-l": 0,
+      "set-ge": 0,
+      "set-le": 0,
+      "set-e": 0,
+      "set-ne": 0,
+      "goto": 0,
+      "energy": 0,
+      "position": 0,
+      "sense": 1,
+      "send": 1,
+      "recv": 1,
+      "mark": 1,
+      "read": 1,
+      "move": 10,
+      "harvest": 5,
+      "deposit": 5,
+      "attack": 15,
+      "spawn": 50,
+      "rand": 0,
+      "build": 30,
+      "dist": 0,
+      "scale": 0,
+      "inner": 0,
+      "vecsum": 0,
+      "colinear": 0,
+      "dirto": 0,
+      "vecsub": 0,
+      "clamp": 0
+    },
+    "build": {
+      "minSize": 2200
+    },
+    "marking": {
+      "maxTtl": 1200,
+      "costPerCycle": 0.04
+    }
+  },
+  "seeds": [
+    "competitive-holdout-v1",
+    "competitive-holdout-v2"
+  ],
+  "types": [
+    "rich-cave",
+    "desert",
+    "maze"
+  ],
+  "seats": [
+    0,
+    1
+  ],
+  "colonies": [
+    {
+      "id": "champion-1",
+      "name": "Predator Longstride (S4-01) [Tuned]"
+    },
+    {
+      "id": "champion-2",
+      "name": "Shock Lancers (S4-07) [Tuned]"
+    },
+    {
+      "id": "champion-3",
+      "name": "Predator Vanguard (S4-02) [Tuned]"
+    },
+    {
+      "id": "federation",
+      "name": "Federation"
+    },
+    {
+      "id": "empire",
+      "name": "Empire"
+    },
+    {
+      "id": "engineers",
+      "name": "Engineers"
+    },
+    {
+      "id": "watchers",
+      "name": "Watchers"
+    }
+  ],
+  "games": 252,
+  "comparison": "tournament/competitive/runs.jsonl (duel-holdout-after)"
+}

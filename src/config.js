@@ -62,7 +62,8 @@
     move:10,harvest:5,deposit:5,attack:15,spawn:50,build:30,sense:1,send:1,recv:1,mark:1,
     ...Object.fromEntries(STAGE17_FREE_OPS.map(op=>[op,0]))}});
   const FREE_OPS=Object.freeze([...STAGE17_FREE_OPS,...NAV_OPS]);
-  const DEFAULT=freeze({...STAGE17_HISTORICAL,costs:{...STAGE17_HISTORICAL.costs,...Object.fromEntries(NAV_OPS.map(op=>[op,0]))}});
+  const STAGE18_HISTORICAL=freeze({...STAGE17_HISTORICAL,costs:{...STAGE17_HISTORICAL.costs,...Object.fromEntries(NAV_OPS.map(op=>[op,0]))}});
+  const DEFAULT=freeze({...STAGE18_HISTORICAL,limits:{...STAGE18_HISTORICAL.limits,maxCycles:32000}});
   const hasNavigation=c=>NAV_OPS.every(op=>Object.hasOwn(c?.costs||{},op));
   const hasVectors=c=>VECTOR_OPS.every(op=>Object.hasOwn(c?.costs||{},op));
   const opNames=c=>hasNavigation(c)?OP_NAMES:hasVectors(c)?STAGE17_OP_NAMES:STAGE16_OP_NAMES;
@@ -144,5 +145,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,STAGE16_OP_NAMES,STAGE17_OP_NAMES,VECTOR_OPS,NAV_OPS,opNames,hasVectors,hasNavigation,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE17_HISTORICAL,STAGE16_HISTORICAL,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,STAGE16_OP_NAMES,STAGE17_OP_NAMES,VECTOR_OPS,NAV_OPS,opNames,hasVectors,hasNavigation,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE18_HISTORICAL,STAGE17_HISTORICAL,STAGE16_HISTORICAL,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
 });
