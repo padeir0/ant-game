@@ -512,3 +512,5 @@ These authorized changes supersede the positive-cost requirement in §3.2 for th
 Acceptance: A05, A11 and A22 plus regression tests for zero-fee execution at one remaining energy, positive fee overrides, per-opcode fee reconciliation, restart resets, class-independent bounded glyph scaling, and preserved archived replays.
 
 **D54 (confirmed):** All configurable opcode base fees have minimum 0, including action and spawn-attempt fees. Defaults and archived profiles remain unchanged. Duration-priced marks and the separate body, memory, and code terms of spawning still apply. This supersedes the positive-fee validation restriction in D49 and §3.2.
+
+**D55 (confirmed):** Additionally default `set-g` and `goto` to zero energy in new matches. Other comparisons and archived configurations retain their prior defaults.

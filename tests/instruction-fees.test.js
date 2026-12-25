@@ -6,7 +6,7 @@ function fixture(a,b,config={}){
  const w=W.createGrid(8,8),s=new Simulation({colonies:[a,b],config,world:w,spawnQueens:false});
  return {s,w,a:s.addAnt(0,'queen',W.index(w,1,1)),b:s.addAnt(1,'queen',W.index(w,6,6))};
 }
-const free=['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2'];
+const free=['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2','set-g','goto'];
 test('free arithmetic and mov defaults are independently tunable; other and archived fees are unchanged',()=>{
  for(const op of C.OP_NAMES){
   assert.equal(C.DEFAULT.costs[op],free.includes(op)?0:C.TERRAIN_HISTORICAL.costs[op]);
@@ -49,4 +49,10 @@ test('custom positive arithmetic fees still charge the actual attempted opcode',
 test('zero-cost world action executes without deducting a fee',()=>{
  const {s,a}=fixture(colony('A',1,'move right'),colony('B',1,'mov 1 -> r0'),{costs:{move:0}});
  const previous=a.tile;s.tick();assert.equal(a.tile,previous+1);assert.equal(a.energy,1);assert.equal(s.stats().instructionFees[0].move,0);
+});
+
+test('set-g and goto are free by default and preserve comparison and branch behavior',()=>{
+ const {s,a}=fixture(colony('A',1,'mov 1 -> r0\nloop: set-g r0, r1 -> r2\ngoto loop if r2'),colony('B',1,'mov 1 -> r0'));
+ s.advance(3);assert.equal(a.registers[2],1);assert.equal(a.energy,1);assert.equal(a.ip,1);
+ s.advance(8);assert.equal(a.energy,1);assert.equal(s.stats().metrics.fees,0);
 });

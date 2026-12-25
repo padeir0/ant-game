@@ -46,7 +46,7 @@
   const TERRAIN_HISTORICAL=freeze({...LEGACY,world:{...LEGACY.world,type:'rich-cave',sandFraction:.18},
     limits:{...LEGACY.limits,maxCycles:24000},costs:{...LEGACY.costs,build:100},
     build:{minSize:2200},marking:{maxTtl:1200,costPerCycle:.04}});
-  const FREE_OPS=Object.freeze(['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2']);
+  const FREE_OPS=Object.freeze(['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2','set-g','goto']);
   const DEFAULT=freeze({...TERRAIN_HISTORICAL,costs:{...TERRAIN_HISTORICAL.costs,...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
   const isLegacy=c=>!!c&&Object.keys(LEGACY).every(k=>Object.hasOwn(c,k))&&!Object.hasOwn(c,'build')&&!Object.hasOwn(c,'marking')&&!Object.hasOwn(c.world||{},'type')&&!Object.hasOwn(c.costs||{},'build');
   function withMap(config,type){
