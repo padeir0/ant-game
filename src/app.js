@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const {Config:C,Assembler:A,World:W,Engine:E,Colonies:B}=globalThis.AntGame;
+ const {Config:C,Assembler:A,World:W,Engine:E,Colonies:B,UI:U}=globalThis.AntGame;
  const $=id=>document.getElementById(id), text=(id,value)=>{$(id).textContent=String(value);};
  const fmt=n=>new Intl.NumberFormat('en-US').format(n);
  const builtins=B.builtins(), builtinIds=new Set(builtins.map(x=>x.id));
@@ -10,7 +10,7 @@
    if(Array.isArray(loaded))custom=loaded.filter(x=>x&&typeof x.id==='string'&&!builtinIds.has(x.id)&&typeof x.name==='string'&&typeof x.queen==='string'&&Array.isArray(x.classes)&&x.classes.length&&x.classes.every(f=>f&&typeof f.source==='string'&&typeof f.file==='string')).slice(0,60);
  }catch{}
  const state={selected:[builtins[0].id,builtins[1].id],editSide:0,fileIndex:0,cfg:C.validate(),sim:null,running:false,
-   dirty:false,blocked:false,lastTime:0,accum:0,showEditor:true};
+   dirty:false,blocked:false,lastTime:0,accum:0,showMenu:true,menuTab:'code',camera:null,inspection:null,matchSources:[]};
  const all=()=>[...builtins,...custom], colony=id=>all().find(c=>c.id===id);
  const editing=()=>colony(state.selected[state.editSide]);
  const readOnly=()=>builtinIds.has(editing().id);
@@ -68,13 +68,32 @@
    $('delete-colony').disabled=ro;$('add-class').disabled=ro||c.classes.length>=state.cfg.limits.maxClasses;
    $('rename-class').disabled=ro;$('delete-class').disabled=ro||c.classes.length===1||A.className(file().source)===c.queen;
    $('source').value=file().source;$('source').readOnly=ro;
+   $('source').scrollTop=0;$('source').scrollLeft=0;highlightEditor();
    text('file-name',file().file||A.className(file().source)+'.ant');
    renderTabs();validateEditor();
    text('editor-hint',ro?'Duplicate the built-in colony to make your own editable copy.':'Tip: use Tab to indent. The editor never modifies a running match.');
  }
- function setEditor(open){
-   state.showEditor=open;$('workspace').classList.toggle('collapsed',!open);
-   text('editor-toggle',open?'Hide editor':'Show editor');$('editor-toggle').setAttribute('aria-expanded',String(open));
+ const menuTabs=['match','colony','code','debug','stats'];
+ function selectMenuTab(tab,focus=false){
+   state.menuTab=tab;
+   for(const name of menuTabs){
+     const active=name===tab,button=$('tab-'+name);
+     button.setAttribute('aria-selected',String(active));
+     button.setAttribute('tabindex',active?'0':'-1');
+     $('panel-'+name).hidden=!active;
+   }
+   $('editing-context').hidden=tab!=='colony'&&tab!=='code';
+   if(tab==='code')syncHighlight();
+   if(tab==='debug')updateDebug(true);
+   if(focus)$('tab-'+tab).focus();
+ }
+ function setMenu(open){
+   state.showMenu=open;$('workspace').classList.toggle('collapsed',!open);
+   $('menu-body').hidden=!open;
+   text('editor-toggle',open?'Hide editor':'Show editor');
+   $('editor-toggle').setAttribute('aria-expanded',String(open));
+   if(open&&state.menuTab==='code')syncHighlight();
+   if(open&&state.menuTab==='debug')updateDebug(true);
    requestAnimationFrame(draw);
  }
  function updatePlay(){
@@ -86,9 +105,12 @@
  function restart(){
    stop();
    try{
-     state.sim=new E.Simulation({colonies:state.selected.map(colony),config:state.cfg,seed:$('seed').value.trim()||'ant-game'});
+     const definitions=state.selected.map(colony);
+     const sim=new E.Simulation({colonies:definitions,config:state.cfg,seed:$('seed').value.trim()||'ant-game'});
+     state.sim=sim;
+     state.matchSources=definitions.map(c=>new Map(c.classes.map(f=>[A.className(f.source),f.source])));
+     state.camera=U.fitCamera(sim.world);clearInspection();
      state.dirty=false;state.blocked=false;state.lastTime=0;state.accum=0;
-     $('board').parentElement.style.aspectRatio=state.sim.world.width+' / '+state.sim.world.height;
      draw();updateStats();updatePlay();status();
    }catch(err){
      state.blocked=true;setStatus('Match not started: '+err.message,true);updatePlay();
@@ -102,10 +124,15 @@
    const dpr=Math.min(2,window.devicePixelRatio||1),cw=Math.round(bounds.width*dpr),ch=Math.round(bounds.height*dpr);
    if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
    const ctx=canvas.getContext('2d');
-   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#19251c';ctx.fillRect(0,0,cw,ch);
+   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#101714';ctx.fillRect(0,0,cw,ch);
    if(!sim)return;
-   const w=sim.world;ctx.setTransform(cw/w.width,0,0,ch/w.height,0,0);
-   for(let y=0;y<w.height;y++)for(let x=0;x<w.width;x++){
+   const w=sim.world,view=U.transform(state.camera,w,bounds.width,bounds.height);
+   const scale=view.scale*dpr;
+   ctx.setTransform(scale,0,0,scale,view.left*dpr,view.top*dpr);
+   const first=U.toWorld(view,0,0),last=U.toWorld(view,bounds.width,bounds.height);
+   const x0=Math.max(0,Math.floor(first.x)),y0=Math.max(0,Math.floor(first.y));
+   const x1=Math.min(w.width,Math.ceil(last.x)),y1=Math.min(w.height,Math.ceil(last.y));
+   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
      const i=y*w.width+x;
      ctx.fillStyle=w.blocked[i]===2?'#a1814e':w.blocked[i]?'#4c584c':((x+y)%2?'#202f23':'#1d2b20');
      ctx.fillRect(x+.025,y+.025,.95,.95);
@@ -124,6 +151,7 @@
    }
    for(const a of sim.ants.values()){
      const [x,y]=W.coords(w,a.tile),color=teamColors[a.team],r=Math.min(.41,.22+.075*Math.log10(Math.max(1,a.size/100)));
+     if(x<x0||x>=x1||y<y0||y>=y1)continue;
      ctx.lineWidth=.09;
      if(a.energy===0){
        ctx.strokeStyle=color;ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(x+.5,y+.5,r,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
@@ -138,17 +166,26 @@
      const d=a.lastDir,dx=C.DX[d],dy=C.DY[d],norm=Math.hypot(dx,dy)||1;
      if(d!==4){ctx.fillStyle='#1d2e23';ctx.beginPath();ctx.arc(x+.5+dx/norm*r*.43,y+.5+dy/norm*r*.43,.085,0,Math.PI*2);ctx.fill();}
    }
+   const selected=state.inspection&&sim.ants.get(state.inspection.id);
+   if(selected){
+     const [x,y]=W.coords(w,selected.tile);
+     ctx.strokeStyle='#f3efbe';ctx.lineWidth=Math.min(.13,Math.max(.035,1.5/scale));
+     ctx.beginPath();ctx.arc(x+.5,y+.5,.47,0,Math.PI*2);ctx.stroke();
+   }
    ctx.setTransform(1,0,0,1,0,0);
+   text('zoom-level',Math.round(state.camera.zoom*100)+'%');
+   $('zoom-in').disabled=state.camera.zoom>=U.MAX_ZOOM;
+   $('zoom-out').disabled=state.camera.zoom<=U.MIN_ZOOM;
  }
  function updateStats(){
    if(!state.sim)return;
    const s=state.sim.stats(),sim=state.sim;
    for(const [i,k] of ['a','b'].entries()){
      const t=s.teams[i];text('team-'+k+'-name',sim.colonies[i].name);text('team-'+k+'-count',fmt(t.count));
-     text('team-'+k+'-awake',fmt(t.awake)+' active · '+fmt(t.count-t.awake)+' coma');text('team-'+k+'-energy',fmt(t.energy)+' energy');
+     text('team-'+k+'-awake',fmt(t.awake)+' active · '+fmt(t.count-t.awake)+' coma');text('team-'+k+'-energy',fmt(t.energy)+' energy');text('hud-'+k,fmt(t.count));
      $('team-'+k+'-meter').style.width=(t.count?100*t.awake/t.count:0)+'%';
    }
-   text('cycle',fmt(s.cycle));text('cycle-limit','/ '+fmt(sim.config.limits.maxCycles));$('cycle-meter').style.width=Math.min(100,s.cycle*100/sim.config.limits.maxCycles)+'%';
+   text('cycle',fmt(s.cycle));text('hud-cycle',fmt(s.cycle));text('cycle-limit','/ '+fmt(sim.config.limits.maxCycles));$('cycle-meter').style.width=Math.min(100,s.cycle*100/sim.config.limits.maxCycles)+'%';
    for(const key of ['spawns','kills','harvested','stolen','builds'])text('stat-'+key,fmt(s.metrics[key]));
    text('map-info',(C.MAP_TYPES[sim.config.world.type]?.name||'Archived cave')+' · '+sim.world.width+' × '+sim.world.height+' · seed '+sim.seed);
    text('fault-count',sim.log.length);text('runtime-log',sim.log.length?sim.log.slice(-24).map(x=>'['+x.cycle+'] '+x.message).join('\n'):'No runtime faults.');
@@ -168,9 +205,9 @@
      let steps=Math.floor(state.accum),done=0;
      const start=performance.now();
      while(steps>0&&!state.sim.result&&done<80&&(done===0||performance.now()-start<12)){
-       state.sim.tick();steps--;done++;state.accum--;
+       tickWorld();steps--;done++;state.accum--;
      }
-     if(done){draw();updateStats();}
+     if(done){draw();updateStats();updateDebug();}
      if(state.sim.result)stop();
      // Slow machines may drop wall-clock time, never skip simulation cycles.
      state.accum=Math.min(state.accum,80);
@@ -186,13 +223,177 @@
  function updateCustom(){
    save();markDirty();
  }
+
+ function syncHighlight(){
+   const input=$('source');
+   $('source-highlight').scrollTop=input.scrollTop;
+   $('source-highlight').scrollLeft=input.scrollLeft;
+   $('line-numbers').scrollTop=input.scrollTop;
+ }
+ function highlightEditor(){
+   const source=$('source').value;
+   // Extra terminal newline keeps the final blank row visible in the mirror.
+   $('source-highlight').innerHTML=U.highlight(source)+'\n';
+   text('line-numbers',source.split('\n').map((_,i)=>i+1).join('\n')+'\n');
+   syncHighlight();
+ }
+
+ // Inspect committed engine state without modifying the VM, RNG, or cycle order.
+ let debugRows=[],currentRow=null,previousRow=null;
+ function clearInspection(){
+   state.inspection=null;debugRows=[];currentRow=null;previousRow=null;
+   $('debug-program').replaceChildren();updateDebug();
+ }
+ function inspectAnt(id){
+   const sim=state.sim,ant=sim?.ants.get(id);
+   if(!ant)return;
+   stop();
+   const snapshot=U.antSnapshot(sim,ant);
+   state.inspection={id,last:snapshot,before:null,removedAt:null};
+   const source=state.matchSources[ant.team].get(ant.cls.name);
+   debugRows=[];currentRow=null;previousRow=null;
+   const program=$('debug-program');program.replaceChildren();
+   if(source!==undefined){
+     for(const [i,line] of source.split(/\r?\n/).entries()){
+       const row=document.createElement('div');row.className='debug-line';
+       row.setAttribute('data-line',String(i+1));row.innerHTML=U.highlightLine(line)||' ';
+       debugRows.push(row);program.append(row);
+     }
+   }else text('debug-program','Running source unavailable.');
+   text('debug-ant','#'+id+' · '+ant.cls.name+' · Colony '+(ant.team===0?'A':'B'));
+   text('debug-file',ant.cls.file);
+   selectMenuTab('debug');setMenu(true);draw();
+ }
+ function tickWorld(){
+   const sim=state.sim,inspection=state.inspection;
+   const ant=inspection&&sim.ants.get(inspection.id);
+   const before=ant?U.antSnapshot(sim,ant):null;
+   const advanced=sim.tick();
+   if(advanced&&before){
+     inspection.before=before;
+     const next=sim.ants.get(inspection.id);
+     if(next)inspection.last=U.antSnapshot(sim,next);
+     else{inspection.last=before;inspection.removedAt=sim.cycle;}
+   }
+   return advanced;
+ }
+ function updateDebug(forceScroll=false){
+   const inspection=state.inspection;
+   $('debug-empty').hidden=!!inspection;$('debug-content').hidden=!inspection;
+   if(!inspection)return;
+   const a=inspection.last,b=inspection.before,dead=inspection.removedAt!==null,awake=a.energy>0;
+   const change=(v,old)=>b&&!dead&&!Object.is(v,old)?'* ':'  ';
+   const field=(label,v,old)=>change(v,old)+label.padEnd(12)+String(v);
+   text('debug-status',dead?'Eliminated at cycle '+fmt(inspection.removedAt)+' · last pre-cycle state':(awake?'Active':'Comatose')+' · cycle '+fmt(a.cycle));
+   $('focus-ant').disabled=dead;
+   text('debug-next',dead?'No next instruction':awake?'Next · L'+a.line+' · '+a.op:'Comatose · waiting for revival (IP 0)');
+   text('debug-last',b?'Cycle '+fmt(b.cycle)+' → '+fmt(b.cycle+1)+' · '+(b.energy>0?'attempted L'+b.line+' · '+b.op:'no instruction (comatose)'):'No cycle stepped since selection');
+   text('debug-state',[
+     field('Position',a.x+', '+a.y,b?b.x+', '+b.y:undefined),
+     field('Energy',a.energy+' / '+a.size,b?b.energy+' / '+b.size:undefined),
+     field('IP',a.ip,b?.ip),field('Birth cycle',a.birth,b?.birth)
+   ].join('\n'));
+   text('debug-registers',a.registers.map((v,i)=>field('r'+i,v,b?.registers[i])).join('\n'));
+   text('debug-memory-count','('+a.memory.length+')');
+   text('debug-memory',a.memory.length?a.memory.map((v,i)=>field('['+i+']',v,b?.memory[i])).join('\n'):'No private memory.');
+   text('debug-neighbors',a.cycle===a.birth?'No observation yet.':'Direction    energy / tags\n'+C.DIR_NAMES.map((dir,i)=>dir.padEnd(12)+' '+a.neighborEnergy[i]+' / '+a.neighborTags[i]).join('\n'));
+   text('debug-queue-count','('+a.sensing.length+' sensed, '+a.inbox.length+' inbox)');
+   text('debug-queues','Sensing (x, y, energy, tags)\n'+(a.sensing.map(e=>'['+e.join(', ')+']').join('\n')||'Empty')+'\n\nInbox\n'+(a.inbox.join('\n')||'Empty'));
+   const nextRow=!dead&&awake?debugRows[a.line-1]:null;
+   const lastRow=b?.energy>0?debugRows[b.line-1]:null;
+   if(currentRow&&currentRow!==nextRow)currentRow.classList.remove('current');
+   if(previousRow&&previousRow!==lastRow)previousRow.classList.remove('previous');
+   if(nextRow)nextRow.classList.add('current');
+   if(lastRow)lastRow.classList.add('previous');
+   const row=nextRow||lastRow;
+   // Scroll only the read-only code viewer and only when the instruction changes.
+   if(row&&(forceScroll||nextRow!==currentRow)&&state.menuTab==='debug'&&state.showMenu){
+     const program=$('debug-program');
+     if(row.offsetTop!==undefined&&program.clientHeight){
+       const top=row.offsetTop, bottom=top+row.offsetHeight;
+       if(top<program.scrollTop||bottom>program.scrollTop+program.clientHeight)program.scrollTop=Math.max(0,top-program.clientHeight*.4);
+     }
+   }
+   currentRow=nextRow;previousRow=lastRow;
+ }
+
+ function boardPoint(event){const bounds=$('board').getBoundingClientRect();return {bounds,x:event.clientX-bounds.left,y:event.clientY-bounds.top};}
+ function cameraZoom(factor,x,y){
+   if(!state.sim)return;
+   const bounds=$('board').getBoundingClientRect();
+   state.camera=U.zoomAt(state.camera,state.sim.world,bounds.width,bounds.height,x??bounds.width/2,y??bounds.height/2,factor);draw();
+ }
+ function cameraPan(dx,dy){
+   if(!state.sim)return;
+   const bounds=$('board').getBoundingClientRect();
+   state.camera=U.panBy(state.camera,state.sim.world,bounds.width,bounds.height,dx,dy);draw();
+ }
+ function cameraFit(){if(state.sim){state.camera=U.fitCamera(state.sim.world);draw();}}
+ const board=$('board');let drag=null;
+ board.addEventListener('wheel',event=>{
+   event.preventDefault();const {x,y}=boardPoint(event);
+   const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?240:1);
+   cameraZoom(Math.exp(-Math.max(-1000,Math.min(1000,delta))*.002),x,y);
+ },{passive:false});
+ board.addEventListener('pointerdown',event=>{
+   if(!state.sim||drag||![0,1].includes(event.button))return;
+   event.preventDefault();board.focus({preventScroll:true});board.setPointerCapture?.(event.pointerId);
+   drag={id:event.pointerId,x:event.clientX,y:event.clientY,button:event.button,moved:false};
+ });
+ board.addEventListener('pointermove',event=>{
+   if(!drag||drag.id!==event.pointerId)return;
+   const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+   if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+   drag.moved=true;drag.x=event.clientX;drag.y=event.clientY;board.classList.add('dragging');cameraPan(dx,dy);
+ });
+ board.addEventListener('pointerup',event=>{
+   if(!drag||drag.id!==event.pointerId)return;
+   const click=!drag.moved&&drag.button===0;
+   drag=null;board.classList.remove('dragging');
+   if(board.hasPointerCapture?.(event.pointerId))board.releasePointerCapture(event.pointerId);
+   if(click&&state.sim){
+     const {bounds,x,y}=boardPoint(event),w=state.sim.world,view=U.transform(state.camera,w,bounds.width,bounds.height);
+     const tile=U.tileAt(view,w,x,y);
+     if(tile>=0&&w.occupied[tile]!==-1)inspectAnt(w.occupied[tile]);
+   }
+ });
+ function cancelDrag(event){if(drag?.id===event.pointerId){drag=null;board.classList.remove('dragging');}}
+ board.addEventListener('pointercancel',cancelDrag);board.addEventListener('lostpointercapture',cancelDrag);
+ board.addEventListener('keydown',event=>{
+   const actions={ArrowLeft:()=>cameraPan(48,0),ArrowRight:()=>cameraPan(-48,0),ArrowUp:()=>cameraPan(0,48),ArrowDown:()=>cameraPan(0,-48),
+     '+':()=>cameraZoom(1.25),'=':()=>cameraZoom(1.25),'-':()=>cameraZoom(.8),Home:cameraFit};
+   if(Object.hasOwn(actions,event.key)){event.preventDefault();actions[event.key]();}
+ });
+ $('zoom-in').addEventListener('click',()=>cameraZoom(1.25));
+ $('zoom-out').addEventListener('click',()=>cameraZoom(.8));
+ $('zoom-fit').addEventListener('click',cameraFit);
+ $('clear-ant').addEventListener('click',()=>{clearInspection();draw();});
+ $('focus-ant').addEventListener('click',()=>{
+   const ant=state.inspection&&state.sim?.ants.get(state.inspection.id);
+   if(!ant)return;
+   const [x,y]=W.coords(state.sim.world,ant.tile);
+   state.camera={x:x+.5,y:y+.5,zoom:Math.max(4,state.camera.zoom)};draw();
+ });
  for(const [i,id] of ['colony-a','colony-b'].entries())$(id).addEventListener('change',()=>{
    state.selected[i]=$(id).value;if(i===state.editSide){state.fileIndex=0;renderEditor();}markDirty();
  });
  $('seed').addEventListener('input',markDirty);
  $('map-type').addEventListener('change',()=>{state.cfg=C.withMap(state.cfg,$('map-type').value);markDirty();validateEditor();});
  $('edit-side').addEventListener('change',()=>{state.editSide=Number($('edit-side').value);state.fileIndex=0;renderEditor();});
- $('editor-toggle').addEventListener('click',()=>setEditor(!state.showEditor));$('editor-close').addEventListener('click',()=>setEditor(false));
+ $('editor-toggle').addEventListener('click',()=>setMenu(!state.showMenu));
+ for(const [i,tab] of menuTabs.entries()){
+   const button=$('tab-'+tab);
+   button.addEventListener('click',()=>selectMenuTab(tab));
+   button.addEventListener('keydown',e=>{
+     let next;
+     if(e.key==='ArrowRight')next=(i+1)%menuTabs.length;
+     else if(e.key==='ArrowLeft')next=(i+menuTabs.length-1)%menuTabs.length;
+     else if(e.key==='Home')next=0;
+     else if(e.key==='End')next=menuTabs.length-1;
+     else return;
+     e.preventDefault();selectMenuTab(menuTabs[next],true);
+   });
+ }
  $('duplicate').addEventListener('click',()=>makeCustom(editing(),editing().name+' copy'));
  $('new-colony').addEventListener('click',()=>makeCustom(builtins[0],'New colony '+(custom.length+1)));
  $('delete-colony').addEventListener('click',()=>{
@@ -229,19 +430,20 @@
  });
  let validationTimer;
  $('source').addEventListener('input',()=>{
-   if(readOnly())return;file().source=$('source').value;updateCustom();clearTimeout(validationTimer);
+   if(readOnly())return;file().source=$('source').value;highlightEditor();updateCustom();clearTimeout(validationTimer);
    validationTimer=setTimeout(()=>{renderTabs();validateEditor();$('delete-class').disabled=editing().classes.length===1||A.className(file().source)===editing().queen;},180);
  });
+ $('source').addEventListener('scroll',syncHighlight);
  $('source').addEventListener('keydown',e=>{
    if(e.key==='Tab'&&!readOnly()&&!e.shiftKey){e.preventDefault();const t=$('source');const pos=t.selectionStart;t.setRangeText('    ',pos,t.selectionEnd,'end');t.dispatchEvent(new Event('input'));}
  });
  $('validate').addEventListener('click',validateEditor);
  $('play').addEventListener('click',()=>{
    if(!state.sim||state.blocked||state.sim.result)return;
-   if(!state.running&&state.dirty&&state.sim.cycle===0){restart();if(state.blocked)return;}
+   if(!state.running&&state.dirty&&state.sim.cycle===0&&!state.inspection){restart();if(state.blocked)return;}
    if(state.running)stop();else{state.running=true;state.accum=0;state.lastTime=performance.now();status();updatePlay();}
  });
- $('step').addEventListener('click',()=>{if(!state.sim||state.blocked)return;if(state.dirty&&state.sim.cycle===0){restart();if(state.blocked)return;}stop();state.sim.tick();draw();updateStats();updatePlay();status();});
+ $('step').addEventListener('click',()=>{if(!state.sim||state.blocked)return;if(state.dirty&&state.sim.cycle===0&&!state.inspection){restart();if(state.blocked)return;}stop();tickWorld();draw();updateStats();updateDebug();updatePlay();status();});
  $('restart').addEventListener('click',restart);
  $('speed').addEventListener('input',()=>text('speed-label',$('speed').value+' cycles/s'));
  $('marks').addEventListener('change',draw);
@@ -270,5 +472,5 @@
  });
  if(typeof ResizeObserver==='function')new ResizeObserver(draw).observe($('board'));
  window.addEventListener('resize',draw);
- $('map-type').value=state.cfg.world.type;renderPickers();renderEditor();restart();requestAnimationFrame(renderFrame);
+ selectMenuTab('code');setMenu(true);$('map-type').value=state.cfg.world.type;renderPickers();renderEditor();restart();requestAnimationFrame(renderFrame);
 })();

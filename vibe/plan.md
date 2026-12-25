@@ -48,3 +48,7 @@ Implemented three seeded map presets, distinct raw energy/structural tag observa
 ## Engineers (stage 11)
 
 Added the sixth built-in with the existing Empire role family, a Builder using sand relocation for passage clearing and local defensive/perimeter walls, and priority coordinate-based refueling requests for builders and brood ants. The engine and rules are unchanged, as are the archived five previous policies. Preserved the 30-game pilot and executed a revised 60-game mirrored comparison against all five previous colonies across all maps. See [Engineers report](../tournament/engineers/README.md) and [briefing](11-engineers.md). No global navigation, map-specific oracle, or tuning to a proven maximum. Browser-rendered validation remains pending; DOM tests pass.
+
+## Revised split-editor interface (stage 12, replaces previous UI patch)
+
+User authorized a map camera, editor occupying at least half the desktop, click-to-inspect with global-cycle stepping, and syntax highlighting. See D44–D48 in spec and [briefing](12-editor-debug.md). Implement as one dependency-free browser UI patch on the original stage 11 commit. Keep all existing match and editor capabilities. Verify deterministic global-cycle stepping, camera inverse mapping, read-only debugging, source snapshot isolation, syntax escaping, and regression suite. Actual browser layout remains a separate acceptance check if unavailable.

@@ -15,87 +15,144 @@
 <script defer src="src/empire.js"></script>
 <script defer src="src/engineers.js"></script>
 <script defer src="src/colonies.js"></script>
+<script defer src="src/ui.js"></script>
 <script defer src="src/app.js"></script>
 </head>
 <body>
 <header class="masthead">
   <div class="brand"><span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span><h1>Ant Game</h1></div>
-  <div class="header-actions"><button id="reference" class="ghost">Language reference</button><button id="open-settings" class="ghost">Settings</button><button id="editor-toggle" aria-expanded="true">Hide editor</button></div>
-</header>
-<main>
-  <section class="match-controls" aria-label="Match controls">
-    <div class="match-pickers">
-      <label class="team-picker"><span><i class="dot team-a"></i> Colony A</span><select id="colony-a"></select></label>
-      <span class="vs" aria-hidden="true">vs</span>
-      <label class="team-picker"><span><i class="dot team-b"></i> Colony B</span><select id="colony-b"></select></label>
-      <label>Map<select id="map-type"><option value="rich-cave">Rich Cave</option><option value="desert">Desert</option><option value="maze">Maze</option></select></label>
-      <label class="seed-label">World seed<input id="seed" value="ant-game" maxlength="100" autocomplete="off"></label>
-    </div>
-    <div class="match-actions">
-      <button id="play" class="primary">Start</button>
-      <button id="step">Step</button>
-      <button id="restart">Restart</button>
-      <label class="speed-label"><span>Speed <output id="speed-label">90 cycles/s</output></span><input type="range" id="speed" min="1" max="300" value="90"></label>
-    </div>
-    <div id="match-status" class="status" role="status">Ready</div>
-  </section>
-
-  <div id="workspace" class="workspace">
-    <section class="simulation" aria-label="Match simulation">
-      <div class="scoreboard">
-        <div class="score team-a-card">
-          <span class="score-name" id="team-a-name">Predator Longstride (S4-01) [Tuned]</span>
-          <div class="score-number" id="team-a-count">1</div>
-          <div class="score-detail"><span id="team-a-awake">1 active</span><span id="team-a-energy">0 energy</span></div>
-          <div class="meter"><i id="team-a-meter"></i></div>
-        </div>
-        <div class="cycle-stat">
-          <div class="muted">Cycle</div><strong id="cycle">0</strong>
-          <div id="cycle-limit" class="muted">/ 24,000</div>
-          <div class="meter cycle-meter"><i id="cycle-meter"></i></div>
-        </div>
-        <div class="score team-b-card">
-          <span class="score-name" id="team-b-name">Shock Lancers (S4-07) [Tuned]</span>
-          <div class="score-number" id="team-b-count">1</div>
-          <div class="score-detail"><span id="team-b-awake">1 active</span><span id="team-b-energy">0 energy</span></div>
-          <div class="meter"><i id="team-b-meter"></i></div>
-        </div>
-      </div>
-      <div class="board-frame">
-        <canvas id="board" aria-label="Simulation grid showing ants, terrain and resources"></canvas>
-        <div id="board-result" hidden class="board-result"></div>
-      </div>
-      <div class="board-footer">
-        <div class="legend"><span><i class="legend-block obstacle"></i>Rock</span><span><i class="legend-block sand"></i>Sand</span><span><i class="legend-block resource"></i>Energy</span><span><i class="legend-block sleeping"></i>Comatose</span><span><i class="legend-block builder"></i>Builder</span><label><input type="checkbox" id="marks"> Marks</label></div>
-        <span id="map-info" class="muted"></span>
-      </div>
-      <div class="match-summary" aria-label="Match statistics">
-        <div><span>Spawned</span><strong id="stat-spawns">0</strong></div>
-        <div><span>Eliminated</span><strong id="stat-kills">0</strong></div>
-        <div><span>Harvested</span><strong id="stat-harvested">0</strong></div>
-        <div><span>Stolen energy</span><strong id="stat-stolen">0</strong></div>
-        <div><span>Sand moved</span><strong id="stat-builds">0</strong></div>
-      </div>
-      <details class="diagnostics"><summary>Runtime diagnostics <span id="fault-count">0</span></summary><pre id="runtime-log">No runtime faults.</pre></details>
-    </section>
-    <aside id="editor-panel" class="editor" aria-label="Colony editor">
-      <div class="section-heading"><h2>Colony editor</h2><button id="editor-close" class="ghost small" aria-label="Collapse editor">Hide</button></div>
-      <label>Editing side<select id="edit-side"><option value="0">Colony A</option><option value="1">Colony B</option></select></label>
-      <div class="editor-name-row"><label>Colony name<input id="colony-name" maxlength="60"></label><button id="duplicate" class="small">Duplicate</button></div>
-      <div id="editor-description" class="muted small-text"></div>
-      <div class="editor-buttons"><button id="new-colony" class="small">New colony</button><button id="delete-colony" class="small danger">Delete colony</button></div>
-      <label>Starting queen<select id="queen-class"></select></label>
-      <div class="file-heading"><h3>Ant classes</h3><button id="add-class" class="small">+ Class</button></div>
-      <div id="file-tabs" class="file-tabs" role="tablist" aria-label="Class files"></div>
-      <div class="file-actions"><code id="file-name">queen.ant</code><div><button id="rename-class" class="small ghost">Rename</button><button id="delete-class" class="small ghost danger">Delete</button></div></div>
-      <div class="code-frame">
-        <textarea id="source" rows="19" aria-label="Ant class source code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
-      </div>
-      <div class="validation-row"><button id="validate" class="small">Validate</button><span id="code-summary" class="muted"></span></div>
-      <pre id="compile-message" class="compile-message" role="status"></pre>
-      <p id="editor-hint" class="muted small-text"></p>
-    </aside>
+  <div class="match-actions">
+    <button id="play" class="primary">Start</button>
+    <button id="step" title="Advance exactly one global cycle">Step</button>
+    <button id="restart">Restart</button>
   </div>
+  <button id="editor-toggle" aria-expanded="true" aria-controls="menu-body">Hide editor</button>
+</header>
+<main id="workspace" class="workspace">
+  <aside id="menu" class="menu" aria-label="Game editor">
+    <div id="menu-body" class="menu-body">
+      <nav class="menu-tabs" role="tablist" aria-label="Game menu sections">
+        <button id="tab-match" type="button" role="tab" aria-controls="panel-match" aria-selected="false" tabindex="-1">Match</button>
+        <button id="tab-colony" type="button" role="tab" aria-controls="panel-colony" aria-selected="false" tabindex="-1">Colony</button>
+        <button id="tab-code" type="button" role="tab" aria-controls="panel-code" aria-selected="true" tabindex="0">Code</button>
+        <button id="tab-debug" type="button" role="tab" aria-controls="panel-debug" aria-selected="false" tabindex="-1">Debug</button>
+        <button id="tab-stats" type="button" role="tab" aria-controls="panel-stats" aria-selected="false" tabindex="-1">Stats</button>
+      </nav>
+
+      <div id="panel-match" class="menu-panel" role="tabpanel" aria-labelledby="tab-match" hidden>
+        <div class="match-pickers">
+          <label class="team-picker"><span><i class="dot team-a"></i> Colony A</span><select id="colony-a"></select></label>
+          <label class="team-picker"><span><i class="dot team-b"></i> Colony B</span><select id="colony-b"></select></label>
+          <label>Map<select id="map-type"><option value="rich-cave">Rich Cave</option><option value="desert">Desert</option><option value="maze">Maze</option></select></label>
+          <label>World seed<input id="seed" value="ant-game" maxlength="100" autocomplete="off"></label>
+          <label class="speed-label"><span>Speed <output id="speed-label">90 cycles/s</output></span><input type="range" id="speed" min="1" max="300" value="90"></label>
+        </div>
+        <div class="menu-section">
+          <h2>Map legend</h2>
+          <div class="legend"><span><i class="legend-block obstacle"></i>Rock</span><span><i class="legend-block sand"></i>Sand</span><span><i class="legend-block resource"></i>Energy</span><span><i class="legend-block sleeping"></i>Comatose</span><span><i class="legend-block builder"></i>Builder</span><label><input type="checkbox" id="marks"> Marks</label></div>
+          <p id="map-info" class="muted"></p>
+        </div>
+        <div class="utility-actions"><button id="open-settings">Settings</button><button id="reference">Language reference</button></div>
+      </div>
+
+      <div id="editing-context" class="editing-context" hidden>
+        <label>Editing side<select id="edit-side"><option value="0">Colony A</option><option value="1">Colony B</option></select></label>
+        <button id="duplicate">Duplicate colony</button>
+      </div>
+      <div id="panel-colony" class="menu-panel" role="tabpanel" aria-labelledby="tab-colony" hidden>
+        <div class="editor-name-row"><label>Colony name<input id="colony-name" maxlength="60"></label></div>
+        <div id="editor-description" class="muted small-text"></div>
+        <div class="editor-buttons"><button id="new-colony">New colony</button><button id="delete-colony" class="danger">Delete colony</button></div>
+        <label>Starting queen<select id="queen-class"></select></label>
+      </div>
+      <div id="panel-code" class="menu-panel code-panel" role="tabpanel" aria-labelledby="tab-code">
+        <div class="file-heading"><h2>Ant classes</h2><button id="add-class" class="small">+ Class</button></div>
+        <div id="file-tabs" class="file-tabs" role="tablist" aria-label="Class files"></div>
+        <div class="file-actions"><code id="file-name">queen.ant</code><div><button id="rename-class" class="small ghost">Rename</button><button id="delete-class" class="small ghost danger">Delete</button></div></div>
+        <div class="code-frame">
+          <pre id="line-numbers" class="line-numbers" aria-hidden="true"></pre>
+          <pre id="source-highlight" class="source-highlight" aria-hidden="true"></pre>
+          <textarea id="source" rows="19" aria-label="Ant class source code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+        </div>
+        <div class="validation-row"><button id="validate" class="small">Validate</button><span id="code-summary" class="muted"></span></div>
+        <pre id="compile-message" class="compile-message" role="status"></pre>
+        <p id="editor-hint" class="muted small-text"></p>
+      </div>
+
+      <div id="panel-debug" class="menu-panel debug-panel" role="tabpanel" aria-labelledby="tab-debug" hidden>
+        <p id="debug-empty" class="muted">Click an ant on the map to pause and inspect its VM. Use Step to advance one world cycle.</p>
+        <div id="debug-content" class="debug-content" hidden>
+          <div class="debug-header">
+            <div><h2 id="debug-ant"></h2><p id="debug-status" class="muted"></p></div>
+            <div class="debug-actions"><button id="focus-ant" class="small">Center ant</button><button id="clear-ant" class="small ghost">Clear</button></div>
+          </div>
+          <div class="debug-grid">
+            <section class="debug-code" aria-label="Running program">
+              <div class="debug-file"><strong id="debug-file"></strong><span class="muted">Match source · read-only</span></div>
+              <div class="debug-instructions"><span id="debug-next"></span><span id="debug-last" class="muted"></span></div>
+              <div id="debug-program" class="debug-program" tabindex="0" aria-label="Running program with next instruction highlighted"></div>
+            </section>
+            <section class="debug-values" aria-label="Ant state">
+              <h3>State</h3><pre id="debug-state"></pre>
+              <h3>Registers</h3><pre id="debug-registers"></pre>
+              <details open><summary>Memory <span id="debug-memory-count"></span></summary><pre id="debug-memory"></pre></details>
+              <details><summary>Neighborhood</summary><p class="muted small-text">Last VM observation</p><pre id="debug-neighbors"></pre></details>
+              <details><summary>Queues <span id="debug-queue-count"></span></summary><pre id="debug-queues"></pre></details>
+              <p class="muted small-text">* Value changed in the last cycle.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-stats" class="menu-panel" role="tabpanel" aria-labelledby="tab-stats" hidden>
+        <div class="scoreboard">
+          <div class="cycle-stat">
+            <span class="muted">Cycle</span><strong id="cycle">0</strong><span id="cycle-limit" class="muted">/ 24,000</span>
+            <div class="meter cycle-meter"><i id="cycle-meter"></i></div>
+          </div>
+          <div class="score team-a-card">
+            <span class="score-name" id="team-a-name"></span>
+            <div class="score-number" id="team-a-count">1</div>
+            <div class="score-detail"><span id="team-a-awake">1 active</span><span id="team-a-energy">0 energy</span></div>
+            <div class="meter"><i id="team-a-meter"></i></div>
+          </div>
+          <div class="score team-b-card">
+            <span class="score-name" id="team-b-name"></span>
+            <div class="score-number" id="team-b-count">1</div>
+            <div class="score-detail"><span id="team-b-awake">1 active</span><span id="team-b-energy">0 energy</span></div>
+            <div class="meter"><i id="team-b-meter"></i></div>
+          </div>
+        </div>
+        <div class="match-summary" aria-label="Match statistics">
+          <div><span>Spawned</span><strong id="stat-spawns">0</strong></div>
+          <div><span>Eliminated</span><strong id="stat-kills">0</strong></div>
+          <div><span>Harvested</span><strong id="stat-harvested">0</strong></div>
+          <div><span>Stolen energy</span><strong id="stat-stolen">0</strong></div>
+          <div><span>Sand moved</span><strong id="stat-builds">0</strong></div>
+        </div>
+        <details class="diagnostics"><summary>Runtime diagnostics <span id="fault-count">0</span></summary><pre id="runtime-log">No runtime faults.</pre></details>
+      </div>
+
+    </div>
+  </aside>
+  <section class="simulation" aria-label="Match simulation">
+    <canvas id="board" tabindex="0" aria-label="Simulation grid. Drag to pan, scroll to zoom, click an ant to inspect."></canvas>
+    <div class="preview-top">
+      <div class="live-hud" aria-label="Live match summary">
+        <span class="team-a" title="Colony A population"><i class="dot"></i>A <strong id="hud-a">1</strong></span>
+        <span class="hud-cycle">Cycle <strong id="hud-cycle">0</strong></span>
+        <span class="team-b" title="Colony B population"><i class="dot"></i>B <strong id="hud-b">1</strong></span>
+      </div>
+      <div class="camera-controls" aria-label="Map camera">
+        <button id="zoom-out" class="small" aria-label="Zoom out">−</button><output id="zoom-level">100%</output><button id="zoom-in" class="small" aria-label="Zoom in">+</button><button id="zoom-fit" class="small">Fit</button>
+      </div>
+    </div>
+    <div id="board-result" hidden class="board-result" role="status"></div>
+    <div class="preview-bottom">
+      <div id="match-status" class="status" role="status">Ready</div>
+      <span class="camera-hint">Drag to pan · Scroll to zoom · Click an ant</span>
+    </div>
+  </section>
 </main>
 
 <dialog id="settings-dialog">

@@ -483,3 +483,15 @@ Exact numerical presets, ordering and semantics are documented in the repository
 | D43 | Implement using existing local observations, messages, energy and build instruction; no changes to the world/VM/fees or previous policies. Choose adaptive reproduction and bounded private memory policy details locally. | Delegated implementation |
 
 The precise heuristic and message format are documented in tournament/engineers/README.md. No claim of optimal strategy, global communication, path connectivity after construction, or guaranteed donor delivery is intended.
+
+## Stage 12 — revised split-editor interface (replaces initial UI patch)
+
+| ID | Decision | State |
+|---|---|---|
+| D44 | Add world camera panning and zooming so the player can focus on any region. | User-authorized |
+| D45 | Use a collapsible editor/preview split familiar from browser programming environments, with at least half the desktop width allocated to code. | User-authorized |
+| D46 | Clicking an ant pauses the simulation, opens a debugger for that ant, and permits single global-cycle stepping. Show the running source and VM state without changing engine behavior. | User-authorized |
+| D47 | Add syntax highlighting in the assembly editor. | User-authorized |
+| D48 | Use a 58/42 editor/preview split, 50–1600% zoom relative to fit, pointer-anchored wheel zoom, and read-only match-source snapshots. Keep the selected ant by stable ID; show the next and last attempted instruction, changed state, coma and removal. Preserve pending edits and prevent implicit cycle-zero restarts while inspecting. | Local presentation/interaction choices |
+
+The replacement patch targets the original pre-UI commit, not the earlier patch. The scope is limited to browser presentation, camera, inspection and editor behavior. Engine semantics, colony strategies, archives and defaults are unchanged.

@@ -6,7 +6,7 @@ const dir=path.join(__dirname,'..');
 class Element {
  constructor(tag='div'){
    this.tagName=tag.toUpperCase();this.value='';this.textContent='';this.children=[];this.events={};this.style={};this.attrs={};this.disabled=false;this.checked=false;this.hidden=false;this.readOnly=false;
-   this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle:(x,v)=>v===undefined?(this.classes.has(x)?!this.classes.delete(x):Boolean(this.classes.add(x))):(v?this.classes.add(x):this.classes.delete(x))};
+   this.bounds={left:100,top:60,width:840,height:560};this.transforms=[];this.scrollTop=0;this.scrollLeft=0;this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),toggle:(x,v)=>v===undefined?(this.classes.has(x)?!this.classes.delete(x):Boolean(this.classes.add(x))):(v?this.classes.add(x):this.classes.delete(x))};
  }
  append(...els){this.children.push(...els);}
  replaceChildren(...els){this.children=[...els];}
@@ -14,8 +14,9 @@ class Element {
  addEventListener(e,fn){(this.events[e]??=[]).push(fn);}
  dispatchEvent(e){for(const fn of this.events[e.type]||[])fn(e);}
  click(){if(!this.disabled)this.dispatchEvent({type:'click'});}
- getBoundingClientRect(){return {width:840,height:560};}
- getContext(){return {setTransform(){},fillRect(){},beginPath(){},arc(){},stroke(){},fill(){},moveTo(){},lineTo(){}};}
+ focus(){this.focused=true;}
+ getBoundingClientRect(){return this.bounds;}
+ getContext(){return {setTransform:(...args)=>this.transforms.push(args),fillRect(){},beginPath(){},arc(){},stroke(){},fill(){},moveTo(){},lineTo(){}};}
  showModal(){this.open=true;}
  close(){this.open=false;}
 }
@@ -27,7 +28,7 @@ function harness(){
  }
  const $=id=>{assert.ok(elements.has(id),'Missing HTML element '+id);return elements.get(id);};
  $('board').parentElement=new Element();
- const raf=[],timers=new Map(),storage=new Map();let timer=0,now=1;
+ const raf=[],timers=new Map(),storage=new Map();let timer=0,now=1,simulation;
  const box=vm.createContext({
    document:{getElementById:$,createElement:tag=>new Element(tag)},window:{devicePixelRatio:1,addEventListener(){}},
    requestAnimationFrame:cb=>{raf.push(cb);return raf.length;},setTimeout:cb=>{timers.set(++timer,cb);return timer;},clearTimeout:id=>timers.delete(id),
@@ -36,8 +37,9 @@ function harness(){
  });
  for(const m of html.matchAll(/<script defer src="([^"]+)"><\/script>/g)){
    vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),box,{filename:m[1]});
+   if(m[1]==='src/engine.js'){const api=box.AntGame.Engine;box.AntGame.Engine={...api,Simulation:class extends api.Simulation{constructor(...args){super(...args);simulation=this;}}};}
  }
- return {$,box,frame:ms=>{now+=ms;const callbacks=raf.splice(0);for(const cb of callbacks)cb(now);},flush:()=>{for(const cb of timers.values())cb();timers.clear();}};
+ return {$,box,sim:()=>simulation,frame:ms=>{now+=ms;const callbacks=raf.splice(0);for(const cb of callbacks)cb(now);},flush:()=>{for(const cb of timers.values())cb();timers.clear();}};
 }
 test('standalone scripts load in a browser-like context and wire match, editor, and config controls',()=>{
  const h=harness(),{$}=h;
@@ -98,4 +100,108 @@ test('Engineers is selectable with its six editable class files including Builde
  assert.equal($('queen-class').children.length,6);
  assert.ok($('queen-class').children.some(x=>x.value==='builder'));
  $('step').click();assert.equal($('cycle').textContent,'1');
+});
+
+function screenPoint(h,ant){
+ const board=h.$('board'),sim=h.sim(),[s,,,sy,x,y]=board.transforms.at(-2);
+ return {x:board.bounds.left+x+(ant.tile%sim.world.width+.5)*s,y:board.bounds.top+y+(Math.floor(ant.tile/sim.world.width)+.5)*sy};
+}
+function pointer(board,type,point,button=0){
+ board.dispatchEvent({type,button,pointerId:1,clientX:point.x,clientY:point.y,preventDefault(){}});
+}
+function clickBoard(board,p){pointer(board,'pointerdown',p);pointer(board,'pointerup',p);}
+
+test('wide editor tabs, collapse and camera preserve source and cycle state',()=>{
+ const h=harness(),{$}=h;const board=$('board');
+ assert.equal($('panel-code').hidden,false);
+ $('duplicate').click();
+ const source=$('source').value+'\n; <markup> retained';
+ $('source').value=source;$('source').dispatchEvent({type:'input'});h.flush();
+ assert.match($('source-highlight').innerHTML,/tok-comment">; &lt;markup&gt; retained/);
+ $('source').scrollTop=170;$('source').scrollLeft=30;$('source').dispatchEvent({type:'scroll'});
+ assert.equal($('source-highlight').scrollTop,170);assert.equal($('source-highlight').scrollLeft,30);assert.equal($('line-numbers').scrollTop,170);
+ const initial=h.sim().snapshot();
+ $('tab-stats').click();assert.equal($('panel-stats').hidden,false);assert.equal($('panel-code').hidden,true);
+ $('tab-stats').dispatchEvent({type:'keydown',key:'ArrowLeft',preventDefault(){}});
+ assert.equal($('panel-debug').hidden,false);assert.equal($('tab-debug').focused,true);
+ $('tab-code').click();$('editor-toggle').click();assert.equal($('menu-body').hidden,true);
+ board.bounds={...board.bounds,width:1200,height:700};h.frame(1);
+ $('zoom-in').click();assert.equal($('zoom-level').textContent,'125%');
+ const fit=board.transforms.at(-2);
+ pointer(board,'pointerdown',{x:500,y:400});pointer(board,'pointermove',{x:550,y:430});pointer(board,'pointerup',{x:550,y:430});
+ assert.notDeepEqual(board.transforms.at(-2),fit);assert.equal($('debug-content').hidden,true);
+ $('zoom-fit').click();assert.equal($('zoom-level').textContent,'100%');
+ $('editor-toggle').click();assert.equal($('panel-code').hidden,false);assert.equal($('source').value,source);
+ assert.deepEqual(h.sim().snapshot(),initial);
+});
+
+test('zoomed ant selection pauses, reads match source, and steps all ants deterministically',()=>{
+ const h=harness(),{$,box}=h,board=$('board');
+ $('play').click();h.frame(100);h.frame(100);
+ const sim=h.sim(),ant=sim.ants.get(1),cycle=sim.cycle;
+ const independent=new (Object.getPrototypeOf(box.AntGame.Engine.Simulation))({colonies:box.AntGame.Colonies.builtins().slice(0,2)});
+ independent.advance(cycle+1);
+ const p=screenPoint({$:h.$,sim:()=>sim},ant);
+ board.dispatchEvent({type:'wheel',clientX:p.x,clientY:p.y,deltaY:-400,deltaMode:0,preventDefault(){}});
+ const hit=screenPoint({$:h.$,sim:()=>sim},ant);
+ clickBoard(board,hit);
+ assert.equal($('play').textContent,'Resume');assert.equal($('panel-debug').hidden,false);
+ assert.match($('debug-ant').textContent,/#1/);
+ assert.match($('debug-next').textContent,new RegExp('L'+ant.cls.code[ant.ip].line+'\\b'));
+ assert.equal($('debug-program').children[ant.cls.code[ant.ip].line-1].classes.has('current'),true);
+ assert.equal(sim.cycle,cycle);
+ const beforeLine=ant.cls.code[ant.ip].line;
+ $('step').click();assert.equal(sim.cycle,cycle+1);assert.equal($('hud-cycle').textContent,String(cycle+1));
+ assert.match($('debug-last').textContent,new RegExp('attempted L'+beforeLine+'\\b'));
+ assert.equal($('debug-program').children[ant.cls.code[ant.ip].line-1].classes.has('current'),true);
+ assert.deepEqual(sim.snapshot(),independent.snapshot());
+ $('focus-ant').click();assert.ok(parseInt($('zoom-level').textContent)>=400);
+ $('tab-code').click();$('duplicate').click();const source=$('source').value+'\n; pending edit';
+ $('source').value=source;$('source').dispatchEvent({type:'input'});h.flush();
+ $('tab-debug').click();assert.ok(!$('debug-program').children.some(row=>row.innerHTML?.includes('pending edit')));
+ $('restart').click();assert.equal($('debug-content').hidden,true);assert.equal($('zoom-level').textContent,'100%');
+});
+
+test('a comatose ant remains selectable and reports no next instruction',()=>{
+ const h=harness(),{$}=h,sim=h.sim(),ant=sim.ants.get(1),board=$('board');
+ sim.setEnergy(ant,0);
+ clickBoard(board,screenPoint(h,ant));
+ assert.match($('debug-status').textContent,/Comatose/);
+ assert.match($('debug-next').textContent,/waiting for revival/);
+ $('step').click();
+ assert.match($('debug-last').textContent,/no instruction/);
+ assert.equal($('debug-program').children.some(row=>row.classes.has('current')),false);
+});
+
+test('inspection survives movement and explicitly reports removal of the selected ID',()=>{
+ const h=harness(),{$,box}=h,sim=h.sim(),ant=sim.ants.get(1),other=sim.ants.get(2),w=sim.world;
+ const C=box.AntGame.Config,A=box.AntGame.Assembler,W=box.AntGame.World;
+ const [x,y]=W.coords(w,ant.tile);
+ const dir=C.DX.findIndex((dx,d)=>d!==4&&W.index(w,x+dx,y+C.DY[d])>=0&&w.blocked[W.index(w,x+dx,y+C.DY[d])]===0&&w.occupied[W.index(w,x+dx,y+C.DY[d])]===-1);
+ assert.ok(dir>=0);
+ // Deterministic fixture: set one actual compiled move, retain the full real tick/commit path.
+ ant.cls=A.compileClass('.class queen\n.size '+ant.size+'\n.memory 0\nmove '+dir,sim.config);
+ ant.ip=0;
+ const dest=W.index(w,x+C.DX[dir],y+C.DY[dir]);
+ clickBoard($('board'),screenPoint(h,ant));$('step').click();
+ assert.equal(ant.tile,dest);assert.match($('debug-state').textContent,/\* Position/);assert.match($('debug-ant').textContent,/#1/);
+ // The opposing ant now attacks the comatose target from its vacated adjacent tile.
+ sim.setEnergy(ant,0);
+ w.occupied[other.tile]=-1;other.tile=W.index(w,x,y);w.occupied[other.tile]=other.id;
+ other.cls=A.compileClass('.class queen\n.size '+other.size+'\n.memory 0\nattack '+dir,sim.config);other.ip=0;
+ $('step').click();
+ assert.equal(sim.ants.has(1),false);
+ assert.match($('debug-status').textContent,/Eliminated at cycle 2.*last pre-cycle state/);
+ assert.equal($('debug-next').textContent,'No next instruction');assert.equal($('focus-ant').disabled,true);
+});
+
+test('stepping an inspected cycle-zero ant does not silently restart for pending edits',()=>{
+ const h=harness(),{$}=h,sim=h.sim();
+ clickBoard($('board'),screenPoint(h,sim.ants.get(1)));
+ $('tab-code').click();$('duplicate').click();
+ const source=$('source').value+'\n; changed';
+ $('source').value=source;$('source').dispatchEvent({type:'input'});h.flush();
+ $('tab-debug').click();$('step').click();
+ assert.equal(h.sim(),sim);assert.equal(sim.cycle,1);assert.equal($('debug-content').hidden,false);
+ assert.match($('match-status').textContent,/pending/);
 });

@@ -8,14 +8,22 @@ Extract the archive and open **index.html** in a modern browser. No build step, 
 
 The first three of six built-in colonies are the cost-recalibrated tuned pilot versions of Predator Longstride (S4-01), Shock Lancers (S4-07), and Predator Vanguard (S4-02). They descend from four guided generations, then an automatic 38-parameter optimization pilot. The pilot is budget-exhausted, not a verified local maximum. The fourth colony, **Federation**, has five classes (queen, worker, scout, defender, sub-queen). The fifth colony, **Empire**, uses private exploration memory, persistent reproduction and threat-responsive behavior. The sixth, **Engineers**, adds a Builder that clears sand from travel lanes and creates local defensive walls, with prioritized worker-to-brood/builder refueling. See [Engineers strategy and benchmarks](tournament/engineers/README.md). See [Empire strategy and results](tournament/empire/README.md). See [specialization report](tournament/specialization/README.md) for its strategy and 156 matches against the champions. See [final release report](FINAL-REPORT.md), [champion strategies](tournament/selection/champions.md), and [optimization report](tournament/optimization/README.md). All 96 original and new contestants are archived, with individual editable class files under `tournament/selection/contestants/`. Start the match, pause, step a global instruction cycle, adjust playback speed, or restart. Choose a map preset and a world seed to reproduce the arena; restart to apply changes. Green dots represent ground energy, gray squares are immovable rock, ochre squares are movable sand, colored dots are ants, white-centered squares mark active builders, and hollow dots are comatose ants. Matches default to 24,000 cycles.
 
+The desktop workspace opens into a 58% left-side editor and a fixed right-hand simulation preview. Hide the editor to expand the map; reopen it to restore the active tab. **Match** configures colonies, terrain and playback speed; **Colony** manages definitions; **Code** edits source with line numbers and syntax highlighting; **Debug** inspects an ant; **Stats** displays full match metrics. The top bar keeps Start/Pause, Step and Restart available regardless of tab.
+
+### Map camera and ant debugging
+
+Drag the map to pan, use the scroll wheel to zoom around the cursor, or use + / − and **Fit** in the camera toolbar. The camera preserves square tiles and supports 50–1600% of the fitted scale. The focused canvas also accepts arrow keys, + / − and Home.
+
+Click an occupied tile to pause and inspect its ant. **Step** advances one global cycle, not just the selected ant. The debugger shows the actual running class source (read-only), the next source line, the last attempted instruction, position, energy, instruction pointer, registers, private memory, observations and message queues. Changed numeric state is marked with an asterisk. Selection follows the same stable ant ID across movement; comatose ants wait for revival, and removed ants display their last pre-cycle state. **Center ant** focuses the camera on the selected ant. A restart clears inspection and fits the new world. While an ant is inspected, pending source edits do not implicitly restart a cycle-zero match; use Restart to apply them.
+
 ### Edit a colony
 
-1. Choose the colony to edit using **Editing side**.
+1. Open **Colony** or **Code** and choose the colony to edit using **Editing side**.
 2. Duplicate a built-in colony to obtain editable files, or create a new one.
-3. Add, rename, or delete class files. Choose which class is the initial queen.
+3. Choose the initial queen in **Colony**, then add, rename, or delete class files in **Code**.
 4. Write code, press **Validate**, then restart the match to use the edited code.
 
-The editor can be hidden. Source changes never silently change programs in the running simulation. Custom colonies are saved in browser-local storage when supported. Built-ins are read-only; duplicate them to edit.
+The editor can be hidden without stopping the simulation or changing source. Source changes never silently change programs in the running simulation. Custom colonies are saved in browser-local storage when supported. Built-ins are read-only; duplicate them to edit.
 
 ### Configure
 
@@ -141,9 +149,9 @@ The later four guided cohorts (960 selection matches) retain the same rules, wit
 
 ## Tests and limitations
 
-Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging, the approved tuning and active-ant victory rule, and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling. Tournament verification additionally checks both cohorts, the mirrored schedule, mutation lineage, exact selected defaults, and reproducibility of a recorded match. The current suite passes 83 tests. The historical stage-08 suite had 57 passing tests, including guided lineage, archival completeness, 960 selection match records, 246 benchmark match records, and replay checks, plus six optimizer tests, two release-snapshot tests and five specialization/GUI tests and eight Empire tests.
+Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging, the approved tuning and active-ant victory rule, and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling. Tournament verification additionally checks both cohorts, the mirrored schedule, mutation lineage, exact selected defaults, and reproducibility of a recorded match. The current suite passes 92 tests. The historical stage-08 suite had 57 passing tests, including guided lineage, archival completeness, 960 selection match records, 246 benchmark match records, and replay checks, plus six optimizer tests, two release-snapshot tests and five specialization/GUI tests and eight Empire tests.
 
-**A real-browser visual check is still pending:** this environment's Chromium launcher was present but its browser executable was missing. The DOM smoke test passed; it does not prove actual rendering or browser portability. Open index.html, verify the canvas, editor collapse, controls, and settings in your browser. The MVP intentionally has no server, online competition, complex debugger, or external library.
+**A real-browser visual check is still pending:** this environment's Chromium launcher lacks its browser executable and local preview access in the cloud browser was unavailable. The DOM and pure UI tests cover camera geometry, ant inspection, stepping and syntax tokenization, but do not prove actual rendering or browser portability. Open index.html, verify the canvas, editor collapse, controls, and settings in your browser. The MVP intentionally has no server, online competition, complex debugger, or external library.
 
 ## Automatic local parameter optimization
 
