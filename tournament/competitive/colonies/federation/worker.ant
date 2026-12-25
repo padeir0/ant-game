@@ -1,0 +1,400 @@
+.class worker
+.size 1100
+.memory 0
+; Generated policy: zero-fee tests and bounded local exploration.
+    mov 1 -> r7
+    mov 1060 -> r4
+    mov 0 -> r3
+    mov ENEMY -> r2
+loop:
+    energy -> r1
+    set-g r4, r1 -> r0
+    goto hungry if r0
+    goto combat if r7
+hungry:
+    mov 6 -> r0
+    set-ge here-energy, r0 -> r0
+    goto eat if r0
+    goto combat if r7
+eat:
+    harvest
+    energy -> r1
+    set-g r4, r1 -> r0
+    goto more if r0
+    goto combat if r7
+more:
+    mov 6 -> r0
+    set-ge here-energy, r0 -> r0
+    goto eat if r0
+combat:
+    set-e top-left-tags, r2 -> r0
+    goto pressure_top-left if r0
+    set-e top-tags, r2 -> r0
+    goto pressure_top if r0
+    set-e top-right-tags, r2 -> r0
+    goto pressure_top-right if r0
+    set-e left-tags, r2 -> r0
+    goto pressure_left if r0
+    set-e right-tags, r2 -> r0
+    goto pressure_right if r0
+    set-e bottom-left-tags, r2 -> r0
+    goto pressure_bottom-left if r0
+    set-e bottom-tags, r2 -> r0
+    goto pressure_bottom if r0
+    set-e bottom-right-tags, r2 -> r0
+    goto pressure_bottom-right if r0
+aid_or_seek:
+    energy -> r1
+    mov 1098 -> r0
+    set-g r1, r0 -> r0
+    goto recruit_scan if r0
+    goto recruit_done if r7
+recruit_scan:
+    mov 350 -> r0
+    goto recruit_next0 if top-left-tags
+    set-g top-left-energy, r0 -> r1
+    goto recruit_0 if r1
+recruit_next0:
+    goto recruit_next1 if top-tags
+    set-g top-energy, r0 -> r1
+    goto recruit_1 if r1
+recruit_next1:
+    goto recruit_next2 if top-right-tags
+    set-g top-right-energy, r0 -> r1
+    goto recruit_2 if r1
+recruit_next2:
+    goto recruit_next3 if left-tags
+    set-g left-energy, r0 -> r1
+    goto recruit_3 if r1
+recruit_next3:
+    goto recruit_next4 if right-tags
+    set-g right-energy, r0 -> r1
+    goto recruit_4 if r1
+recruit_next4:
+    goto recruit_next5 if bottom-left-tags
+    set-g bottom-left-energy, r0 -> r1
+    goto recruit_5 if r1
+recruit_next5:
+    goto recruit_next6 if bottom-tags
+    set-g bottom-energy, r0 -> r1
+    goto recruit_6 if r1
+recruit_next6:
+    goto recruit_next7 if bottom-right-tags
+    set-g bottom-right-energy, r0 -> r1
+    goto recruit_7 if r1
+recruit_next7:
+    goto recruit_done if r7
+recruit_0:
+    spawn scout, top-left
+    goto seek if r7
+recruit_1:
+    spawn scout, top
+    goto seek if r7
+recruit_2:
+    spawn scout, top-right
+    goto seek if r7
+recruit_3:
+    spawn scout, left
+    goto seek if r7
+recruit_4:
+    spawn scout, right
+    goto seek if r7
+recruit_5:
+    spawn scout, bottom-left
+    goto seek if r7
+recruit_6:
+    spawn scout, bottom
+    goto seek if r7
+recruit_7:
+    spawn scout, bottom-right
+    goto seek if r7
+recruit_done:
+    energy -> r1
+    mov 858 -> r0
+    set-g r1, r0 -> r0
+    goto share if r0
+    goto seek if r7
+share:
+    goto donate_scan if here-energy
+    goto seek if r7
+donate_scan:
+    mov 120 -> r1
+    set-ne top-left-tags, r7 -> r0
+    goto aid_next0 if r0
+    deposit top-left, r1
+    goto seek if r7
+aid_next0:
+    set-ne top-tags, r7 -> r0
+    goto aid_next1 if r0
+    deposit top, r1
+    goto seek if r7
+aid_next1:
+    set-ne top-right-tags, r7 -> r0
+    goto aid_next2 if r0
+    deposit top-right, r1
+    goto seek if r7
+aid_next2:
+    set-ne left-tags, r7 -> r0
+    goto aid_next3 if r0
+    deposit left, r1
+    goto seek if r7
+aid_next3:
+    set-ne right-tags, r7 -> r0
+    goto aid_next4 if r0
+    deposit right, r1
+    goto seek if r7
+aid_next4:
+    set-ne bottom-left-tags, r7 -> r0
+    goto aid_next5 if r0
+    deposit bottom-left, r1
+    goto seek if r7
+aid_next5:
+    set-ne bottom-tags, r7 -> r0
+    goto aid_next6 if r0
+    deposit bottom, r1
+    goto seek if r7
+aid_next6:
+    set-ne bottom-right-tags, r7 -> r0
+    goto aid_next7 if r0
+    deposit bottom-right, r1
+    goto seek if r7
+aid_next7:
+seek:
+    energy -> r1
+    set-g r4, r1 -> r0
+    goto food_scan if r0
+    goto fast_roam if r7
+food_scan:
+    mov 16 -> r1
+    goto food_next0 if top-left-tags
+    set-ge top-left-energy, r1 -> r0
+    goto food0 if r0
+food_next0:
+    goto food_next1 if top-tags
+    set-ge top-energy, r1 -> r0
+    goto food1 if r0
+food_next1:
+    goto food_next2 if top-right-tags
+    set-ge top-right-energy, r1 -> r0
+    goto food2 if r0
+food_next2:
+    goto food_next3 if left-tags
+    set-ge left-energy, r1 -> r0
+    goto food3 if r0
+food_next3:
+    goto food_next4 if right-tags
+    set-ge right-energy, r1 -> r0
+    goto food4 if r0
+food_next4:
+    goto food_next5 if bottom-left-tags
+    set-ge bottom-left-energy, r1 -> r0
+    goto food5 if r0
+food_next5:
+    goto food_next6 if bottom-tags
+    set-ge bottom-energy, r1 -> r0
+    goto food6 if r0
+food_next6:
+    goto food_next7 if bottom-right-tags
+    set-ge bottom-right-energy, r1 -> r0
+    goto food7 if r0
+food_next7:
+    read -> r0
+    mov 100 -> r1
+    set-g r1, r0 -> r5
+    goto roam if r5
+    mov 108 -> r5
+    set-g r0, r5 -> r5
+    goto roam if r5
+    sub r0, r1 -> r5
+    floor r5 -> r5
+    move r5
+    goto loop if r7
+    goto roam if r7
+food0:
+    move top-left
+    goto loop if r7
+food1:
+    move top
+    goto loop if r7
+food2:
+    move top-right
+    goto loop if r7
+food3:
+    move left
+    goto loop if r7
+food4:
+    move right
+    goto loop if r7
+food5:
+    move bottom-left
+    goto loop if r7
+food6:
+    move bottom
+    goto loop if r7
+food7:
+    move bottom-right
+    goto loop if r7
+fast_roam:
+    mov 8 -> r0
+    rand r0 -> r5
+    mov 4 -> r0
+    set-ge r5, r0 -> r0
+    add r5, r0 -> r5
+fast_stride:
+    goto nav_fast if r7
+roam:
+    mov 8 -> r0
+    rand r0 -> r5
+    mov 4 -> r0
+    set-ge r5, r0 -> r0
+    add r5, r0 -> r5
+heading:
+stride:
+    mov 4 -> r4
+    goto nav_start if r7
+nav_fast:
+    mov 7 -> r4
+nav_start:
+    energy -> r0
+    mov 45 -> r1
+    set-le r0, r1 -> r0
+    goto nav_done if r0
+    mov 5 -> r0
+    set-ge r5, r0 -> r0
+    goto nav_dispatch_5 if r0
+    mov 2 -> r0
+    set-ge r5, r0 -> r0
+    goto nav_dispatch_2 if r0
+    mov 1 -> r0
+    set-ge r5, r0 -> r0
+    goto nav_dispatch_1 if r0
+    goto nav_0 if r7
+nav_dispatch_1:
+    goto nav_1 if r7
+nav_dispatch_2:
+    mov 3 -> r0
+    set-ge r5, r0 -> r0
+    goto nav_dispatch_3 if r0
+    goto nav_2 if r7
+nav_dispatch_3:
+    goto nav_3 if r7
+nav_dispatch_5:
+    mov 7 -> r0
+    set-ge r5, r0 -> r0
+    goto nav_dispatch_7 if r0
+    mov 6 -> r0
+    set-ge r5, r0 -> r0
+    goto nav_dispatch_6 if r0
+    goto nav_5 if r7
+nav_dispatch_6:
+    goto nav_6 if r7
+nav_dispatch_7:
+    mov 8 -> r0
+    set-ge r5, r0 -> r0
+    goto nav_dispatch_8 if r0
+    goto nav_7 if r7
+nav_dispatch_8:
+    goto nav_8 if r7
+nav_0:
+    goto nav_done if top-left-tags
+    move top-left
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_0 if r4
+    goto nav_done if r7
+nav_1:
+    goto nav_done if top-tags
+    move top
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_1 if r4
+    goto nav_done if r7
+nav_2:
+    goto nav_done if top-right-tags
+    move top-right
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_2 if r4
+    goto nav_done if r7
+nav_5:
+    goto nav_done if right-tags
+    move right
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_5 if r4
+    goto nav_done if r7
+nav_8:
+    goto nav_done if bottom-right-tags
+    move bottom-right
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_8 if r4
+    goto nav_done if r7
+nav_7:
+    goto nav_done if bottom-tags
+    move bottom
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_7 if r4
+    goto nav_done if r7
+nav_6:
+    goto nav_done if bottom-left-tags
+    move bottom-left
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_6 if r4
+    goto nav_done if r7
+nav_3:
+    goto nav_done if left-tags
+    move left
+    goto nav_done if here-energy
+    sub r4, r7 -> r4
+    goto nav_3 if r4
+    goto nav_done if r7
+nav_done:
+    mov ENEMY -> r2
+    mov 0 -> r3
+    mov 1060 -> r4
+    goto loop if r7
+fight:
+    goto combat if r7
+pressure_top-left:
+    attack top-left
+    set-e top-left-tags, r2 -> r0
+    goto pressure_top-left if r0
+    goto loop if r7
+pressure_top:
+    attack top
+    set-e top-tags, r2 -> r0
+    goto pressure_top if r0
+    goto loop if r7
+pressure_top-right:
+    attack top-right
+    set-e top-right-tags, r2 -> r0
+    goto pressure_top-right if r0
+    goto loop if r7
+pressure_right:
+    attack right
+    set-e right-tags, r2 -> r0
+    goto pressure_right if r0
+    goto loop if r7
+pressure_bottom-right:
+    attack bottom-right
+    set-e bottom-right-tags, r2 -> r0
+    goto pressure_bottom-right if r0
+    goto loop if r7
+pressure_bottom:
+    attack bottom
+    set-e bottom-tags, r2 -> r0
+    goto pressure_bottom if r0
+    goto loop if r7
+pressure_bottom-left:
+    attack bottom-left
+    set-e bottom-left-tags, r2 -> r0
+    goto pressure_bottom-left if r0
+    goto loop if r7
+pressure_left:
+    attack left
+    set-e left-tags, r2 -> r0
+    goto pressure_left if r0
+    goto loop if r7

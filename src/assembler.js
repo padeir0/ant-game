@@ -71,7 +71,7 @@
     if(!pending.length||pending.length>config.limits.maxInstructions)fail(1,'Program must have 1–'+config.limits.maxInstructions+' instructions');
     const binary=new Set(['add','sub','mul','div','mod','atan2','set-g','set-l','set-ge','set-le','set-e','set-ne']);
     const unary=new Set(['floor','ceil','abs','sqrt','sin','cos','rand']);
-    const vectors={dist:[4,1],scale:[3,2],inner:[4,1],vecsum:[4,2],colinear:[5,1]};
+    const vectors={dist:[4,1],scale:[3,2],inner:[4,1],vecsum:[4,2],colinear:[5,1],dirto:[4,1],vecsub:[4,2],clamp:[3,1]};
     const outOnly={energy:1,position:2,sense:legacy||visual?3:4,recv:visual?3:1,read:1};
     const code=pending.map(({op,rest,line})=>{
       function src(t){const r=reg(t);if(!r)fail(line,'Expected a source register, got '+t);return r;}

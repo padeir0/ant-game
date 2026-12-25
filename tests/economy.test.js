@@ -9,13 +9,13 @@ const make=(body,regs=[],config={},size=1)=>{
  return{s,a};
 };
 test('all seven built-in starting queens have full 16000 energy; other body sizes and old queens are preserved',()=>{
- for(const [i,c] of B.builtins().entries()){
-  const old=B.stage16Builtins()[i],prev=A.compileColony(old,C.STAGE16_HISTORICAL),now=A.compileColony(c,C.DEFAULT);
+ for(const [i,c] of B.stage17Builtins().entries()){
+  const old=B.stage16Builtins()[i],prev=A.compileColony(old,C.STAGE16_HISTORICAL),now=A.compileColony(c,C.STAGE17_HISTORICAL);
   assert.equal(prev.classes[old.queen].size,8000);
   for(const [name,cls] of Object.entries(now.classes)){
    assert.equal(cls.size,name===c.queen?16000:prev.classes[name].size);
    assert.equal(cls.eyesight,prev.classes[name].eyesight);assert.equal(cls.code.length,prev.classes[name].code.length);
-   assert.equal(C.spawnCost(cls,C.DEFAULT)-C.spawnCost(prev.classes[name],C.STAGE16_HISTORICAL),name===c.queen?8014:14);
+   assert.equal(C.spawnCost(cls,C.STAGE17_HISTORICAL)-C.spawnCost(prev.classes[name],C.STAGE16_HISTORICAL),name===c.queen?8014:14);
   }
   const s=new Simulation({colonies:[c,c],seed:'queen-energy'});
   assert.equal(s.ants.size,2);for(const ant of s.ants.values())assert.equal(ant.energy,16000);
@@ -73,7 +73,7 @@ test('paired economic diagnostic uses identical worlds and reconciles all record
   if(r.variant==='stage17'){
    const old=previous.get([r.id,r.type,r.seed,r.seat].join('|'));assert.ok(old);
    assert.deepEqual(r.config.world,old.config.world);assert.equal(r.initial,old.initial);
-   assert.deepEqual(r.config.costs,C.DEFAULT.costs);
+   assert.deepEqual(r.config.costs,C.STAGE17_HISTORICAL.costs);
   }else assert.deepEqual(r.config.costs,C.STAGE16_HISTORICAL.costs);
  }
 });

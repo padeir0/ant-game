@@ -1,0 +1,380 @@
+[
+  {
+    "id": "champion-1",
+    "mode": "surge",
+    "scores": [
+      {
+        "mode": "surge",
+        "score": 0.7195074660839634
+      },
+      {
+        "mode": "reserve",
+        "score": 0.7082699213304827
+      },
+      {
+        "mode": "harvester",
+        "score": 0.6708468404371349
+      },
+      {
+        "mode": "baseline",
+        "score": 0.6269308949236108
+      },
+      {
+        "mode": "frugal",
+        "score": 0.5306065871160696
+      },
+      {
+        "mode": "balanced",
+        "score": 0.529902014740682
+      }
+    ],
+    "combat": "pressure",
+    "versus": [
+      {
+        "mode": "pressure",
+        "points": 6.5,
+        "share": 0.4094530866235117,
+        "harvested": 1316795,
+        "games": 12
+      },
+      {
+        "mode": "solo",
+        "points": 6,
+        "share": 0.381631857944373,
+        "harvested": 1464312,
+        "games": 12
+      },
+      {
+        "mode": "burst",
+        "points": 6,
+        "share": 0.3477544332779228,
+        "harvested": 1085811,
+        "games": 12
+      }
+    ]
+  },
+  {
+    "id": "champion-2",
+    "mode": "surge",
+    "scores": [
+      {
+        "mode": "surge",
+        "score": 0.6980330871949082
+      },
+      {
+        "mode": "reserve",
+        "score": 0.662696155257136
+      },
+      {
+        "mode": "balanced",
+        "score": 0.6558255533012282
+      },
+      {
+        "mode": "harvester",
+        "score": 0.6491635631702691
+      },
+      {
+        "mode": "baseline",
+        "score": 0.5822281144779599
+      },
+      {
+        "mode": "frugal",
+        "score": 0.46412481845292347
+      }
+    ],
+    "combat": "pressure",
+    "versus": [
+      {
+        "mode": "pressure",
+        "points": 6.5,
+        "share": 0.5984236089663343,
+        "harvested": 1200678,
+        "games": 12
+      },
+      {
+        "mode": "burst",
+        "points": 6,
+        "share": 0.6751349939910036,
+        "harvested": 1551974,
+        "games": 12
+      },
+      {
+        "mode": "solo",
+        "points": 6,
+        "share": 0.6018582405927425,
+        "harvested": 1582453,
+        "games": 12
+      }
+    ]
+  },
+  {
+    "id": "champion-3",
+    "mode": "surge",
+    "scores": [
+      {
+        "mode": "surge",
+        "score": 0.7024652228218232
+      },
+      {
+        "mode": "harvester",
+        "score": 0.6938796889444848
+      },
+      {
+        "mode": "reserve",
+        "score": 0.6682336938529195
+      },
+      {
+        "mode": "balanced",
+        "score": 0.5895209283053514
+      },
+      {
+        "mode": "frugal",
+        "score": 0.5780434838558735
+      },
+      {
+        "mode": "baseline",
+        "score": 0.43925808866386995
+      }
+    ],
+    "combat": "pressure",
+    "versus": [
+      {
+        "mode": "pressure",
+        "points": 6,
+        "share": 0.5037590258777651,
+        "harvested": 1267085,
+        "games": 12
+      },
+      {
+        "mode": "burst",
+        "points": 6,
+        "share": 0.4770375231717203,
+        "harvested": 1327198,
+        "games": 12
+      },
+      {
+        "mode": "solo",
+        "points": 6,
+        "share": 0.41868601388299087,
+        "harvested": 1132329,
+        "games": 12
+      }
+    ]
+  },
+  {
+    "id": "federation",
+    "mode": "balanced",
+    "scores": [
+      {
+        "mode": "balanced",
+        "score": 0.8579692149689643
+      },
+      {
+        "mode": "harvester",
+        "score": 0.8176800478503646
+      },
+      {
+        "mode": "surge",
+        "score": 0.8147305303962072
+      },
+      {
+        "mode": "reserve",
+        "score": 0.814427331651017
+      },
+      {
+        "mode": "frugal",
+        "score": 0.7376144352836423
+      },
+      {
+        "mode": "baseline",
+        "score": 0.6163605794000834
+      }
+    ],
+    "combat": "pressure",
+    "versus": [
+      {
+        "mode": "pressure",
+        "points": 6,
+        "share": 0.6499412399005186,
+        "harvested": 2910020,
+        "games": 12
+      },
+      {
+        "mode": "burst",
+        "points": 6,
+        "share": 0.5149468104949021,
+        "harvested": 2329223,
+        "games": 12
+      },
+      {
+        "mode": "solo",
+        "points": 5.5,
+        "share": 0.46030955445041627,
+        "harvested": 2301916,
+        "games": 12
+      }
+    ]
+  },
+  {
+    "id": "empire",
+    "mode": "harvester",
+    "scores": [
+      {
+        "mode": "harvester",
+        "score": 0.8621026412196784
+      },
+      {
+        "mode": "reserve",
+        "score": 0.8581369209623372
+      },
+      {
+        "mode": "balanced",
+        "score": 0.8533932249109485
+      },
+      {
+        "mode": "frugal",
+        "score": 0.8059977578961542
+      },
+      {
+        "mode": "surge",
+        "score": 0.7413970238299475
+      },
+      {
+        "mode": "baseline",
+        "score": 0.5397733797854432
+      }
+    ],
+    "combat": "pressure",
+    "versus": [
+      {
+        "mode": "pressure",
+        "points": 6,
+        "share": 0.5158378331502781,
+        "harvested": 2750246,
+        "games": 12
+      },
+      {
+        "mode": "burst",
+        "points": 5.5,
+        "share": 0.5165948493389055,
+        "harvested": 3140215,
+        "games": 12
+      },
+      {
+        "mode": "solo",
+        "points": 5,
+        "share": 0.5349716845719013,
+        "harvested": 4292462,
+        "games": 12
+      }
+    ]
+  },
+  {
+    "id": "engineers",
+    "mode": "surge",
+    "scores": [
+      {
+        "mode": "surge",
+        "score": 0.9085236099059927
+      },
+      {
+        "mode": "balanced",
+        "score": 0.8524442839262546
+      },
+      {
+        "mode": "harvester",
+        "score": 0.8074621655222947
+      },
+      {
+        "mode": "reserve",
+        "score": 0.7514950655571079
+      },
+      {
+        "mode": "frugal",
+        "score": 0.727448596683342
+      },
+      {
+        "mode": "baseline",
+        "score": 0.6249318206539355
+      }
+    ],
+    "combat": "pressure",
+    "versus": [
+      {
+        "mode": "pressure",
+        "points": 6.5,
+        "share": 0.5323236315291836,
+        "harvested": 3178846,
+        "games": 12
+      },
+      {
+        "mode": "burst",
+        "points": 6,
+        "share": 0.5044879421970206,
+        "harvested": 1842292,
+        "games": 12
+      },
+      {
+        "mode": "solo",
+        "points": 5.5,
+        "share": 0.45842818944109115,
+        "harvested": 3109446,
+        "games": 12
+      }
+    ]
+  },
+  {
+    "id": "watchers",
+    "mode": "harvester",
+    "scores": [
+      {
+        "mode": "harvester",
+        "score": 0.7389667064991444
+      },
+      {
+        "mode": "balanced",
+        "score": 0.6469966632208458
+      },
+      {
+        "mode": "surge",
+        "score": 0.6306152591266967
+      },
+      {
+        "mode": "reserve",
+        "score": 0.6181962908032089
+      },
+      {
+        "mode": "baseline",
+        "score": 0.5585280059174881
+      },
+      {
+        "mode": "frugal",
+        "score": 0.5183618773112971
+      }
+    ],
+    "combat": "pressure",
+    "versus": [
+      {
+        "mode": "pressure",
+        "points": 6,
+        "share": 0.5738293377930094,
+        "harvested": 1625767,
+        "games": 12
+      },
+      {
+        "mode": "burst",
+        "points": 6,
+        "share": 0.5019193396286671,
+        "harvested": 1460221,
+        "games": 12
+      },
+      {
+        "mode": "solo",
+        "points": 5.5,
+        "share": 0.4990514679076803,
+        "harvested": 1779037,
+        "games": 12
+      }
+    ]
+  }
+]

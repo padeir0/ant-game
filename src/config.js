@@ -10,7 +10,9 @@
     'mark','read','move','harvest','deposit','attack','spawn','rand','build'
   ]);
   const VECTOR_OPS=Object.freeze(['dist','scale','inner','vecsum','colinear']);
-  const OP_NAMES=Object.freeze([...STAGE16_OP_NAMES,...VECTOR_OPS]);
+  const STAGE17_OP_NAMES=Object.freeze([...STAGE16_OP_NAMES,...VECTOR_OPS]);
+  const NAV_OPS=Object.freeze(['dirto','vecsub','clamp']);
+  const OP_NAMES=Object.freeze([...STAGE17_OP_NAMES,...NAV_OPS]);
   const DIR_NAMES = Object.freeze(['top-left','top','top-right','left','here','right','bottom-left','bottom','bottom-right']);
   const DX = Object.freeze([-1,0,1,-1,0,1,-1,0,1]);
   const DY = Object.freeze([-1,-1,-1,0,0,0,1,1,1]);
@@ -55,12 +57,16 @@
   // Full archived modern profiles carry radius; new profiles carry per-class eyesight.
   const STAGE16_HISTORICAL=freeze({...STAGE15_HISTORICAL,spawn:{...STAGE15_HISTORICAL.spawn,eyesightCoeff:20},
     sensing:{capacity:64,inboxCapacity:16,maxRange:8}});
-  const FREE_OPS=Object.freeze([...STAGE16_FREE_OPS,'load','store',...VECTOR_OPS]);
-  const DEFAULT=freeze({...STAGE16_HISTORICAL,costs:{...STAGE16_HISTORICAL.costs,
+  const STAGE17_FREE_OPS=Object.freeze([...STAGE16_FREE_OPS,'load','store',...VECTOR_OPS]);
+  const STAGE17_HISTORICAL=freeze({...STAGE16_HISTORICAL,costs:{...STAGE16_HISTORICAL.costs,
     move:10,harvest:5,deposit:5,attack:15,spawn:50,build:30,sense:1,send:1,recv:1,mark:1,
-    ...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
+    ...Object.fromEntries(STAGE17_FREE_OPS.map(op=>[op,0]))}});
+  const FREE_OPS=Object.freeze([...STAGE17_FREE_OPS,...NAV_OPS]);
+  const DEFAULT=freeze({...STAGE17_HISTORICAL,costs:{...STAGE17_HISTORICAL.costs,...Object.fromEntries(NAV_OPS.map(op=>[op,0]))}});
+  const hasNavigation=c=>NAV_OPS.every(op=>Object.hasOwn(c?.costs||{},op));
   const hasVectors=c=>VECTOR_OPS.every(op=>Object.hasOwn(c?.costs||{},op));
-  const opNames=c=>hasVectors(c)?OP_NAMES:STAGE16_OP_NAMES;
+  const opNames=c=>hasNavigation(c)?OP_NAMES:hasVectors(c)?STAGE17_OP_NAMES:STAGE16_OP_NAMES;
+  const isArchivedVector=c=>!!c&&isVisual(c)&&Object.keys(STAGE17_HISTORICAL).every(k=>Object.hasOwn(c,k))&&Object.hasOwn(c.sensing||{},'maxRange')&&STAGE17_OP_NAMES.every(op=>Object.hasOwn(c.costs||{},op))&&!NAV_OPS.some(op=>Object.hasOwn(c.costs||{},op));
   const isArchivedVisual=c=>!!c&&isVisual(c)&&Object.keys(STAGE16_HISTORICAL).every(k=>Object.hasOwn(c,k))
     &&Object.hasOwn(c.sensing||{},'maxRange')&&STAGE16_OP_NAMES.every(op=>Object.hasOwn(c.costs||{},op))
     &&!VECTOR_OPS.some(op=>Object.hasOwn(c.costs||{},op));
@@ -95,7 +101,7 @@
   function validate(input={}) {
     const legacy=isLegacy(input), type=input?.world&&Object.hasOwn(input.world,'type')?input.world.type:'rich-cave';
     if(!legacy&&(typeof type!=='string'||!Object.hasOwn(MAP_TYPES,type)))throw Error('Unknown map type '+type);
-    const modern=isArchivedModern(input)?STAGE15_HISTORICAL:isArchivedVisual(input)?STAGE16_HISTORICAL:DEFAULT;
+    const modern=isArchivedModern(input)?STAGE15_HISTORICAL:isArchivedVisual(input)?STAGE16_HISTORICAL:isArchivedVector(input)?STAGE17_HISTORICAL:DEFAULT;
     const base=legacy?LEGACY:{...modern,world:{...modern.world,type,...MAP_TYPES[type].world}};
     const c=merge(base,input);
     const w=c.world, l=c.limits, q=c.sensing;
@@ -138,5 +144,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,STAGE16_OP_NAMES,VECTOR_OPS,opNames,hasVectors,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE16_HISTORICAL,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,STAGE16_OP_NAMES,STAGE17_OP_NAMES,VECTOR_OPS,NAV_OPS,opNames,hasVectors,hasNavigation,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE17_HISTORICAL,STAGE16_HISTORICAL,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
 });

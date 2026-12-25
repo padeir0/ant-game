@@ -1,0 +1,14 @@
+{
+  "id": "champion-2",
+  "name": "Shock Lancers (S4-07) [Tuned]",
+  "description": "Heavy lancers, large energy stores and mobile brood production.",
+  "queen": "queen",
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ],
+  "parameters": {
+    "solo": "surge",
+    "combat": "pressure"
+  }
+}

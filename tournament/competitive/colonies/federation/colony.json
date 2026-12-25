@@ -1,0 +1,17 @@
+{
+  "id": "federation",
+  "name": "Federation",
+  "description": "Five roles: independent brood centres, recruiting workers, short-lived food trails and defenders.",
+  "queen": "queen",
+  "files": [
+    "queen.ant",
+    "worker.ant",
+    "scout.ant",
+    "defender.ant",
+    "sub-queen.ant"
+  ],
+  "parameters": {
+    "solo": "balanced",
+    "combat": "pressure"
+  }
+}

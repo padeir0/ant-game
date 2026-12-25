@@ -74,6 +74,6 @@ async function main(){
  fs.mkdirSync(path.dirname(out),{recursive:true});
  fs.writeFileSync(out,JSON.stringify({...(profileName==='free'?{profile:profileName}:{}),seedPrefix:prefix,maps,seats,types,cycles,variants,results:result},null,2)+'\n');
 }
-if(!isMainThread){const {variant,colony,type,seed,seat,options}=workerData;parentPort.postMessage({variant,...runSolo(colony,type,seed,seat,options)});}
+if(!isMainThread&&require.main===module){const {variant,colony,type,seed,seat,options}=workerData;parentPort.postMessage({variant,...runSolo(colony,type,seed,seat,options)});}
 else if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
 module.exports={SoloSimulation,runSolo,execute};

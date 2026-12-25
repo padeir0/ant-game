@@ -10,7 +10,7 @@ async function main(){
  const cycles=+arg('cycles',24000),seats=arg('seats','0').split(',').map(Number);
  if(!Number.isSafeInteger(jobs)||jobs<1||jobs>64||!Number.isSafeInteger(maps)||maps<1||maps>32||!Number.isSafeInteger(cycles)||cycles<1||cycles>1000000||seats.some(x=>x!==0&&x!==1))throw Error('Invalid arguments');
  const tasks=[];
- for(const [variant,profile,colonies] of [['stage16',C.STAGE16_HISTORICAL,B.stage16Builtins()],['stage17',C.DEFAULT,B.builtins()]])
+ for(const [variant,profile,colonies] of [['stage16',C.STAGE16_HISTORICAL,B.stage16Builtins()],['stage17',C.STAGE17_HISTORICAL,B.stage17Builtins()]])
   for(const colony of colonies)for(const type of Object.keys(C.MAP_TYPES))for(let i=0;i<maps;i++)for(const seat of seats)
    tasks.push({variant,colony,type,seed:prefix+'-'+i,seat,options:{cycles,profile}});
  const results=await execute(tasks,jobs);

@@ -6,7 +6,7 @@ function fixture(a,b,config={}){
  const w=W.createGrid(8,8),s=new Simulation({colonies:[a,b],config,world:w,spawnQueens:false});
  return {s,w,a:s.addAnt(0,'queen',W.index(w,1,1)),b:s.addAnt(1,'queen',W.index(w,6,6))};
 }
-const changes={move:10,harvest:5,deposit:5,attack:15,spawn:50,build:30,sense:1,send:1,recv:1,mark:1,load:0,store:0,dist:0,scale:0,inner:0,vecsum:0,colinear:0};
+const changes={move:10,harvest:5,deposit:5,attack:15,spawn:50,build:30,sense:1,send:1,recv:1,mark:1,load:0,store:0,dist:0,scale:0,inner:0,vecsum:0,colinear:0,dirto:0,vecsub:0,clamp:0};
 test('new action fees and free instructions are independently tunable; other and archived fees are unchanged',()=>{
  for(const op of C.OP_NAMES){
   assert.equal(C.DEFAULT.costs[op],changes[op]??C.STAGE16_HISTORICAL.costs[op]);

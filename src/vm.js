@@ -39,6 +39,17 @@
        }
        case 'inner':write(args[4],get(args[0])*get(args[2])+get(args[1])*get(args[3]));break;
        case 'vecsum':write(args[4],get(args[0])+get(args[2]));write(args[5],get(args[1])+get(args[3]));break;
+       case 'dirto':{
+         const x1=get(args[0]),y1=get(args[1]),x2=get(args[2]),y2=get(args[3]);
+         // Compare directly to avoid overflowing a finite coordinate difference.
+         write(args[4],((y2>y1)-(y2<y1)+1)*3+(x2>x1)-(x2<x1)+1);break;
+       }
+       case 'vecsub':write(args[4],get(args[0])-get(args[2]));write(args[5],get(args[1])-get(args[3]));break;
+       case 'clamp':{
+         const x=get(args[0]),lo=get(args[1]),hi=get(args[2]);
+         if(lo>hi)throw Error('Clamp lower bound exceeds upper bound');
+         write(args[3],Math.min(hi,Math.max(lo,x)));break;
+       }
        case 'colinear':{
          const tolerance=get(args[4]);
          if(!Number.isFinite(tolerance)||tolerance<0)throw Error('Colinearity tolerance must be finite and nonnegative');

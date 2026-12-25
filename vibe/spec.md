@@ -560,3 +560,17 @@ Acceptance: compiler arity and bounds, cubic parent-paid cost and conserved ener
 | D73 | Preserve complete stage-16 replay profile and sources; stage-17 energy fees do not alter global instruction timing. Run a small paired solo diagnostic, not a full retune or competition study. | Local verification and archive design |
 
 Acceptance: exact fee schedule, all seven queen starting energies, native vector assembly and atomic execution, runtime error cases, per-opcode fee accounting, archive replay, deterministic paired energy-conserving diagnostics. New vector opcodes speed up compound arithmetic, not world actions; any action cooldown/variable-duration scheduling is a separate design change.
+
+## Stage 18 — native route instructions and sequential colony retuning
+
+| ID | Decision | State |
+|---|---|---|
+| D74 | Add `dirTo rX1,rY1,rX2,rY2 -> rDir`, `vecSub rX1,rY1,rX2,rY2 -> rDX,rDY` and `clamp rV,rMin,rMax -> rD`. Default zero energy, independently tunable. | User-authorized; register signatures and free defaults follow D70 |
+| D75 | Preserve one instruction per ant per cycle, with no variable instruction latency or cooldowns. Preserve stage-17 fee schedule, queen sizes, transfer coefficients, eyesight, map rules and action resolution. | User-authorized |
+| D76 | `dirTo` selects the existing 3×3 direction code using component signs from the first point to the second (HERE for identical points); `vecSub` computes first vector minus second with simultaneous writes; clamp uses inclusive bounds and faults on min > max. | Local semantics consistent with prior opcodes |
+| D77 | Retune the seven default policies in isolation first, then in versus games. Preserve all colony IDs, roles, class sizes, memory, eyesight and special behaviors. Recompute brood prices for modified code. Freeze stage-17 configurations and sources. | User-authorized; local policy-search constraints |
+| D78 | Solo candidate fitness uses equal-weight map net depletion fraction + 0.25 for survival + 0.20 times final energy/(initial ground energy + 16,000); compare six fixed modes (including baseline) per colony on three presets. | Delegated objective; explicitly balances acquisition and persistence |
+| D79 | Versus tuning tests three engagement variants against two fixed solo-trained opponents (roster offsets +1/+3), each preset and mirrored seats; select official points (win 1, draw 0.5), then mean final energy share, then gross harvest. | Delegated search design |
+| D80 | Report frozen before/after policies on two independent holdout seeds, both seats, three maps, solo and full round-robin. Rank by official points then average per-game final energy share, not by redefining game winners. Add same-colony old-versus-new comparisons and actual attempted-instruction fees/usage, successful actions and exact conservation. Distinguish survival, consumption, and draw-heavy rankings. | Delegated evaluation design |
+
+Acceptance: all three instruction contracts, free single-cycle execution and fee overrides verified; exact golden archive replays; no benchmark faults, accurate measured attempts and energy reconciliation; editable exact default assembly; sequential selection, holdout and direct comparisons. No guarantee of globally optimal programs, higher raw depletion in every map, or decisive verdicts under unchanged match termination.

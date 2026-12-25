@@ -73,3 +73,7 @@ D63–D68: replace tile events with successful movement sightings; add class-spe
 ## Action economy and vector operations (stage 17)
 
 D69–D73: update action base fees, free memory access, double built-in queen size, implement five free one-cycle vector opcodes; mechanically update reproductive price checks, keep archive profiles and sources exact. Incremental patch after stage 16. See [briefing](17-economy-vectors.md) and [diagnostic](../tournament/economy/README.md). The diagnostic is not a tuning campaign; policy optimization and variable instruction latency remain separate work. Author acceptance pending.
+
+## Native navigation opcodes and sequential policy retuning (stage 18)
+
+D74–D80: add three zero-fee native instructions without variable latency; freeze stage-17 sources/profile; tune solo acquisition/survival before versus combat, select frozen policies, evaluate both generations on independent paired solo/round-robin holdouts and cross-generation direct matches. See [briefing](18-competitive-retuning.md), [report](../tournament/competitive/README.md) and raw data/selection therein. Incremental patch after stage 17. No engine ordering, costs, movement semantics or game-termination changes. Author acceptance pending.

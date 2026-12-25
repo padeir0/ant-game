@@ -1,8 +1,8 @@
 (function(root,factory){
  const node=typeof module==='object'&&module.exports;
- const api=factory(node?require('./champions.js'):root.AntGame.Champions,node?require('./challenger.js'):root.AntGame.Challenger,node?require('./empire.js'):root.AntGame.Empire,node?require('./engineers.js'):root.AntGame.Engineers,node?require('./solo-tuned.js'):root.AntGame.SoloTuned,node?require('./solo-free.js'):root.AntGame.SoloFree,node?require('./visual-colonies.js'):root.AntGame.VisualColonies);
+ const api=factory(node?require('./champions.js'):root.AntGame.Champions,node?require('./challenger.js'):root.AntGame.Challenger,node?require('./empire.js'):root.AntGame.Empire,node?require('./engineers.js'):root.AntGame.Engineers,node?require('./solo-tuned.js'):root.AntGame.SoloTuned,node?require('./solo-free.js'):root.AntGame.SoloFree,node?require('./visual-colonies.js'):root.AntGame.VisualColonies,node?require('./competitive-colonies.js'):root.AntGame.CompetitiveColonies);
  if(node)module.exports=api;else root.AntGame.Colonies=api;
-})(globalThis,function(champions,challenger,empire,engineers,tuned,free,visual){
+})(globalThis,function(champions,challenger,empire,engineers,tuned,free,visual,competitive){
  'use strict';
  const queen=(worker,size,threshold)=>`.class queen
 .size ${size}
@@ -100,7 +100,8 @@ loop:
      .replace('strike_room:\n    mov 3200 -> r1','strike_room:\n    mov 6400 -> r1');
    return s;
  }
- function builtins(){return stage16Builtins().map(c=>({...c,classes:c.classes.map(f=>({...f,source:economySource(f.source,isQueenClass(c,f.source))}))}));}
+ function stage17Builtins(){return stage16Builtins().map(c=>({...c,classes:c.classes.map(f=>({...f,source:economySource(f.source,isQueenClass(c,f.source))}))}));}
+ function builtins(){return copy(competitive);}
  function isQueenClass(c,source){return /^\s*\.class\s+([A-Za-z_][A-Za-z0-9_-]*)/m.exec(source)?.[1]===c.queen;}
  function legacyBuiltins(){return copy(builtin);}
  function starter(name='worker'){
@@ -118,5 +119,5 @@ loop:
     goto loop if r7
 `;
  }
- return Object.freeze({builtins,stage16Builtins,stage15Builtins,stage14Builtins,terrainBuiltins,preSoloBuiltins,archivedBuiltins,legacyBuiltins,starter,migrateSource});
+ return Object.freeze({builtins,stage17Builtins,stage16Builtins,stage15Builtins,stage14Builtins,terrainBuiltins,preSoloBuiltins,archivedBuiltins,legacyBuiltins,starter,migrateSource});
 });
