@@ -1,0 +1,21 @@
+{
+  "id": "watchers",
+  "name": "Watchers",
+  "description": "Long-range coordinators relay worker food reports and enemy sightings to visual foragers.",
+  "queen": "queen",
+  "parameters": {
+    "workerSize": 1300,
+    "workerEye": 3,
+    "coordinatorSize": 2200,
+    "coordinatorEye": 4,
+    "broodInterval": 5,
+    "queenReserve": 1900,
+    "reportFood": 400,
+    "groupBudget": 4
+  },
+  "files": [
+    "queen.ant",
+    "worker.ant",
+    "coordinator.ant"
+  ]
+}

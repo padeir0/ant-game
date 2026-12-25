@@ -4,12 +4,12 @@ const C=require('../src/config'),A=require('../src/assembler'),B=require('../src
 const {SoloSimulation,runSolo}=require('../tools/solo-benchmark'),{load}=require('../tools/embed-solo');
 test('six tuned colonies match editable source, preserve IDs, sizes and class names, and compile',()=>{
  assert.deepEqual(B.stage14Builtins(),load());
- assert.deepEqual(B.builtins(),require('../tools/embed-free').load());
- assert.equal(B.builtins().length,6);
- for(const [i,c] of B.builtins().entries()){
-  const before=B.preSoloBuiltins()[i],shape=x=>Object.values(A.compileColony(x).classes).map(a=>[a.name,a.size]);
+ assert.deepEqual(B.stage15Builtins(),require('../tools/embed-free').load());
+ assert.equal(B.builtins().length,7);
+ for(const [i,c] of B.builtins().slice(0,6).entries()){
+  const before=B.preSoloBuiltins()[i],shape=(x,profile=C.DEFAULT)=>Object.values(A.compileColony(x,profile).classes).map(a=>[a.name,a.size]);
   assert.equal(c.id,before.id);assert.equal(c.queen,before.queen);
-  assert.deepEqual(shape(c),shape(before));assert.notDeepEqual(c.classes,before.classes);
+  assert.deepEqual(shape(c),shape(before,C.STAGE15_HISTORICAL));assert.notDeepEqual(c.classes,before.classes);
   assert.ok(A.compileColony(c).classes.queen.code.some(x=>x.op==='spawn'));
  }
 });
@@ -97,8 +97,8 @@ test('new-economy archive pairs all three policy sets and replays the final Dese
    assert.equal(b.energy+b.metrics.fees+b.metrics.spawnOverhead,8000+b.net);
   }
  }
- for(const c of B.builtins()){
+ for(const c of B.stage15Builtins()){
   const {variant:_,...row}=rows.find(r=>r.variant==='after'&&r.id===c.id&&r.type==='desert');
-  assert.deepEqual(runSolo(c,row.type,row.seed,row.seat),row);
+  assert.deepEqual(runSolo(c,row.type,row.seed,row.seat,{profile:C.STAGE15_HISTORICAL}),row);
  }
 });

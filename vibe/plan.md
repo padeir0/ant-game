@@ -65,3 +65,7 @@ Base: `defcac6b4c23ae491deba5016c68ec314407ff07` (main). User authorized retunin
 ## Free comparisons and self queries (stage 15)
 
 Base remains `defcac6b4c23ae491deba5016c68ec314407ff07`; this stage replaces the separate stage-14 delivery with a cumulative patch. D60–D62: add the eight zero-fee opcodes, preserve historical configurations, tune six policies using free comparisons, random draws and coordinates, and benchmark original, stage-14 and current policies on the same new-economy worlds. See [current benchmark](../tournament/solo-free/README.md). No engine physics or timing changes.
+
+## Visual movement sensing, broadcasts and Watchers (stage 16)
+
+D63–D68: replace tile events with successful movement sightings; add class-specific cubic eyesight fees, receiver-range visual broadcasts, Engineer migration, and a seventh policy with long-range coordination. Keep legacy profiles and exact stage-15 archives. Base is the stage-15 cumulative patch applied to `defcac6b4c23ae491deba5016c68ec314407ff07`; new delivery is incremental. Implementation and benchmark details: [briefing](16-visual-watchers.md), [Watchers report](../tournament/watchers/README.md). Author acceptance pending.

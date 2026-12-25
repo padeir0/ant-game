@@ -37,7 +37,7 @@
  }
 
  const escape=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const ops=new Set(C.OP_NAMES),directives=new Set(['.class','.size','.memory','.const','.enum']);
+ const ops=new Set(C.OP_NAMES),directives=new Set(['.class','.size','.memory','.eyesight','.const','.enum']);
  // Keep all characters, including malformed source, safe and visible; adorn tokens only.
  const tokenPattern=/[;#].*|\.[A-Za-z_][\w-]*|[A-Za-z_](?:\w|-(?!>))*:?|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|->|[^]/g;
  function highlightLine(line){
@@ -59,10 +59,10 @@
  function antSnapshot(sim,ant){
    const next=ant.cls.code[ant.ip];
    return {id:ant.id,team:ant.team,name:ant.cls.name,file:ant.cls.file,cycle:sim.cycle,birth:ant.birth,
-     x:ant.tile%sim.world.width,y:Math.floor(ant.tile/sim.world.width),size:ant.size,energy:ant.energy,ip:ant.ip,
+     x:ant.tile%sim.world.width,y:Math.floor(ant.tile/sim.world.width),size:ant.size,eyesight:ant.cls.eyesight??0,energy:ant.energy,ip:ant.ip,
      line:next?.line,op:next?.op,registers:Array.from(ant.registers),memory:Array.from(ant.memory),
      neighborEnergy:Array.from(ant.neighborEnergy),neighborTags:Array.from(ant.neighborTags),
-     sensing:ant.sensing.map(event=>[...event]),inbox:[...ant.inbox]};
+     sensing:ant.sensing.map(event=>[...event]),inbox:ant.inbox.map(e=>Array.isArray(e)?[...e]:e)};
  }
  return Object.freeze({MIN_ZOOM,MAX_ZOOM,fitCamera,transform,toWorld,tileAt,zoomAt,panBy,antAppearance,highlight,highlightLine,antSnapshot});
 });

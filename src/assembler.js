@@ -21,7 +21,7 @@
   function compileClass(source,config=C.DEFAULT,file='class.ant'){
     if(typeof source!=='string') throw new AssemblyError(file,1,'Expected a source file');
     if(source.length>500000)throw new AssemblyError(file,1,'Source exceeds 500,000 characters');
-    const lines=source.split(/\r?\n/), legacy=C.isLegacy(config), reg=t=>srcReg(t,legacy);
+    const lines=source.split(/\r?\n/), legacy=C.isLegacy(config), visual=C.isVisual(config), reg=t=>srcReg(t,legacy);
     const constants=Object.assign(Object.create(null),C.CONSTANTS), labels=Object.create(null);
     const meta=Object.create(null), pending=[];
     const fail=(ln,msg)=>{throw new AssemblyError(file,ln,msg);};
@@ -38,7 +38,7 @@
       if(!line)continue;
       if(line.startsWith('.')){
         const parts=line.match(/^\.(\S+)\s*(.*)$/), directive=parts[1].toLowerCase(), arg=parts[2].trim();
-        if(['class','size','memory'].includes(directive)){
+        if(['class','size','memory'].includes(directive)||(visual&&directive==='eyesight')){
           if(Object.hasOwn(meta,directive))fail(ln,'Duplicate .'+directive);
           if(directive==='class'){if(!IDENT.test(arg))fail(ln,'Invalid class name'); meta.class=arg;}
           else {const n=literal(arg,ln);if(!Number.isSafeInteger(n))fail(ln,'Expected integer .'+directive);meta[directive]=n;}
@@ -64,10 +64,14 @@
     for(const field of ['class','size','memory'])if(!Object.hasOwn(meta,field))fail(1,'Missing .'+field+' declaration');
     if(meta.size<1||meta.size>config.limits.maxSize)fail(1,'Body size out of bounds (1–'+config.limits.maxSize+')');
     if(meta.memory<0||meta.memory>config.limits.maxMemory)fail(1,'Memory size out of bounds (0–'+config.limits.maxMemory+')');
+    if(visual){
+      meta.eyesight??=0;
+      if(meta.eyesight<0||meta.eyesight>config.sensing.maxRange)fail(1,'Eyesight out of bounds (0–'+config.sensing.maxRange+')');
+    }
     if(!pending.length||pending.length>config.limits.maxInstructions)fail(1,'Program must have 1–'+config.limits.maxInstructions+' instructions');
     const binary=new Set(['add','sub','mul','div','mod','atan2','set-g','set-l','set-ge','set-le','set-e','set-ne']);
     const unary=new Set(['floor','ceil','abs','sqrt','sin','cos','rand']);
-    const outOnly={energy:1,position:2,sense:legacy?3:4,recv:1,read:1};
+    const outOnly={energy:1,position:2,sense:legacy||visual?3:4,recv:visual?3:1,read:1};
     const code=pending.map(({op,rest,line})=>{
       function src(t){const r=reg(t);if(!r)fail(line,'Expected a source register, got '+t);return r;}
       function dst(t){const r=writable(t);if(r===null)fail(line,'Expected a writable r0–r7 register, got '+t);return r;}
@@ -108,13 +112,14 @@
       else if(op==='move'||op==='attack')args=[direction(operands(1)[0])];
       else if(op==='mark'){const a=operands(legacy?1:2);args=legacy?[src(a[0])]:[src(a[0]),value(a[1])];}
       else if(op==='build'){const a=operands(2);args=[direction(a[0]),direction(a[1])];}
+      else if(op==='send'&&visual){args=[value(operands(1)[0])];}
       else if(op==='send'||op==='deposit'){const a=operands(2);args=[direction(a[0]),src(a[1])];}
       else if(op==='spawn'){const a=operands(2);if(!IDENT.test(a[0]))fail(line,'Invalid class reference');args=[a[0],direction(a[1])];}
       else fail(line,'Unsupported instruction '+op);
       for(const a of args)if(a&&typeof a==='object')Object.freeze(a);
       return Object.freeze({op,args:Object.freeze(args),line});
     });
-    const cls={name:meta.class,size:meta.size,memory:meta.memory,code:Object.freeze(code),constants:Object.freeze(constants),file};
+    const cls={name:meta.class,size:meta.size,memory:meta.memory,...(visual?{eyesight:meta.eyesight}:{}),code:Object.freeze(code),constants:Object.freeze(constants),file};
     return Object.freeze(cls);
   }
   const className=source => /^\s*\.class\s+([A-Za-z_][A-Za-z0-9_-]*)\s*(?:[;#].*)?$/mi.exec(source)?.[1]||'untitled';

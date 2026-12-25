@@ -60,12 +60,12 @@ async function main(){
  const opts=process.argv.slice(2),arg=(k,d)=>opts.find(x=>x.startsWith('--'+k+'='))?.slice(k.length+3)??d;
  const maps=Number(arg('maps',2)),jobs=Number(arg('jobs',Math.min(8,os.availableParallelism()))),cycles=Number(arg('cycles',24000)),prefix=arg('seed','solo-holdout-v1');
  const seats=arg('seats','0,1').split(',').map(Number),types=arg('types',Object.keys(C.MAP_TYPES).join(',')).split(',');
- const profileName=arg('profile','stage14'),profile=profileName==='stage14'?C.SOLO_HISTORICAL:C.DEFAULT;
+ const profileName=arg('profile','stage14'),profile=profileName==='stage14'?C.SOLO_HISTORICAL:C.STAGE15_HISTORICAL;
  if(!['stage14','free'].includes(profileName))throw Error('Invalid benchmark profile');
  const variants=arg('variants',profileName==='free'?'before,stage14,after':'before,after').split(','),ids=arg('colonies','').split(',').filter(Boolean);
  if(!Number.isSafeInteger(maps)||maps<1||maps>32||!Number.isSafeInteger(jobs)||jobs<1||jobs>64||!Number.isSafeInteger(cycles)||cycles<1||cycles>1000000||seats.some(x=>x!==0&&x!==1))throw Error('Invalid run settings');
  if(types.some(t=>!Object.hasOwn(C.MAP_TYPES,t))||variants.some(v=>!['before','stage14','after'].includes(v)))throw Error('Invalid map or variant');
- const entrants={before:B.preSoloBuiltins(),stage14:B.stage14Builtins(),after:profileName==='stage14'?B.stage14Builtins():B.builtins()},tasks=[];
+ const entrants={before:B.preSoloBuiltins(),stage14:B.stage14Builtins(),after:profileName==='stage14'?B.stage14Builtins():B.stage15Builtins()},tasks=[];
  for(const variant of variants)for(const colony of entrants[variant])if(!ids.length||ids.includes(colony.id))for(const type of types)for(let i=0;i<maps;i++)for(const seat of seats)
    tasks.push({variant,colony,type,seed:prefix+'-'+i,seat,options:{cycles,profile,...(type==='maze'?{sandFraction:1}:{})}});
  if(!tasks.length)throw Error('No matching tasks');

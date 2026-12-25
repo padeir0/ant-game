@@ -117,7 +117,7 @@ function brood(name,size,reserve,rotation,costs,governor=false){
    `    mov ${costs.builder+reserve} -> r0\n    set-l r3, r0 -> r0\n    goto hatch_scout if r0\n    spawn builder, r1`)
   .replace('    store r4 -> [r0]\nforage:', '    store r4 -> [r0]\n    goto loop if r7\nforage:');
 }
-function create(config=C.DEFAULT){
+function create(config=C.STAGE15_HISTORICAL){
  const empire=B.terrainBuiltins().find(c=>c.id==='empire');
  const old=Object.fromEntries(empire.classes.map(f=>[f.file.replace('.ant',''),f.source]));
  const children={worker:worker(old.worker),scout:old.scout,legionary:old.legionary,builder:builder()};
@@ -135,7 +135,7 @@ function embed(){
  fs.mkdirSync(out,{recursive:true});
  for(const f of c.classes)fs.writeFileSync(path.join(out,f.file),f.source);
  fs.writeFileSync(path.join(root,'src/engineers.js'),"(function(root,factory){\n const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.AntGame.Engineers=api;\n})(globalThis,function(){return "+JSON.stringify(c,null,2)+";});\n");
- console.table(Object.values(A.compileColony(c,C.DEFAULT).classes).map(x=>({class:x.name,size:x.size,memory:x.memory,instructions:x.code.length,cost:C.spawnCost(x,C.DEFAULT)})));
+ console.table(Object.values(A.compileColony(c,C.STAGE15_HISTORICAL).classes).map(x=>({class:x.name,size:x.size,memory:x.memory,instructions:x.code.length,cost:C.spawnCost(x,C.STAGE15_HISTORICAL)})));
 }
 module.exports={create,PARAMS};
 if(require.main===module)embed();

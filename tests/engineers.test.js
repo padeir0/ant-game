@@ -5,18 +5,18 @@ const engineers=B.preSoloBuiltins().find(c=>c.id==='engineers'),P=G.PARAMS;
 const enemy={id:'passive',name:'Passive',queen:'queen',classes:[{file:'queen.ant',source:'.class queen\n.size 10000\n.memory 0\nmove here\n'}]};
 const payload=(role,x,y)=>(role==='builder'?P.builderMessage:P.broodMessage)+x+128*y;
 function fixture(){
- const w=W.createGrid(8,8),s=new Simulation({colonies:[engineers,enemy],world:w,spawnQueens:false,seed:'engineers-test'});
+ const w=W.createGrid(8,8),s=new Simulation({colonies:[engineers,enemy],config:C.STAGE15_HISTORICAL,world:w,spawnQueens:false,seed:'engineers-test'});
  const at=(x,y)=>W.index(w,x,y),add=(role,x,y,team=0)=>s.addAnt(team,role,at(x,y));return {s,w,at,add};
 }
 function until(s,p,n=400){for(let i=0;i<n&&!p()&&!s.result;i++)s.tick();assert.ok(p(),'Expected policy event within '+n+' cycles');assert.equal(s.log.length,0);}
 test('archived sixth colony exactly matches generated and exported six-class policies',()=>{
- assert.equal(B.builtins().length,6);assert.equal(B.terrainBuiltins().length,5);assert.equal(B.archivedBuiltins().length,5);
- assert.deepEqual(engineers,G.create());const {classes}=A.compileColony(engineers);
+ assert.equal(B.builtins().length,7);assert.equal(B.terrainBuiltins().length,5);assert.equal(B.archivedBuiltins().length,5);
+ assert.deepEqual(engineers,G.create());const {classes}=A.compileColony(engineers,C.STAGE15_HISTORICAL);
  assert.deepEqual(Object.keys(classes),['queen','worker','scout','legionary','builder','governor']);
  assert.ok(classes.builder.size>=C.DEFAULT.build.minSize);assert.ok(classes.builder.memory>0);
  assert.equal(classes.builder.code.filter(x=>x.op==='build').length,2);
  for(const f of engineers.classes)assert.equal(fs.readFileSync(path.resolve(__dirname,'../tournament/engineers/colonies',f.file),'utf8'),f.source);
- for(const [name,cost] of Object.entries(engineers.origin.costs))assert.equal(C.spawnCost(classes[name],C.DEFAULT),cost);
+ for(const [name,cost] of Object.entries(engineers.origin.costs))assert.equal(C.spawnCost(classes[name],C.STAGE15_HISTORICAL),cost);
  const empire=B.terrainBuiltins().find(x=>x.id==='empire');
  for(const name of ['scout','legionary'])assert.equal(engineers.classes.find(x=>x.file===name+'.ant').source,empire.classes.find(x=>x.file===name+'.ant').source);
 });

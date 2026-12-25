@@ -28,17 +28,17 @@ test('map presets have distinct deterministic density and valid connected queen 
  for(const type of [null,42,'invalid'])assert.throws(()=>C.validate({world:{type}}),/Unknown map type/);
 });
 test('modern direct tile observation and sensing return raw energy and structural tags independently',()=>{
- const f=fixture(colony('A',100,'mov right-energy -> r0\nmov right-tags -> r1\nsense -> r2, r3, r4, r5'),colony('B',100,'move here'),{sensing:{capacity:64}});
+ const f=fixture(colony('A',100,'mov right-energy -> r0\nmov right-tags -> r1\nsense -> r2, r3, r4, r5'),colony('B',100,'move here'),{...C.STAGE15_HISTORICAL,sensing:{...C.STAGE15_HISTORICAL.sensing,capacity:64}});
  const a=f.add(0,2,2),b=f.add(1,3,2);f.w.energy[b.tile]=23;f.w.blocked[f.at(1,2)]=2;
  f.s.tick();assert.equal(a.registers[0],23);assert.equal(a.neighborTags[3],C.CONSTANTS.SAND);
  f.s.tick();assert.equal(a.registers[1],C.CONSTANTS.ENEMY);
  a.sensing=[[3,2,23,C.CONSTANTS.ENEMY]];a.inbox.push(77);
  f.s.tick();assert.deepEqual([...a.registers].slice(2,6),[3,2,23,2]);assert.deepEqual(a.inbox,[77]);
  assert.deepEqual(W.tileObservation(f.w,f.s.ants,0,-1,0),[0,4]);
- const cls=A.compileClass(colony('a',100,'sense -> r0,r1,r2,r3').classes[0].source),ant={cls,energy:100,...V.createState(cls)};
- const d=V.evaluate(ant,{},C.DEFAULT,()=>0);V.apply(ant,d);assert.deepEqual([...ant.registers].slice(0,4),[-1,-1,0,4]);
+ const cls=A.compileClass(colony('a',100,'sense -> r0,r1,r2,r3').classes[0].source,C.STAGE15_HISTORICAL),ant={cls,energy:100,...V.createState(cls)};
+ const d=V.evaluate(ant,{},C.STAGE15_HISTORICAL,()=>0);V.apply(ant,d);assert.deepEqual([...ant.registers].slice(0,4),[-1,-1,0,4]);
  for(const body of ['mov right -> r0','sense -> r0,r1,r2','mark r0','mov 1 -> right-energy'])
-  assert.throws(()=>A.compileColony(colony('bad',100,body)));
+  assert.throws(()=>A.compileColony(colony('bad',100,body),C.STAGE15_HISTORICAL));
 });
 test('mark expiry is exact, duration-priced, and readable before expiry',()=>{
  const f=fixture(colony('A',300,'mark r0, 3\nread -> r1, r2\nread -> r3, r4\nread -> r5, r6\nread -> r7'),colony('B',300,'move here'),{marking:{costPerCycle:1}});

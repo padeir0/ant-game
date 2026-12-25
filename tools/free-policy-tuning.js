@@ -73,7 +73,7 @@ function short(fast,hungry){
  return [line('fast_stride:',...Array(fast).fill('move r5'),'goto loop if r7'),line('stride:',...Array.from({length:hungry},()=>['move r5','goto loop if here-energy']).flat(),'goto loop if r7')];
 }
 function transform(source,p,champion){
- const cls=A.compileClass(source),name=cls.name,size=cls.size;
+ const cls=A.compileClass(source,C.STAGE15_HISTORICAL),name=cls.name,size=cls.size;
  if(name==='builder'){
   // Keep earthworks and local priority-aid protocol, using free explicit
   // comparisons for structural tags and the existing free position query.
@@ -103,7 +103,7 @@ function transform(source,p,champion){
  return s;
 }
 function recalibrate(c,newClasses,p){
- const cost=n=>C.spawnCost(newClasses[n],C.DEFAULT);
+ const cost=n=>C.spawnCost(newClasses[n],C.STAGE15_HISTORICAL);
  for(const f of c.classes){
   const cls=newClasses[A.className(f.source)],name=cls.name;
   let s=f.source;
@@ -140,8 +140,8 @@ function recalibrate(c,newClasses,p){
 function create(original,mode){
  const p=typeof mode==='string'?opts[mode]:mode;if(!p)throw Error('Unknown candidate '+mode);
  const c={...original,classes:original.classes.map(f=>({...f,source:transform(f.source,p,original.id.startsWith('champion'))}))};
- recalibrate(c,A.compileColony(c).classes,p);
- A.compileColony(c,C.DEFAULT);return c;
+ recalibrate(c,A.compileColony(c,C.STAGE15_HISTORICAL).classes,p);
+ A.compileColony(c,C.STAGE15_HISTORICAL);return c;
 }
 module.exports={create,opts};
 

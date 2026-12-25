@@ -1,0 +1,14 @@
+{
+  "id": "engineers",
+  "name": "Engineers",
+  "description": "Six roles: mobile brood, scout recruitment, priority refuelling and sand-moving protective builders.",
+  "queen": "queen",
+  "files": [
+    "queen.ant",
+    "worker.ant",
+    "scout.ant",
+    "legionary.ant",
+    "builder.ant",
+    "governor.ant"
+  ]
+}

@@ -15,7 +15,7 @@
  const unary={floor:Math.floor,ceil:Math.ceil,abs:Math.abs,sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos};
  function evaluate(ant,local,config,random){
    // Return a delta exclusively; don't mutate ant, queues, memory, or world.
-   const instr=ant.cls.code[ant.ip], {op,args,line}=instr, legacy=C.isLegacy(config);
+   const instr=ant.cls.code[ant.ip], {op,args,line}=instr, legacy=C.isLegacy(config),visual=C.isVisual(config);
    const get=o=>o.type==='imm'?o.value:o.type==='reg'?ant.registers[o.index]:
      o.type==='neighborEnergy'?local.neighborEnergy[o.index]:o.type==='neighborTags'?local.neighborTags[o.index]:local.neighbors[o.index];
    const ttl=op==='mark'&&!legacy?get(args[1]):0;
@@ -38,9 +38,12 @@
        case 'energy':write(args[0],ant.energy);break;
        case 'position':write(args[0],local.x);write(args[1],local.y);break;
        case 'sense':{
-         const e=ant.sensing[0]||(legacy?[-1,-1,0]:[-1,-1,0,C.CONSTANTS.OUTSIDE]);for(let i=0;i<args.length;i++)write(args[i],e[i]);next.popSense=ant.sensing.length>0;break;
+         const e=ant.sensing[0]||(legacy?[-1,-1,0]:visual?[-1,-1,C.CONSTANTS.OUTSIDE]:[-1,-1,0,C.CONSTANTS.OUTSIDE]);for(let i=0;i<args.length;i++)write(args[i],e[i]);next.popSense=ant.sensing.length>0;break;
        }
-       case 'recv':write(args[0],ant.inbox.length?ant.inbox[0]:C.EMPTY);next.popInbox=ant.inbox.length>0;break;
+       case 'recv':{
+         const e=visual?(ant.inbox[0]||[-1,-1,C.EMPTY]):[ant.inbox.length?ant.inbox[0]:C.EMPTY];
+         for(let i=0;i<args.length;i++)write(args[i],e[i]);next.popInbox=ant.inbox.length>0;break;
+       }
        case 'read':write(args[0],local.mark);if(args.length===2)write(args[1],local.markTtl);break;
        case 'rand':{
          const bound=get(args[0]);if(!Number.isSafeInteger(bound)||bound<=0)throw Error('rand bound must be a positive safe integer');
@@ -54,8 +57,8 @@
          action(op,4,{value:get(args[0]),...(legacy?{}:{ttl})});break;
        case 'build':action(op,dir(args[0]),{toDir:dir(args[1]),toX:local.x+C.DX[dir(args[1])],toY:local.y+C.DY[dir(args[1])]});break;
        case 'send':{
-         const value=get(args[1]);if(value===C.EMPTY)throw Error('EMPTY is reserved for the empty inbox');
-         action(op,dir(args[0]),{value});break;
+         const value=get(args[visual?0:1]);if(value===C.EMPTY)throw Error('EMPTY is reserved for the empty inbox');
+         action(op,visual?4:dir(args[0]),{value});break;
        }
        case 'deposit':{
          const amount=get(args[1]);if(!Number.isSafeInteger(amount)||amount<0)throw Error('Deposit amount must be a nonnegative safe integer');

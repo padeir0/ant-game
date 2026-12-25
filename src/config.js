@@ -49,7 +49,13 @@
   const STAGE14_FREE_OPS=Object.freeze(['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2','set-g','goto']);
   const SOLO_HISTORICAL=freeze({...TERRAIN_HISTORICAL,costs:{...TERRAIN_HISTORICAL.costs,...Object.fromEntries(STAGE14_FREE_OPS.map(op=>[op,0]))}});
   const FREE_OPS=Object.freeze([...STAGE14_FREE_OPS,'set-l','set-ge','set-le','set-e','set-ne','rand','position','energy']);
-  const DEFAULT=freeze({...SOLO_HISTORICAL,costs:{...SOLO_HISTORICAL.costs,...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
+  const STAGE15_HISTORICAL=freeze({...SOLO_HISTORICAL,costs:{...SOLO_HISTORICAL.costs,...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
+  // Full archived modern profiles carry radius; new profiles carry per-class eyesight.
+  const DEFAULT=freeze({...STAGE15_HISTORICAL,spawn:{...STAGE15_HISTORICAL.spawn,eyesightCoeff:20},
+    sensing:{capacity:64,inboxCapacity:16,maxRange:8}});
+  const isVisual=c=>Object.hasOwn(c?.spawn||{},'eyesightCoeff');
+  const isArchivedModern=c=>!!c&&!isVisual(c)&&Object.keys(STAGE15_HISTORICAL).every(k=>Object.hasOwn(c,k))
+    &&Object.hasOwn(c.sensing||{},'radius')&&!Object.hasOwn(c.sensing||{},'maxRange');
   const isLegacy=c=>!!c&&Object.keys(LEGACY).every(k=>Object.hasOwn(c,k))&&!Object.hasOwn(c,'build')&&!Object.hasOwn(c,'marking')&&!Object.hasOwn(c.world||{},'type')&&!Object.hasOwn(c.costs||{},'build');
   function withMap(config,type){
     if(!Object.hasOwn(MAP_TYPES,type))throw Error('Unknown map type '+type);
@@ -78,7 +84,8 @@
   function validate(input={}) {
     const legacy=isLegacy(input), type=input?.world&&Object.hasOwn(input.world,'type')?input.world.type:'rich-cave';
     if(!legacy&&(typeof type!=='string'||!Object.hasOwn(MAP_TYPES,type)))throw Error('Unknown map type '+type);
-    const base=legacy?LEGACY:{...DEFAULT,world:{...DEFAULT.world,type,...MAP_TYPES[type].world}};
+    const modern=isArchivedModern(input)?STAGE15_HISTORICAL:DEFAULT;
+    const base=legacy?LEGACY:{...modern,world:{...modern.world,type,...MAP_TYPES[type].world}};
     const c=merge(base,input);
     const w=c.world, l=c.limits, q=c.sensing;
     number(w.width,'world.width',8,96,true); number(w.height,'world.height',8,96,true);
@@ -91,7 +98,10 @@
     number(c.spawn.memoryCoeff,'spawn.memoryCoeff',0.000001,1000);
     number(c.spawn.codeCoeff,'spawn.codeCoeff',0.000001,1000);
     for (const k of Object.keys(c.transfer)) number(c.transfer[k],'transfer.'+k,0,10);
-    number(q.radius,'sensing.radius',1,8,true);
+    if(isVisual(c)){
+      number(c.spawn.eyesightCoeff,'spawn.eyesightCoeff',0.000001,1000);
+      number(q.maxRange,'sensing.maxRange',0,32,true);
+    }else number(q.radius,'sensing.radius',1,8,true);
     number(q.capacity,'sensing.capacity',1,1024,true); number(q.inboxCapacity,'sensing.inboxCapacity',1,1024,true);
     number(l.maxCycles,'limits.maxCycles',1,1000000,true); number(l.maxAnts,'limits.maxAnts',2,2048,true);
     number(l.maxSize,'limits.maxSize',1,10000000,true); number(l.maxMemory,'limits.maxMemory',0,8192,true);
@@ -105,7 +115,7 @@
     }
     return freeze(c);
   }
-  const spawnCost = (cls,c) => Math.ceil(c.costs.spawn + c.spawn.alpha*cls.size + c.spawn.memoryCoeff*cls.memory**2 + c.spawn.codeCoeff*cls.code.length**2);
+  const spawnCost = (cls,c) => Math.ceil(c.costs.spawn + c.spawn.alpha*cls.size + c.spawn.memoryCoeff*cls.memory**2 + c.spawn.codeCoeff*cls.code.length**2 + (isVisual(c)?c.spawn.eyesightCoeff*(cls.eyesight??0)**3:0));
   function hash(text) {
     let h=2166136261; for (let i=0;i<text.length;i++) h=Math.imul(h^text.charCodeAt(i),16777619);
     return h>>>0;
@@ -117,5 +127,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
 });

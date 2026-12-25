@@ -535,3 +535,16 @@ Acceptance: six default policy sources compile and execute without faults in the
 | D62 | Deliver one cumulative patch against the original stage-13 base, including all-sand Maze, and freeze the stage-14 configuration and policy sources for exact archived replay. | User-authorized cumulative delivery; archival compatibility choice |
 
 Acceptance: fee and positive-override tests, no benchmark VM faults, exact energy conservation, editable and embedded assembly equality, stage-14 replay, and fresh paired solo comparison. No guarantee of optimality or superiority in every map or duel.
+
+## Stage 16 — visual movement sensing, eyesight economics, broadcasts and Watchers
+
+| ID | Decision | State |
+|---|---|---|
+| D63 | Replace tile-event sensing with sightings of successful movements of other ants within the receiver's eyesight square. Return absolute destination coordinates and relative FRIEND/ENEMY tag only. Walls do not obstruct vision; touch remains the existing 3×3 observation. | User-authorized |
+| D64 | Add optional class directive `.eyesight N` (default 0, blind); parent pays `20*N³` additional default spawn overhead, configurable as `spawn.eyesightCoeff`. Range is bounded by `sensing.maxRange` (default 8). | User-authorized, local directive/limit choice |
+| D65 | Visual messages are broadcast with `send tag`, received using `recv -> rX, rY, rTag` when the receiver sees the sender. Blind ants can transmit but not see/receive. Enemy listeners are permitted. Chemical tags, base opcode fees, spawn body energy and one-instruction-per-cycle are unchanged. | User-authorized; numeric payload/fees retained |
+| D66 | Delivery occurs after action commit using committed observer coordinates; movement events use successful destinations, not static presence or births. Newly spawned ants cannot witness preceding actions; comatose observers retain queues. Sense drops oldest event on overflow; inbox drops new message on overflow. Both queues remain independent; no global map, IDs or remote tile energy. Empty sense is (-1,-1,OUTSIDE), empty recv is (-1,-1,EMPTY). | Local implementation choices consistent with prior cycle and queue semantics |
+| D67 | Five preexisting non-communicating colonies are unchanged and blind. Migrate Engineers to broadcasts: workers and builders purchase range 1; queen/governor can send while blind, using sender coordinates received by helpers. Recompute brood prices; retain historical profiles and sources. | User-authorized cost migration, implementation delegated |
+| D68 | Add Watchers as seventh colony with long-range coordinators that sense enemies and relay food reports; foragers buy eyesight and pursue valid relays when appropriate. Evaluate against the previous six, mirrored seats on all map presets. | User-authorized; policy/search/benchmark decisions delegated |
+
+Acceptance: compiler arity and bounds, cubic parent-paid cost and conserved energy, movement-only events/through walls/next-cycle delivery/no self, broadcast receiver range/hostile listeners, independent queue overflow, working coordinator count and realized relay behavior, exact historical replay, and 72 matched games (six opponents × three maps × two independent seeds × both seats). No guarantee of superiority or proof of optimal policy. Stage-16 patch is incremental on the applied stage-15 tree.

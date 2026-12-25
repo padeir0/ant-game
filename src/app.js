@@ -55,7 +55,7 @@
    try{
      const c=A.compileColony(editing(),state.cfg), current=c.classes[A.className(file().source)];
      e.textContent='All '+Object.keys(c.classes).length+' classes valid.';e.classList.remove('error');
-     summary.textContent=current?current.code.length+' instructions · '+fmt(C.spawnCost(current,state.cfg))+' spawn energy':'';
+     summary.textContent=current?current.code.length+' instructions · eyesight '+(current.eyesight??0)+' · '+fmt(C.spawnCost(current,state.cfg))+' spawn energy':'';
      return true;
    }catch(err){e.textContent=err.message;e.classList.add('error');summary.textContent='';return false;}
  }
@@ -309,14 +309,14 @@
    text('debug-state',[
      field('Position',a.x+', '+a.y,b?b.x+', '+b.y:undefined),
      field('Energy',a.energy+' / '+a.size,b?b.energy+' / '+b.size:undefined),
-     field('IP',a.ip,b?.ip),field('Birth cycle',a.birth,b?.birth)
+     field('Eyesight',a.eyesight,b?.eyesight),field('IP',a.ip,b?.ip),field('Birth cycle',a.birth,b?.birth)
    ].join('\n'));
    text('debug-registers',a.registers.map((v,i)=>field('r'+i,v,b?.registers[i])).join('\n'));
    text('debug-memory-count','('+a.memory.length+')');
    text('debug-memory',a.memory.length?a.memory.map((v,i)=>field('['+i+']',v,b?.memory[i])).join('\n'):'No private memory.');
    text('debug-neighbors',a.cycle===a.birth?'No observation yet.':'Direction    energy / tags\n'+C.DIR_NAMES.map((dir,i)=>dir.padEnd(12)+' '+a.neighborEnergy[i]+' / '+a.neighborTags[i]).join('\n'));
    text('debug-queue-count','('+a.sensing.length+' sensed, '+a.inbox.length+' inbox)');
-   text('debug-queues','Sensing (x, y, energy, tags)\n'+(a.sensing.map(e=>'['+e.join(', ')+']').join('\n')||'Empty')+'\n\nInbox\n'+(a.inbox.join('\n')||'Empty'));
+   text('debug-queues',(state.sim.visual?'Sensing (x, y, colony tag)\n':'Sensing (x, y, energy, tags)\n')+(a.sensing.map(e=>'['+e.join(', ')+']').join('\n')||'Empty')+(state.sim.visual?'\n\nInbox (x, y, tag)\n':'\n\nInbox\n')+(a.inbox.map(e=>Array.isArray(e)?'['+e.join(', ')+']':e).join('\n')||'Empty'));
    const nextRow=!dead&&awake?debugRows[a.line-1]:null;
    const lastRow=b?.energy>0?debugRows[b.line-1]:null;
    if(currentRow&&currentRow!==nextRow)currentRow.classList.remove('current');

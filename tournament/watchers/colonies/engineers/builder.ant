@@ -1,0 +1,583 @@
+.class builder
+.size 2500
+.memory 14
+.eyesight 1
+; Builder: persistent origin cache, resource-safe earthworks and local defensive walls.
+    mov 1 -> r7
+    mov ENEMY -> r5
+    mov SAND -> r6
+loop:
+    goto builder_eat if here-energy
+    goto builder_after_eat if r7
+builder_eat:
+    harvest
+    harvest
+builder_after_eat:
+; Broadcast a refuel request; receivers obtain verified sender coordinates.
+    energy -> r0
+    mov 1900 -> r1
+    set-ge r0, r1 -> r0
+    goto aidDone if r0
+    send 16384
+aidDone:
+    energy -> r0
+    mov 1050 -> r1
+    set-g r1, r0 -> r0
+    goto forage if r0
+    set-e top-left-tags, r5 -> r0
+    goto wall_top-left if r0
+    set-e top-tags, r5 -> r0
+    goto wall_top if r0
+    set-e top-right-tags, r5 -> r0
+    goto wall_top-right if r0
+    set-e right-tags, r5 -> r0
+    goto wall_right if r0
+    set-e bottom-right-tags, r5 -> r0
+    goto wall_bottom-right if r0
+    set-e bottom-tags, r5 -> r0
+    goto wall_bottom if r0
+    set-e bottom-left-tags, r5 -> r0
+    goto wall_bottom-left if r0
+    set-e left-tags, r5 -> r0
+    goto wall_left if r0
+    recv -> r0, r1, r2
+    mov 32768 -> r3
+    set-ne r2, r3 -> r3
+    goto forage if r3
+    mov 128 -> r2
+    mul r1, r2 -> r1
+    add r0, r1 -> r1
+    position -> r0, r2
+    mov 128 -> r3
+    mul r2, r3 -> r2
+    add r0, r2 -> r2
+    sub r1, r2 -> r3
+    mov -129 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_top-left if r0
+    set-ne top-left-tags, r7 -> r0
+    goto forage if r0
+    goto wall_bottom-right if r7
+broodNext_top-left:
+    mov -128 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_top if r0
+    set-ne top-tags, r7 -> r0
+    goto forage if r0
+    goto wall_bottom if r7
+broodNext_top:
+    mov -127 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_top-right if r0
+    set-ne top-right-tags, r7 -> r0
+    goto forage if r0
+    goto wall_bottom-left if r7
+broodNext_top-right:
+    mov 1 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_right if r0
+    set-ne right-tags, r7 -> r0
+    goto forage if r0
+    goto wall_left if r7
+broodNext_right:
+    mov 129 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_bottom-right if r0
+    set-ne bottom-right-tags, r7 -> r0
+    goto forage if r0
+    goto wall_top-left if r7
+broodNext_bottom-right:
+    mov 128 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_bottom if r0
+    set-ne bottom-tags, r7 -> r0
+    goto forage if r0
+    goto wall_top if r7
+broodNext_bottom:
+    mov 127 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_bottom-left if r0
+    set-ne bottom-left-tags, r7 -> r0
+    goto forage if r0
+    goto wall_top-right if r7
+broodNext_bottom-left:
+    mov -1 -> r0
+    sub r3, r0 -> r0
+    goto broodNext_left if r0
+    set-ne left-tags, r7 -> r0
+    goto forage if r0
+    goto wall_right if r7
+broodNext_left:
+forage:
+    energy -> r0
+    mov 2100 -> r1
+    set-ge r0, r1 -> r0
+    goto foodScan if r0
+    goto loop if here-energy
+foodScan:
+    goto foodNext_top-left if top-left-tags
+    goto food_top-left if top-left-energy
+foodNext_top-left:
+    goto foodNext_top if top-tags
+    goto food_top if top-energy
+foodNext_top:
+    goto foodNext_top-right if top-right-tags
+    goto food_top-right if top-right-energy
+foodNext_top-right:
+    goto foodNext_right if right-tags
+    goto food_right if right-energy
+foodNext_right:
+    goto foodNext_bottom-right if bottom-right-tags
+    goto food_bottom-right if bottom-right-energy
+foodNext_bottom-right:
+    goto foodNext_bottom if bottom-tags
+    goto food_bottom if bottom-energy
+foodNext_bottom:
+    goto foodNext_bottom-left if bottom-left-tags
+    goto food_bottom-left if bottom-left-energy
+foodNext_bottom-left:
+    goto foodNext_left if left-tags
+    goto food_left if left-energy
+foodNext_left:
+; Remember recent origins and the bearing, change bearing when a move stalls.
+    position -> r0, r1
+    mov 128 -> r2
+    mul r1, r2 -> r1
+    add r0, r1 -> r1
+    add r1, r7 -> r1
+    mov 13 -> r2
+    mod r1, r2 -> r0
+    load [r0] -> r3
+    store r1 -> [r0]
+    set-e r3, r1 -> r3
+    goto navRandom if r3
+    mov 13 -> r0
+    load [r0] -> r1
+    goto navDecode if r1
+navRandom:
+    mov 8 -> r1
+    rand r1 -> r1
+    mov 4 -> r2
+    set-ge r1, r2 -> r2
+    add r1, r2 -> r1
+    add r1, r7 -> r1
+    mov 13 -> r0
+    store r1 -> [r0]
+navDecode:
+    sub r1, r7 -> r1
+    mov 0 -> r0
+    set-e r1, r0 -> r0
+    goto path_top-left if r0
+    mov 1 -> r0
+    set-e r1, r0 -> r0
+    goto path_top if r0
+    mov 2 -> r0
+    set-e r1, r0 -> r0
+    goto path_top-right if r0
+    mov 5 -> r0
+    set-e r1, r0 -> r0
+    goto path_right if r0
+    mov 8 -> r0
+    set-e r1, r0 -> r0
+    goto path_bottom-right if r0
+    mov 7 -> r0
+    set-e r1, r0 -> r0
+    goto path_bottom if r0
+    mov 6 -> r0
+    set-e r1, r0 -> r0
+    goto path_bottom-left if r0
+    goto path_left if r7
+pathMove:
+    move r1
+    goto loop if r7
+food_top-left:
+    move top-left
+    goto loop if r7
+food_top:
+    move top
+    goto loop if r7
+food_top-right:
+    move top-right
+    goto loop if r7
+food_right:
+    move right
+    goto loop if r7
+food_bottom-right:
+    move bottom-right
+    goto loop if r7
+food_bottom:
+    move bottom
+    goto loop if r7
+food_bottom-left:
+    move bottom-left
+    goto loop if r7
+food_left:
+    move left
+    goto loop if r7
+path_top-left:
+    set-ne top-left-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_top-left_0 if top-right-tags
+    goto pathNext_top-left_0 if top-right-energy
+    mov 2 -> r2
+    goto passageBuild if r7
+pathNext_top-left_0:
+    goto pathNext_top-left_1 if bottom-left-tags
+    goto pathNext_top-left_1 if bottom-left-energy
+    mov 6 -> r2
+    goto passageBuild if r7
+pathNext_top-left_1:
+    goto loop if r7
+path_top:
+    set-ne top-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_top_0 if right-tags
+    goto pathNext_top_0 if right-energy
+    mov 5 -> r2
+    goto passageBuild if r7
+pathNext_top_0:
+    goto pathNext_top_1 if left-tags
+    goto pathNext_top_1 if left-energy
+    mov 3 -> r2
+    goto passageBuild if r7
+pathNext_top_1:
+    goto loop if r7
+path_top-right:
+    set-ne top-right-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_top-right_0 if bottom-right-tags
+    goto pathNext_top-right_0 if bottom-right-energy
+    mov 8 -> r2
+    goto passageBuild if r7
+pathNext_top-right_0:
+    goto pathNext_top-right_1 if top-left-tags
+    goto pathNext_top-right_1 if top-left-energy
+    mov 0 -> r2
+    goto passageBuild if r7
+pathNext_top-right_1:
+    goto loop if r7
+path_right:
+    set-ne right-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_right_0 if bottom-tags
+    goto pathNext_right_0 if bottom-energy
+    mov 7 -> r2
+    goto passageBuild if r7
+pathNext_right_0:
+    goto pathNext_right_1 if top-tags
+    goto pathNext_right_1 if top-energy
+    mov 1 -> r2
+    goto passageBuild if r7
+pathNext_right_1:
+    goto loop if r7
+path_bottom-right:
+    set-ne bottom-right-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_bottom-right_0 if bottom-left-tags
+    goto pathNext_bottom-right_0 if bottom-left-energy
+    mov 6 -> r2
+    goto passageBuild if r7
+pathNext_bottom-right_0:
+    goto pathNext_bottom-right_1 if top-right-tags
+    goto pathNext_bottom-right_1 if top-right-energy
+    mov 2 -> r2
+    goto passageBuild if r7
+pathNext_bottom-right_1:
+    goto loop if r7
+path_bottom:
+    set-ne bottom-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_bottom_0 if left-tags
+    goto pathNext_bottom_0 if left-energy
+    mov 3 -> r2
+    goto passageBuild if r7
+pathNext_bottom_0:
+    goto pathNext_bottom_1 if right-tags
+    goto pathNext_bottom_1 if right-energy
+    mov 5 -> r2
+    goto passageBuild if r7
+pathNext_bottom_1:
+    goto loop if r7
+path_bottom-left:
+    set-ne bottom-left-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_bottom-left_0 if top-left-tags
+    goto pathNext_bottom-left_0 if top-left-energy
+    mov 0 -> r2
+    goto passageBuild if r7
+pathNext_bottom-left_0:
+    goto pathNext_bottom-left_1 if bottom-right-tags
+    goto pathNext_bottom-left_1 if bottom-right-energy
+    mov 8 -> r2
+    goto passageBuild if r7
+pathNext_bottom-left_1:
+    goto loop if r7
+path_left:
+    set-ne left-tags, r6 -> r0
+    goto pathMove if r0
+    goto pathNext_left_0 if top-tags
+    goto pathNext_left_0 if top-energy
+    mov 1 -> r2
+    goto passageBuild if r7
+pathNext_left_0:
+    goto pathNext_left_1 if bottom-tags
+    goto pathNext_left_1 if bottom-energy
+    mov 7 -> r2
+    goto passageBuild if r7
+pathNext_left_1:
+    goto loop if r7
+passageBuild:
+    energy -> r0
+    mov 1050 -> r3
+    set-g r3, r0 -> r0
+    goto loop if r0
+    build r1, r2 ; passage
+    move r1
+    goto loop if r7
+wall_top-left:
+    set-ne bottom-right-tags, r6 -> r0
+    goto wallFrom_top-left_0 if r0
+    mov 8 -> r1
+    goto wallDest_top-left if r7
+wallFrom_top-left_0:
+    set-ne right-tags, r6 -> r0
+    goto wallFrom_top-left_1 if r0
+    mov 5 -> r1
+    goto wallDest_top-left if r7
+wallFrom_top-left_1:
+    set-ne bottom-tags, r6 -> r0
+    goto wallFrom_top-left_2 if r0
+    mov 7 -> r1
+    goto wallDest_top-left if r7
+wallFrom_top-left_2:
+    goto wallAttack_top-left if r7
+wallDest_top-left:
+    goto wallTo_top-left_0 if left-tags
+    goto wallTo_top-left_0 if left-energy
+    mov 3 -> r2
+    goto wallBuild if r7
+wallTo_top-left_0:
+    goto wallTo_top-left_1 if top-tags
+    goto wallTo_top-left_1 if top-energy
+    mov 1 -> r2
+    goto wallBuild if r7
+wallTo_top-left_1:
+wallAttack_top-left:
+    goto forage if r7
+wall_top:
+    set-ne bottom-tags, r6 -> r0
+    goto wallFrom_top_0 if r0
+    mov 7 -> r1
+    goto wallDest_top if r7
+wallFrom_top_0:
+    set-ne bottom-right-tags, r6 -> r0
+    goto wallFrom_top_1 if r0
+    mov 8 -> r1
+    goto wallDest_top if r7
+wallFrom_top_1:
+    set-ne bottom-left-tags, r6 -> r0
+    goto wallFrom_top_2 if r0
+    mov 6 -> r1
+    goto wallDest_top if r7
+wallFrom_top_2:
+    goto wallAttack_top if r7
+wallDest_top:
+    goto wallTo_top_0 if top-left-tags
+    goto wallTo_top_0 if top-left-energy
+    mov 0 -> r2
+    goto wallBuild if r7
+wallTo_top_0:
+    goto wallTo_top_1 if top-right-tags
+    goto wallTo_top_1 if top-right-energy
+    mov 2 -> r2
+    goto wallBuild if r7
+wallTo_top_1:
+wallAttack_top:
+    goto forage if r7
+wall_top-right:
+    set-ne bottom-left-tags, r6 -> r0
+    goto wallFrom_top-right_0 if r0
+    mov 6 -> r1
+    goto wallDest_top-right if r7
+wallFrom_top-right_0:
+    set-ne bottom-tags, r6 -> r0
+    goto wallFrom_top-right_1 if r0
+    mov 7 -> r1
+    goto wallDest_top-right if r7
+wallFrom_top-right_1:
+    set-ne left-tags, r6 -> r0
+    goto wallFrom_top-right_2 if r0
+    mov 3 -> r1
+    goto wallDest_top-right if r7
+wallFrom_top-right_2:
+    goto wallAttack_top-right if r7
+wallDest_top-right:
+    goto wallTo_top-right_0 if top-tags
+    goto wallTo_top-right_0 if top-energy
+    mov 1 -> r2
+    goto wallBuild if r7
+wallTo_top-right_0:
+    goto wallTo_top-right_1 if right-tags
+    goto wallTo_top-right_1 if right-energy
+    mov 5 -> r2
+    goto wallBuild if r7
+wallTo_top-right_1:
+wallAttack_top-right:
+    goto forage if r7
+wall_right:
+    set-ne left-tags, r6 -> r0
+    goto wallFrom_right_0 if r0
+    mov 3 -> r1
+    goto wallDest_right if r7
+wallFrom_right_0:
+    set-ne bottom-left-tags, r6 -> r0
+    goto wallFrom_right_1 if r0
+    mov 6 -> r1
+    goto wallDest_right if r7
+wallFrom_right_1:
+    set-ne top-left-tags, r6 -> r0
+    goto wallFrom_right_2 if r0
+    mov 0 -> r1
+    goto wallDest_right if r7
+wallFrom_right_2:
+    goto wallAttack_right if r7
+wallDest_right:
+    goto wallTo_right_0 if top-right-tags
+    goto wallTo_right_0 if top-right-energy
+    mov 2 -> r2
+    goto wallBuild if r7
+wallTo_right_0:
+    goto wallTo_right_1 if bottom-right-tags
+    goto wallTo_right_1 if bottom-right-energy
+    mov 8 -> r2
+    goto wallBuild if r7
+wallTo_right_1:
+wallAttack_right:
+    goto forage if r7
+wall_bottom-right:
+    set-ne top-left-tags, r6 -> r0
+    goto wallFrom_bottom-right_0 if r0
+    mov 0 -> r1
+    goto wallDest_bottom-right if r7
+wallFrom_bottom-right_0:
+    set-ne left-tags, r6 -> r0
+    goto wallFrom_bottom-right_1 if r0
+    mov 3 -> r1
+    goto wallDest_bottom-right if r7
+wallFrom_bottom-right_1:
+    set-ne top-tags, r6 -> r0
+    goto wallFrom_bottom-right_2 if r0
+    mov 1 -> r1
+    goto wallDest_bottom-right if r7
+wallFrom_bottom-right_2:
+    goto wallAttack_bottom-right if r7
+wallDest_bottom-right:
+    goto wallTo_bottom-right_0 if right-tags
+    goto wallTo_bottom-right_0 if right-energy
+    mov 5 -> r2
+    goto wallBuild if r7
+wallTo_bottom-right_0:
+    goto wallTo_bottom-right_1 if bottom-tags
+    goto wallTo_bottom-right_1 if bottom-energy
+    mov 7 -> r2
+    goto wallBuild if r7
+wallTo_bottom-right_1:
+wallAttack_bottom-right:
+    goto forage if r7
+wall_bottom:
+    set-ne top-tags, r6 -> r0
+    goto wallFrom_bottom_0 if r0
+    mov 1 -> r1
+    goto wallDest_bottom if r7
+wallFrom_bottom_0:
+    set-ne top-left-tags, r6 -> r0
+    goto wallFrom_bottom_1 if r0
+    mov 0 -> r1
+    goto wallDest_bottom if r7
+wallFrom_bottom_1:
+    set-ne top-right-tags, r6 -> r0
+    goto wallFrom_bottom_2 if r0
+    mov 2 -> r1
+    goto wallDest_bottom if r7
+wallFrom_bottom_2:
+    goto wallAttack_bottom if r7
+wallDest_bottom:
+    goto wallTo_bottom_0 if bottom-right-tags
+    goto wallTo_bottom_0 if bottom-right-energy
+    mov 8 -> r2
+    goto wallBuild if r7
+wallTo_bottom_0:
+    goto wallTo_bottom_1 if bottom-left-tags
+    goto wallTo_bottom_1 if bottom-left-energy
+    mov 6 -> r2
+    goto wallBuild if r7
+wallTo_bottom_1:
+wallAttack_bottom:
+    goto forage if r7
+wall_bottom-left:
+    set-ne top-right-tags, r6 -> r0
+    goto wallFrom_bottom-left_0 if r0
+    mov 2 -> r1
+    goto wallDest_bottom-left if r7
+wallFrom_bottom-left_0:
+    set-ne top-tags, r6 -> r0
+    goto wallFrom_bottom-left_1 if r0
+    mov 1 -> r1
+    goto wallDest_bottom-left if r7
+wallFrom_bottom-left_1:
+    set-ne right-tags, r6 -> r0
+    goto wallFrom_bottom-left_2 if r0
+    mov 5 -> r1
+    goto wallDest_bottom-left if r7
+wallFrom_bottom-left_2:
+    goto wallAttack_bottom-left if r7
+wallDest_bottom-left:
+    goto wallTo_bottom-left_0 if bottom-tags
+    goto wallTo_bottom-left_0 if bottom-energy
+    mov 7 -> r2
+    goto wallBuild if r7
+wallTo_bottom-left_0:
+    goto wallTo_bottom-left_1 if left-tags
+    goto wallTo_bottom-left_1 if left-energy
+    mov 3 -> r2
+    goto wallBuild if r7
+wallTo_bottom-left_1:
+wallAttack_bottom-left:
+    goto forage if r7
+wall_left:
+    set-ne right-tags, r6 -> r0
+    goto wallFrom_left_0 if r0
+    mov 5 -> r1
+    goto wallDest_left if r7
+wallFrom_left_0:
+    set-ne top-right-tags, r6 -> r0
+    goto wallFrom_left_1 if r0
+    mov 2 -> r1
+    goto wallDest_left if r7
+wallFrom_left_1:
+    set-ne bottom-right-tags, r6 -> r0
+    goto wallFrom_left_2 if r0
+    mov 8 -> r1
+    goto wallDest_left if r7
+wallFrom_left_2:
+    goto wallAttack_left if r7
+wallDest_left:
+    goto wallTo_left_0 if bottom-left-tags
+    goto wallTo_left_0 if bottom-left-energy
+    mov 6 -> r2
+    goto wallBuild if r7
+wallTo_left_0:
+    goto wallTo_left_1 if top-left-tags
+    goto wallTo_left_1 if top-left-energy
+    mov 0 -> r2
+    goto wallBuild if r7
+wallTo_left_1:
+wallAttack_left:
+    goto forage if r7
+wallBuild:
+    energy -> r0
+    mov 1050 -> r3
+    set-g r3, r0 -> r0
+    goto loop if r0
+    build r1, r2 ; wall
+    goto loop if r7

@@ -8,7 +8,7 @@ function load(){
  return ids.map(id=>{
   const folder=path.join(dir,id),{files,parameters,...metadata}=JSON.parse(fs.readFileSync(path.join(folder,'colony.json'),'utf8'));
   const colony={...metadata,classes:files.map(file=>({file,source:fs.readFileSync(path.join(folder,file),'utf8')}))};
-  A.compileColony(colony,C.DEFAULT);return colony;
+  A.compileColony(colony,C.STAGE15_HISTORICAL);return colony;
  });
 }
 function embed(){fs.writeFileSync(path.join(root,'src/solo-free.js'),"(function(root,factory){\n const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.AntGame.SoloFree=api;\n})(globalThis,function(){return "+JSON.stringify(load(),null,2)+";});\n");}

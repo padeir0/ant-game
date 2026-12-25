@@ -70,14 +70,14 @@ test('standalone scripts load in a browser-like context and wire match, editor, 
  assert.match($('map-info').textContent,/different/);assert.equal($('cycle').textContent,'1');
 });
 test('Federation is selectable and exposes all five class files',()=>{
- const {$}=harness();assert.equal($('colony-a').children.length,6);
+ const {$}=harness();assert.equal($('colony-a').children.length,7);
  $('colony-a').value='federation';$('colony-a').dispatchEvent({type:'change'});
  $('restart').click();assert.equal($('cycle').textContent,'0');assert.match($('compile-message').textContent,/valid/);
  assert.equal($('queen-class').children.length,5);
 });
 
 test('Empire is selectable with all five memory-enabled class files',()=>{
- const {$}=harness();assert.equal($('colony-a').children.length,6);
+ const {$}=harness();assert.equal($('colony-a').children.length,7);
  $('colony-a').value='empire';$('colony-a').dispatchEvent({type:'change'});
  $('restart').click();assert.equal($('cycle').textContent,'0');assert.match($('compile-message').textContent,/valid/);
  assert.equal($('queen-class').children.length,5);
@@ -96,7 +96,7 @@ test('map presets can be selected, restarted and synchronized with settings',()=
 });
 
 test('Engineers is selectable with its six editable class files including Builder',()=>{
- const {$}=harness();assert.equal($('colony-a').children.length,6);
+ const {$}=harness();assert.equal($('colony-a').children.length,7);
  $('colony-a').value='engineers';$('colony-a').dispatchEvent({type:'change'});
  $('restart').click();assert.match($('compile-message').textContent,/valid/);
  assert.equal($('queen-class').children.length,6);
@@ -226,4 +226,12 @@ test('Stats shows every opcode with actual fees by colony and resets on restart'
  for(const op of box.AntGame.Config.FREE_OPS)assert.equal(expected()[0][op],0);
  $('editor-toggle').click();$('step').click();$('editor-toggle').click();check();
  $('restart').click();check();assert.equal($('instruction-fee-total').textContent,'0');
+});
+test('Watchers is selectable, exposes eyesight-bearing coordinator source and spawn cost',()=>{
+ const {$}=harness();
+ $('colony-a').value='watchers';$('colony-a').dispatchEvent({type:'change'});
+ assert.equal($('queen-class').children.length,3);
+ const tabs=$('file-tabs').children;
+ const coordinator=tabs.find(x=>x.textContent==='coordinator.ant');assert.ok(coordinator);coordinator.click();
+ assert.match($('source').value,/\.eyesight 4/);assert.match($('code-summary').textContent,/eyesight 4/);assert.match($('compile-message').textContent,/valid/);
 });
