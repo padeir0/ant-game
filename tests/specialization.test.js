@@ -18,7 +18,7 @@ test('new spawn overhead is cheaper, conserves energy and changes no other defau
 });
 test('current playable defaults exactly match tested policies and exported role files',()=>{
  assert.deepEqual(P.create(),challenger);assert.deepEqual(P.recalibrate(),champions);
- assert.deepEqual(B.builtins().slice(0,4),[...champions,challenger]);assert.deepEqual(main.challenger,challenger);assert.deepEqual(main.opponents,champions);
+ assert.deepEqual(B.archivedBuiltins().slice(0,4),[...champions,challenger]);assert.deepEqual(main.challenger,challenger);assert.deepEqual(main.opponents,champions);
  for(const f of challenger.classes)assert.equal(fs.readFileSync(path.join(dir,'colony',f.file),'utf8'),f.source);
  for(const [i,c] of champions.entries()){
   assert.deepEqual(c.classes.find(f=>f.file==='worker.ant'),old[i].classes.find(f=>f.file==='worker.ant'));

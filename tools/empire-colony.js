@@ -96,7 +96,7 @@ function brood(name,size,reserve,rotation,costs,governor=false){
  for(const [i,d] of dirs.slice(0,2).entries())ins(l,`threat${i}:`,`mov ${alarm} -> r0`,'store r7 -> [r0]',`attack ${d}`,'goto loop if r7');
  return src(name,size,memory,l);
 }
-function create(config=C.DEFAULT){
+function create(config=C.LEGACY){
  const children={worker:worker(),scout:scout(),legionary:legionary()};
  const cost=s=>C.spawnCost(A.compileClass(s,config),config);
  const costs=Object.fromEntries(Object.entries(children).map(([k,v])=>[k,cost(v)]));
@@ -108,4 +108,4 @@ function create(config=C.DEFAULT){
  A.compileColony(c,config);return c;
 }
 module.exports={create};
-if(require.main===module){const c=create();console.table(Object.values(A.compileColony(c,C.DEFAULT).classes).map(x=>({class:x.name,size:x.size,memory:x.memory,instructions:x.code.length,cost:C.spawnCost(x,C.DEFAULT)})));}
+if(require.main===module){const c=create();console.table(Object.values(A.compileColony(c,C.LEGACY).classes).map(x=>({class:x.name,size:x.size,memory:x.memory,instructions:x.code.length,cost:C.spawnCost(x,C.LEGACY)})));}

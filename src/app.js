@@ -107,10 +107,10 @@
    const w=sim.world;ctx.setTransform(cw/w.width,0,0,ch/w.height,0,0);
    for(let y=0;y<w.height;y++)for(let x=0;x<w.width;x++){
      const i=y*w.width+x;
-     ctx.fillStyle=w.blocked[i]?'#4c584c':((x+y)%2?'#202f23':'#1d2b20');
+     ctx.fillStyle=w.blocked[i]===2?'#a1814e':w.blocked[i]?'#4c584c':((x+y)%2?'#202f23':'#1d2b20');
      ctx.fillRect(x+.025,y+.025,.95,.95);
      if(w.blocked[i]){
-       ctx.fillStyle='#637061';ctx.fillRect(x+.08,y+.11,.78,.13);
+       ctx.fillStyle=w.blocked[i]===2?'#ccaa6b':'#637061';ctx.fillRect(x+.08,y+.11,.78,.13);
        continue;
      }
      if(w.energy[i]>0){
@@ -148,8 +148,8 @@
      $('team-'+k+'-meter').style.width=(t.count?100*t.awake/t.count:0)+'%';
    }
    text('cycle',fmt(s.cycle));text('cycle-limit','/ '+fmt(sim.config.limits.maxCycles));$('cycle-meter').style.width=Math.min(100,s.cycle*100/sim.config.limits.maxCycles)+'%';
-   for(const key of ['spawns','kills','harvested','stolen'])text('stat-'+key,fmt(s.metrics[key]));
-   text('map-info',sim.world.width+' × '+sim.world.height+' · seed '+sim.seed);
+   for(const key of ['spawns','kills','harvested','stolen','builds'])text('stat-'+key,fmt(s.metrics[key]));
+   text('map-info',(C.MAP_TYPES[sim.config.world.type]?.name||'Archived cave')+' · '+sim.world.width+' × '+sim.world.height+' · seed '+sim.seed);
    text('fault-count',sim.log.length);text('runtime-log',sim.log.length?sim.log.slice(-24).map(x=>'['+x.cycle+'] '+x.message).join('\n'):'No runtime faults.');
    const result=$('board-result');result.hidden=!s.result;
    if(s.result){
@@ -189,6 +189,7 @@
    state.selected[i]=$(id).value;if(i===state.editSide){state.fileIndex=0;renderEditor();}markDirty();
  });
  $('seed').addEventListener('input',markDirty);
+ $('map-type').addEventListener('change',()=>{state.cfg=C.withMap(state.cfg,$('map-type').value);markDirty();validateEditor();});
  $('edit-side').addEventListener('change',()=>{state.editSide=Number($('edit-side').value);state.fileIndex=0;renderEditor();});
  $('editor-toggle').addEventListener('click',()=>setEditor(!state.showEditor));$('editor-close').addEventListener('click',()=>setEditor(false));
  $('duplicate').addEventListener('click',()=>makeCustom(editing(),editing().name+' copy'));
@@ -246,27 +247,27 @@
  $('open-settings').addEventListener('click',()=>{$('config-json').value=JSON.stringify(state.cfg,null,2);text('settings-error','');$('settings-dialog').showModal();});
  $('defaults').addEventListener('click',()=>{$('config-json').value=JSON.stringify(C.DEFAULT,null,2);text('settings-error','');});
  $('apply-settings').addEventListener('click',()=>{
-   try{state.cfg=C.validate(JSON.parse($('config-json').value));$('settings-dialog').close();markDirty();validateEditor();}
+   try{const cfg=C.validate(JSON.parse($('config-json').value));if(C.isLegacy(cfg))throw Error('Archived rules are replayed from the CLI; use current settings in the editor.');state.cfg=cfg;$('map-type').value=cfg.world.type;$('settings-dialog').close();markDirty();validateEditor();}
    catch(e){text('settings-error',e.message);}
  });
  const formats={
    mov:'mov VALUE -> rD',load:'load [rA] -> rD',store:'store rV -> [rA]',goto:'goto LABEL if rA',energy:'energy -> rD',position:'position -> rX, rY',
-   sense:'sense -> rX, rY, rInfo',send:'send dir, rV',recv:'recv -> rD',mark:'mark rV',read:'read -> rD',move:'move dir',harvest:'harvest',deposit:'deposit dir, rV',attack:'attack dir',spawn:'spawn CLASS, dir',rand:'rand rA -> rD'
+   sense:'sense -> rX, rY, rEnergy, rTags',send:'send dir, rV',recv:'recv -> rD',mark:'mark rV, TTL',read:'read -> rD [, rTTL]',move:'move dir',harvest:'harvest',deposit:'deposit dir, rV',attack:'attack dir',spawn:'spawn CLASS, dir',rand:'rand rA -> rD',build:'build FROM, TO'
  };
  const details={mov:'Copy value',load:'Read private memory',store:'Write private memory',goto:'Conditional branch',energy:'Current energy',position:'Current coordinates',
-   sense:'Pop observation',send:'Send message',recv:'Pop message',mark:'Write ground mark',read:'Read ground mark',move:'Attempt move',harvest:'Replenish energy',deposit:'Transfer energy',attack:'Steal energy or kill',spawn:'Create ant',rand:'Seeded integer below bound',
+   sense:'Pop observation',send:'Send message',recv:'Pop message',mark:'Write expiring ground mark',read:'Read ground mark',move:'Attempt move',harvest:'Replenish energy',deposit:'Transfer energy',attack:'Steal energy or kill',spawn:'Create ant',rand:'Seeded integer below bound',build:'Move adjacent sand; larger ants win contests',
    add:'Addition',sub:'Subtraction',mul:'Multiplication',div:'Floating-point division',mod:'Remainder',floor:'Round down',ceil:'Round up',abs:'Absolute value',sqrt:'Square root',sin:'Sine (radians)',cos:'Cosine (radians)',atan2:'Angle atan2(y, x)','set-g':'Greater than','set-l':'Less than','set-ge':'Greater or equal','set-le':'Less or equal','set-e':'Equal','set-ne':'Not equal'};
  $('reference').addEventListener('click',()=>{
    const ref=$('opcode-reference');ref.replaceChildren();
    for(const op of C.OP_NAMES){
      const row=document.createElement('div');row.className='opcode-row';
      const code=document.createElement('code');code.textContent=formats[op]||(['floor','ceil','abs','sqrt','sin','cos'].includes(op)?op+' rA -> rD':op==='atan2'?'atan2 rY, rX -> rD':op+' rA, rB -> rD');
-     const cost=document.createElement('span');cost.textContent=state.cfg.costs[op]+' energy';cost.className='muted';
+     const cost=document.createElement('span');cost.textContent=state.cfg.costs[op]+' energy'+(op==='mark'?' + duration':op==='spawn'?' + body/code/memory':'');cost.className='muted';
      const desc=document.createElement('span');desc.textContent=details[op]||'';row.append(code,cost,desc);ref.append(row);
    }
    $('reference-dialog').showModal();
  });
  if(typeof ResizeObserver==='function')new ResizeObserver(draw).observe($('board'));
  window.addEventListener('resize',draw);
- renderPickers();renderEditor();restart();requestAnimationFrame(renderFrame);
+ $('map-type').value=state.cfg.world.type;renderPickers();renderEditor();restart();requestAnimationFrame(renderFrame);
 })();

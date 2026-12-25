@@ -9,11 +9,16 @@
  class Simulation{
    constructor({colonies,config={},seed='ant-game',world=null,spawnQueens=true}){
      if(!Array.isArray(colonies)||colonies.length!==2)throw Error('Select exactly two colonies');
-     this.config=C.validate(config);
+     this.config=C.validate(config);this.legacy=C.isLegacy(this.config);
      this.colonies=Object.freeze(colonies.map(c=>A.compileColony(c,this.config)));
      this.seed=String(seed);this.world=world||W.generate(this.config,this.seed);
      this.ants=new Map();this.nextId=1;this.cycle=0;this.result=null;this.log=[];
      this.metrics={spawns:0,kills:0,moves:0,harvested:0,transferred:0,stolen:0,fees:0,spawnOverhead:0};
+     this.activeMarks=new Set();
+     if(!this.legacy){
+       Object.assign(this.metrics,{buildAttempts:0,builds:0});
+       for(let i=0;i<this.world.marks.length;i++)if(this.world.marks[i]!==C.EMPTY)this.activeMarks.add(i);
+     }
      if(spawnQueens){
        if(!W.validPlacements(this.world,this.world.queens,this.config.world.resourceDistance,this.config.world.queenDistance))throw Error('Invalid initial queen placement');
        for(let team=0;team<2;team++){
@@ -37,21 +42,28 @@
    }
    observe(ant){
      const w=this.world,[x,y]=W.coords(w,ant.tile), radius=this.config.sensing.radius, visible=new Map();
-     for(let d=0;d<9;d++)ant.neighbors[d]=W.tileInfo(w,this.ants,ant.team,x+C.DX[d],y+C.DY[d]);
+     for(let d=0;d<9;d++){
+       if(this.legacy)ant.neighbors[d]=W.tileInfo(w,this.ants,ant.team,x+C.DX[d],y+C.DY[d]);
+       else [ant.neighborEnergy[d],ant.neighborTags[d]]=W.tileObservation(w,this.ants,ant.team,x+C.DX[d],y+C.DY[d]);
+     }
      for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
        const i=W.index(w,x+dx,y+dy);if(i<0)continue;
-       const info=W.tileInfo(w,this.ants,ant.team,x+dx,y+dy);visible.set(i,info);
-       if(ant.visible.get(i)!==info){
-         ant.sensing.push([x+dx,y+dy,info]);
+       const info=this.legacy?W.tileInfo(w,this.ants,ant.team,x+dx,y+dy):W.tileObservation(w,this.ants,ant.team,x+dx,y+dy);
+       visible.set(i,info);const previous=ant.visible.get(i);
+       if(this.legacy?previous!==info:!previous||previous[0]!==info[0]||previous[1]!==info[1]){
+         ant.sensing.push(this.legacy?[x+dx,y+dy,info]:[x+dx,y+dy,...info]);
          if(ant.sensing.length>this.config.sensing.capacity)ant.sensing.shift();
        }
      }
      ant.visible=visible;
-     return {x,y,neighbors:ant.neighbors,mark:w.marks[ant.tile]};
+     return {x,y,neighbors:ant.neighbors,neighborEnergy:ant.neighborEnergy,neighborTags:ant.neighborTags,mark:w.marks[ant.tile],markTtl:Math.max(0,w.markExpiry[ant.tile]-this.cycle)};
    }
    tick(){
      if(this.result)return false;
      const active=[];
+     if(!this.legacy)for(const i of this.activeMarks)if(this.world.markExpiry[i]<=this.cycle){
+       this.world.marks[i]=C.EMPTY;this.world.markExpiry[i]=0;this.activeMarks.delete(i);
+     }
      // Snapshot phase: all observations are derived from the previous committed world.
      for(const ant of this.ants.values()){
        const local=this.observe(ant);
@@ -67,11 +79,33 @@
        if(result.fault)this.note(this.colonies[ant.team].name+' #'+ant.id+' '+ant.cls.file+':'+result.fault.line+' '+result.fault.message);
      }
      // All action operands and targets are fixed before any action is committed.
+     if(!this.legacy)this.commitBuilds(pending);
      pending.sort((a,b)=>compare(a.ant,b.ant));
-     for(const {ant,result} of pending)if(result.action&&this.ants.has(ant.id))this.commit(ant,result.action);
+     for(const {ant,result} of pending)if(result.action&&result.action.kind!=='build'&&this.ants.has(ant.id))this.commit(ant,result.action);
      this.cycle++;
+     if(!this.legacy)for(const i of this.activeMarks)if(this.world.markExpiry[i]<=this.cycle){
+       this.world.marks[i]=C.EMPTY;this.world.markExpiry[i]=0;this.activeMarks.delete(i);
+     }
      this.finishIfNeeded();
      return true;
+   }
+   commitBuilds(pending){
+     const w=this.world, candidates=[];
+     for(const {ant,result} of pending){
+       const a=result.action;if(a?.kind!=='build')continue;
+       this.metrics.buildAttempts++;
+       const from=W.index(w,a.x,a.y),to=W.index(w,a.toX,a.toY);
+       if(ant.size<this.config.build.minSize||a.dir===4||a.toDir===4||from<0||to<0||from===to||w.blocked[from]!==2||w.blocked[to]||w.occupied[to]!==-1)continue;
+       candidates.push({ant,from,to});
+     }
+     // Valid against the same pre-action grid. Larger, then younger, then stable ID.
+     candidates.sort((a,b)=>b.ant.size-a.ant.size||b.ant.birth-a.ant.birth||a.ant.id-b.ant.id);
+     const takenSources=new Set(),takenDestinations=new Set();
+     for(const {from,to} of candidates){
+       if(takenSources.has(from)||takenDestinations.has(to))continue;
+       takenSources.add(from);takenDestinations.add(to);
+       w.blocked[from]=0;w.blocked[to]=2;this.metrics.builds++;
+     }
    }
    commit(ant,intent){
      const w=this.world,c=this.config, i=W.index(w,intent.x,intent.y);
@@ -120,7 +154,12 @@
        }
        case 'send':
          if(target&&target.id!==ant.id&&target.inbox.length<c.sensing.inboxCapacity)target.inbox.push(intent.value);break;
-       case 'mark':w.marks[i]=intent.value;break;
+       case 'mark':
+         w.marks[i]=intent.value;
+         if(!this.legacy){
+           if(intent.value===C.EMPTY){w.markExpiry[i]=0;this.activeMarks.delete(i);}
+           else {w.markExpiry[i]=this.cycle+1+intent.ttl;this.activeMarks.add(i);}
+         }break;
      }
    }
    finishIfNeeded(){
@@ -142,9 +181,9 @@
    snapshot(){
      const w=this.world;
      return {cycle:this.cycle,result:this.result,energy:Array.from(w.energy),marks:Array.from(w.marks),blocked:Array.from(w.blocked),
-       occupied:Array.from(w.occupied),ants:[...this.ants.values()].sort((a,b)=>a.id-b.id).map(a=>({
+       occupied:Array.from(w.occupied),...(this.legacy?{}:{markExpiry:Array.from(w.markExpiry)}),ants:[...this.ants.values()].sort((a,b)=>a.id-b.id).map(a=>({
          id:a.id,team:a.team,className:a.cls.name,tile:a.tile,birth:a.birth,energy:a.energy,ip:a.ip,registers:Array.from(a.registers),
-         memory:Array.from(a.memory),inbox:[...a.inbox],sensing:[...a.sensing],neighbors:Array.from(a.neighbors)
+         memory:Array.from(a.memory),inbox:[...a.inbox],sensing:[...a.sensing],...(this.legacy?{neighbors:Array.from(a.neighbors)}:{neighborEnergy:Array.from(a.neighborEnergy),neighborTags:Array.from(a.neighborTags)})
        })),metrics:{...this.metrics}};
    }
  }

@@ -1,0 +1,3236 @@
+{
+  "mapsPerType": 1,
+  "seedPrefix": "terrain-benchmark-v1",
+  "entrants": [
+    {
+      "id": "champion-1",
+      "name": "Predator Longstride (S4-01) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 5932 -> r3\n    mov 40 -> r2\nloop:\n    harvest\n    harvest\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nbirth:\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1150\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 977 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-01",
+        "parent": "s3-12",
+        "genes": {
+          "size": 1150,
+          "harvest": 4,
+          "threat": 3,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 450,
+          "drainTrigger": 0.75,
+          "food": 2,
+          "foodMin": 20,
+          "stay": true,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4700,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 2,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 2,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 3,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-12",
+          "s3-12",
+          "s4-01"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "0e94737d71ea1e236152a6857a33fa71eb8b9e3af2d61b6fb68261be1a8c44a5",
+          "parentProgram": "s4-01"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "champion-2",
+      "name": "Shock Lancers (S4-07) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 6581 -> r3\n    mov 40 -> r2\nloop:\n    harvest\n    harvest\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    mov right-tags -> r0\n    goto birthnext3 if r0\n    spawn worker, right\n    goto seek if r7\nbirthnext3:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 2400\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 2040 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-07",
+        "parent": "s3-09",
+        "genes": {
+          "size": 2400,
+          "harvest": 3,
+          "threat": 3,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 950,
+          "drainTrigger": 0.75,
+          "food": 2,
+          "foodMin": 20,
+          "stay": true,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4100,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 3,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 1,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 4,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-13",
+          "s3-09",
+          "s4-07"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "373a1f86947ab0543f5ab523590dbe316e7c32848338432dc724a70df49f1d44",
+          "parentProgram": "s4-07"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "champion-3",
+      "name": "Predator Vanguard (S4-02) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 5697 -> r3\n    mov 40 -> r2\nloop:\n    harvest\n    harvest\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 850\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 722 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    harvest\n    harvest\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 637 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 320 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-02",
+        "parent": "s3-12",
+        "genes": {
+          "size": 850,
+          "harvest": 2,
+          "threat": 1,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 320,
+          "drainTrigger": 0.75,
+          "food": 1,
+          "foodMin": 20,
+          "stay": false,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4800,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 3,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 1,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 3,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-12",
+          "s3-12",
+          "s4-02"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "ccdd959ab579c8e6c163407fdc898baa395f106d96a03e0502bb4f5b37e8627c",
+          "parentProgram": "s4-02"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "federation",
+      "name": "Federation",
+      "description": "Five-role colony: mobile queens and sub-queens reproduce locally, scouts leave food marks, workers gather/share, defenders fight.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; queen: independent local reproduction; rotate child roles and retain an energy margin.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 30 -> r2\nloop:\n    harvest\n    harvest\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack0 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack1 if r0\n    mov 0 -> r3\n    set-e r4, r3 -> r0\n    goto birth0 if r0\n    mov 1 -> r3\n    set-e r4, r3 -> r0\n    goto birth1 if r0\n    mov 2 -> r3\n    set-e r4, r3 -> r0\n    goto birth2 if r0\n    mov 3 -> r3\n    set-e r4, r3 -> r0\n    goto birth3 if r0\n    mov 4 -> r3\n    set-e r4, r3 -> r0\n    goto birth4 if r0\n    goto birth5 if r7\nbirth0:\n    energy -> r1\n    mov 7178 -> r3\n    set-l r1, r3 -> r0\n    goto birth1 if r0\n    mov top-right-tags -> r0\n    goto nextbirth0_0 if r0\n    spawn sub-queen, top-right\n    goto afterbirth if r7\nnextbirth0_0:\n    mov right-tags -> r0\n    goto nextbirth0_1 if r0\n    spawn sub-queen, right\n    goto afterbirth if r7\nnextbirth0_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth0_2 if r0\n    spawn sub-queen, bottom-right\n    goto afterbirth if r7\nnextbirth0_2:\n    mov bottom-tags -> r0\n    goto nextbirth0_3 if r0\n    spawn sub-queen, bottom\n    goto afterbirth if r7\nnextbirth0_3:\n    goto moveNow if r7\nbirth1:\n    energy -> r1\n    mov 4099 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth1_0 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth1_0:\n    mov right-tags -> r0\n    goto nextbirth1_1 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth1_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth1_2 if r0\n    spawn scout, bottom-right\n    goto afterbirth if r7\nnextbirth1_2:\n    mov bottom-tags -> r0\n    goto nextbirth1_3 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth1_3:\n    goto moveNow if r7\nbirth2:\n    energy -> r1\n    mov 4576 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth2_0 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth2_0:\n    mov right-tags -> r0\n    goto nextbirth2_1 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth2_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth2_2 if r0\n    spawn worker, bottom-right\n    goto afterbirth if r7\nnextbirth2_2:\n    mov bottom-tags -> r0\n    goto nextbirth2_3 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth2_3:\n    goto moveNow if r7\nbirth3:\n    energy -> r1\n    mov 5618 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth3_0 if r0\n    spawn defender, top-right\n    goto afterbirth if r7\nnextbirth3_0:\n    mov right-tags -> r0\n    goto nextbirth3_1 if r0\n    spawn defender, right\n    goto afterbirth if r7\nnextbirth3_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth3_2 if r0\n    spawn defender, bottom-right\n    goto afterbirth if r7\nnextbirth3_2:\n    mov bottom-tags -> r0\n    goto nextbirth3_3 if r0\n    spawn defender, bottom\n    goto afterbirth if r7\nnextbirth3_3:\n    goto moveNow if r7\nbirth4:\n    energy -> r1\n    mov 4576 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth4_0 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth4_0:\n    mov right-tags -> r0\n    goto nextbirth4_1 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth4_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth4_2 if r0\n    spawn worker, bottom-right\n    goto afterbirth if r7\nnextbirth4_2:\n    mov bottom-tags -> r0\n    goto nextbirth4_3 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth4_3:\n    goto moveNow if r7\nbirth5:\n    energy -> r1\n    mov 4099 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth5_0 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth5_0:\n    mov right-tags -> r0\n    goto nextbirth5_1 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth5_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth5_2 if r0\n    spawn scout, bottom-right\n    goto afterbirth if r7\nnextbirth5_2:\n    mov bottom-tags -> r0\n    goto nextbirth5_3 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth5_3:\n    goto moveNow if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 6 -> r3\n    mod r4, r3 -> r4\n    goto forage if r7\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g top-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto foodnext0 if r0\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-tags -> r0\n    goto foodnext1 if r0\n    move top\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    goto foodnext2 if r0\n    move left\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto foodnext3 if r0\n    move bottom-left\n    goto loop if r7\nattack0:\n    attack top-left\n    goto loop if r7\nattack1:\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1100\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 990 -> r3\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov top-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-l r1, r3 -> r0\n    goto feedDone if r0\n    mov top-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext0 if r0\n    mov 100 -> r1\n    deposit top, r1\n    goto feedDone if r7\nfeedNext0:\n    mov top-right-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext1 if r0\n    mov 100 -> r1\n    deposit top-right, r1\n    goto feedDone if r7\nfeedNext1:\nfeedDone:\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g top-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    read -> r1\n    mov 100 -> r0\n    set-l r1, r0 -> r0\n    goto trailRandom if r0\n    mov 100 -> r0\n    sub r1, r0 -> r1\n    mov 8 -> r0\n    set-g r1, r0 -> r0\n    goto trailRandom if r0\n    floor r1 -> r1\n    mov 3 -> r0\n    rand r0 -> r0\n    goto trailRandom if r0\n    move r1\n    goto loop if r7\ntrailRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move top\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move top-right\n    goto loop if r7\nfood2:\n    mov right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move right\n    goto loop if r7\nhit0:\n    attack top\n    goto loop if r7\nhit1:\n    attack top-right\n    goto loop if r7\n"
+        },
+        {
+          "file": "scout.ant",
+          "source": ".class scout\n.size 650\n.memory 0\n; Fast scout: mark a direction to nearby food, then explore.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto next0 if r0\n    mov 100 -> r0\n    mark r0, 240\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    goto next1 if r0\n    mov 102 -> r0\n    mark r0, 240\n    move top-right\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    goto next2 if r0\n    mov 108 -> r0\n    mark r0, 240\n    move bottom-right\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto next3 if r0\n    mov 106 -> r0\n    mark r0, 240\n    move bottom-left\n    goto loop if r7\n"
+        },
+        {
+          "file": "defender.ant",
+          "source": ".class defender\n.size 2100\n.memory 0\n; Defender: attack before harvesting; guard repeated strikes and cache surplus.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1722 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-left-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom\n    goto loop if r7\nfood1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom-left\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike2:\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    goto loop if r7\nhit3:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike3 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike3:\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    goto loop if r7\nhit4:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike4 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike4:\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "sub-queen.ant",
+          "source": ".class sub-queen\n.size 3600\n.memory 0\n; sub-queen: independent local reproduction; rotate child roles and retain an energy margin.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 30 -> r2\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\nloop:\n    harvest\n    harvest\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack0 if r0\n    mov right-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack1 if r0\n    mov 0 -> r3\n    set-e r4, r3 -> r0\n    goto birth0 if r0\n    mov 1 -> r3\n    set-e r4, r3 -> r0\n    goto birth1 if r0\n    mov 2 -> r3\n    set-e r4, r3 -> r0\n    goto birth2 if r0\n    goto birth3 if r7\nbirth0:\n    energy -> r1\n    mov 1899 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth0_0 if r0\n    spawn scout, bottom-left\n    goto afterbirth if r7\nnextbirth0_0:\n    mov bottom-tags -> r0\n    goto nextbirth0_1 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth0_1:\n    mov right-tags -> r0\n    goto nextbirth0_2 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth0_2:\n    mov top-right-tags -> r0\n    goto nextbirth0_3 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth0_3:\n    goto moveNow if r7\nbirth1:\n    energy -> r1\n    mov 2376 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth1_0 if r0\n    spawn worker, bottom-left\n    goto afterbirth if r7\nnextbirth1_0:\n    mov bottom-tags -> r0\n    goto nextbirth1_1 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth1_1:\n    mov right-tags -> r0\n    goto nextbirth1_2 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth1_2:\n    mov top-right-tags -> r0\n    goto nextbirth1_3 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth1_3:\n    goto moveNow if r7\nbirth2:\n    energy -> r1\n    mov 3418 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth2_0 if r0\n    spawn defender, bottom-left\n    goto afterbirth if r7\nnextbirth2_0:\n    mov bottom-tags -> r0\n    goto nextbirth2_1 if r0\n    spawn defender, bottom\n    goto afterbirth if r7\nnextbirth2_1:\n    mov right-tags -> r0\n    goto nextbirth2_2 if r0\n    spawn defender, right\n    goto afterbirth if r7\nnextbirth2_2:\n    mov top-right-tags -> r0\n    goto nextbirth2_3 if r0\n    spawn defender, top-right\n    goto afterbirth if r7\nnextbirth2_3:\n    goto moveNow if r7\nbirth3:\n    energy -> r1\n    mov 2376 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth3_0 if r0\n    spawn worker, bottom-left\n    goto afterbirth if r7\nnextbirth3_0:\n    mov bottom-tags -> r0\n    goto nextbirth3_1 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth3_1:\n    mov right-tags -> r0\n    goto nextbirth3_2 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth3_2:\n    mov top-right-tags -> r0\n    goto nextbirth3_3 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth3_3:\n    goto moveNow if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 4 -> r3\n    mod r4, r3 -> r4\n    goto forage if r7\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g bottom-right-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g right-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g top-right-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g top-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-right-tags -> r0\n    goto foodnext0 if r0\n    move bottom-right\n    goto loop if r7\nfood1:\n    mov right-tags -> r0\n    goto foodnext1 if r0\n    move right\n    goto loop if r7\nfood2:\n    mov top-right-tags -> r0\n    goto foodnext2 if r0\n    move top-right\n    goto loop if r7\nfood3:\n    mov top-left-tags -> r0\n    goto foodnext3 if r0\n    move top-left\n    goto loop if r7\nattack0:\n    attack bottom-right\n    goto loop if r7\nattack1:\n    attack right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "type": "specialized",
+        "costs": {
+          "worker": 1176,
+          "scout": 699,
+          "defender": 2218,
+          "sub-queen": 3778
+        },
+        "roles": {
+          "queen": "sub-queen/scout/worker/defender/worker/scout",
+          "sub-queen": "scout/worker/defender/worker",
+          "worker": "resource gathering, limited sharing and trail use",
+          "scout": "fast exploration and local food marks",
+          "defender": "attack-first local patrol"
+        }
+      }
+    },
+    {
+      "id": "empire",
+      "name": "Empire",
+      "description": "Memory-enabled colony: adaptive queens/governors, persistent exploration, scout food marks, worker donations and legionary pursuit.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 16\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 30 -> r2\nloop:\n    harvest\n    harvest\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 3693 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto birthnext0 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext0:\n    mov right-tags -> r0\n    goto birthnext1 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    mov 8 -> r1\n    goto choose if r7\nbirthnext2:\n    mov bottom-tags -> r0\n    goto birthnext3 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_governor if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    mov 4 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    goto hatch_scout if r7\nhatch_governor:\n    mov 6980 -> r0\n    set-l r3, r0 -> r0\n    goto hatch_scout if r0\n    spawn governor, r1\n    goto afterbirth if r7\nhatch_scout:\n    mov 3693 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_worker:\n    mov 4174 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 5511 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nemergency:\n    mov 5511 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 6 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g top-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 30 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto foodnext0 if r0\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-tags -> r0\n    goto foodnext1 if r0\n    move top\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    goto foodnext2 if r0\n    move left\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto foodnext3 if r0\n    move bottom-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top-left\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1150\n.memory 20\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 989 -> r3\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    harvest\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov top-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-l r1, r3 -> r0\n    goto feedDone if r0\n    mov top-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext0 if r0\n    mov 120 -> r1\n    deposit top, r1\n    goto feedDone if r7\nfeedNext0:\n    mov top-right-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext1 if r0\n    mov 120 -> r1\n    deposit top-right, r1\n    goto feedDone if r7\nfeedNext1:\nfeedDone:\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g top-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-right-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 19 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n; Only unvisited origins consult a mark; bypass stale marks on revisit.\n    read -> r1\n    mov 100 -> r0\n    set-l r1, r0 -> r0\n    goto navRemember if r0\n    mov 100 -> r0\n    sub r1, r0 -> r1\n    mov 8 -> r0\n    set-g r1, r0 -> r0\n    goto navRemember if r0\n    floor r1 -> r1\n    mov 4 -> r0\n    set-e r1, r0 -> r0\n    goto navRemember if r0\n    mov 3 -> r0\n    rand r0 -> r0\n    goto navRemember if r0\n    goto navSave if r7\nnavRemember:\n    mov 19 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 19 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 989 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move top\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move top-right\n    goto loop if r7\nfood2:\n    mov right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move right\n    goto loop if r7\nfood3:\n    mov bottom-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next3 if r0\n    move bottom-right\n    goto loop if r7\nhit0:\n    attack top\n    goto loop if r7\nhit1:\n    attack top-right\n    goto loop if r7\n"
+        },
+        {
+          "file": "scout.ant",
+          "source": ".class scout\n.size 700\n.memory 32\n; Scout: local directional marks plus a 31-bucket private exploration cache.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 31 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 31 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 31 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto next0 if r0\n    mov 100 -> r0\n    mark r0, 240\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    goto next1 if r0\n    mov 102 -> r0\n    mark r0, 240\n    move top-right\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    goto next2 if r0\n    mov 108 -> r0\n    mark r0, 240\n    move bottom-right\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto next3 if r0\n    mov 106 -> r0\n    mark r0, 240\n    move bottom-left\n    goto loop if r7\n"
+        },
+        {
+          "file": "legionary.ant",
+          "source": ".class legionary\n.size 2400\n.memory 15\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1896 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-left-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n    mov 14 -> r0\n    load [r0] -> r1\n    goto navPursue if r1\n    goto navRemember if r7\nnavPursue:\n    mov 0 -> r2\n    store r2 -> [r0]\n    sub r1, r7 -> r1\n    goto navSave if r7\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 1896 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom\n    goto loop if r7\nfood1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom-left\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move left\n    goto loop if r7\nhit0:\n    mov 14 -> r0\n    mov 8 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit1:\n    mov 14 -> r0\n    mov 7 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit2:\n    mov 14 -> r0\n    mov 4 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike2:\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    goto loop if r7\nhit3:\n    mov 14 -> r0\n    mov 1 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike3 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike3:\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    goto loop if r7\nhit4:\n    mov 14 -> r0\n    mov 2 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike4 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike4:\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "governor.ant",
+          "source": ".class governor\n.size 3900\n.memory 17\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 30 -> r2\n    mov 16 -> r0\n    load [r0] -> r1\n    goto loop if r1\n    store r7 -> [r0]\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\nloop:\n    harvest\n    harvest\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mov right-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 1843 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    mov 6 -> r1\n    goto choose if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext1:\n    mov right-tags -> r0\n    goto birthnext2 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext2:\n    mov top-right-tags -> r0\n    goto birthnext3 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    goto hatch_scout if r7\nhatch_scout:\n    mov 1843 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_worker:\n    mov 2324 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 3661 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nemergency:\n    mov 3661 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 5 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g bottom-right-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g right-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g top-right-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g top-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 30 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-right-tags -> r0\n    goto foodnext0 if r0\n    move bottom-right\n    goto loop if r7\nfood1:\n    mov right-tags -> r0\n    goto foodnext1 if r0\n    move right\n    goto loop if r7\nfood2:\n    mov top-right-tags -> r0\n    goto foodnext2 if r0\n    move top-right\n    goto loop if r7\nfood3:\n    mov top-left-tags -> r0\n    goto foodnext3 if r0\n    move top-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack bottom-right\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "type": "memory-aware",
+        "costs": {
+          "worker": 1274,
+          "scout": 793,
+          "legionary": 2611,
+          "governor": 4080
+        },
+        "profile": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "historyBuckets": {
+          "queen": 13,
+          "governor": 13,
+          "worker": 19,
+          "scout": 31,
+          "legionary": 13
+        }
+      }
+    }
+  ],
+  "arenas": {
+    "rich-cave": {
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": -0.02,
+          "resourceMin": 120,
+          "resourceMax": 1400,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "rich-cave",
+          "sandFraction": 0.18
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 1,
+          "load": 1,
+          "store": 1,
+          "add": 1,
+          "sub": 1,
+          "mul": 1,
+          "div": 1,
+          "mod": 1,
+          "floor": 1,
+          "ceil": 1,
+          "abs": 1,
+          "sqrt": 2,
+          "sin": 2,
+          "cos": 2,
+          "atan2": 2,
+          "set-g": 1,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 1,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "maps": [
+        {
+          "seed": "terrain-benchmark-v1-0",
+          "attempt": 0,
+          "rock": 718,
+          "sand": 158,
+          "foodTiles": 1743,
+          "energy": 1046991,
+          "queenPath": 54
+        }
+      ],
+      "matches": [
+        {
+          "a": "champion-1",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 17811,
+          "teams": [
+            {
+              "count": 62,
+              "awake": 1,
+              "energy": 2043
+            },
+            {
+              "count": 12,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            259738245,
+            206085627
+          ],
+          "meanEnergy": [
+            14583.024254674077,
+            11570.693784739768
+          ],
+          "metrics": {
+            "spawns": 94,
+            "kills": 22,
+            "moves": 14442,
+            "harvested": 398474,
+            "transferred": 28650,
+            "stolen": 18469,
+            "fees": 379471,
+            "spawnOverhead": 4310,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 16698,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 54,
+              "awake": 4,
+              "energy": 5765
+            }
+          ],
+          "energyIntegral": [
+            136913974,
+            258033850
+          ],
+          "meanEnergy": [
+            8199.423523775302,
+            15452.979398730387
+          ],
+          "metrics": {
+            "spawns": 73,
+            "kills": 18,
+            "moves": 11905,
+            "harvested": 354082,
+            "transferred": 39250,
+            "stolen": 28734,
+            "fees": 321715,
+            "spawnOverhead": 3352,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 14068,
+          "teams": [
+            {
+              "count": 31,
+              "awake": 3,
+              "energy": 4364
+            },
+            {
+              "count": 8,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            160963661,
+            140051409
+          ],
+          "meanEnergy": [
+            11441.829755473414,
+            9955.317671310777
+          ],
+          "metrics": {
+            "spawns": 59,
+            "kills": 22,
+            "moves": 15193,
+            "harvested": 317455,
+            "transferred": 26240,
+            "stolen": 21834,
+            "fees": 300907,
+            "spawnOverhead": 1944,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 7864,
+          "teams": [
+            {
+              "count": 14,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 41,
+              "awake": 25,
+              "energy": 25550
+            }
+          ],
+          "energyIntegral": [
+            48190672,
+            167001238
+          ],
+          "meanEnergy": [
+            6128.010172939979,
+            21236.16963377416
+          ],
+          "metrics": {
+            "spawns": 54,
+            "kills": 1,
+            "moves": 8173,
+            "harvested": 228439,
+            "transferred": 6730,
+            "stolen": 4657,
+            "fees": 210130,
+            "spawnOverhead": 2029,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 14602,
+          "teams": [
+            {
+              "count": 16,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 61,
+              "awake": 13,
+              "energy": 14407
+            }
+          ],
+          "energyIntegral": [
+            111868120,
+            390292222
+          ],
+          "meanEnergy": [
+            7661.150527325024,
+            26728.682509245307
+          ],
+          "metrics": {
+            "spawns": 79,
+            "kills": 4,
+            "moves": 23181,
+            "harvested": 605572,
+            "transferred": 9318,
+            "stolen": 0,
+            "fees": 598348,
+            "spawnOverhead": 3067,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 11875,
+          "teams": [
+            {
+              "count": 72,
+              "awake": 12,
+              "energy": 10385
+            },
+            {
+              "count": 19,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            475510211,
+            187198126
+          ],
+          "meanEnergy": [
+            40042.965136842104,
+            15764.052715789474
+          ],
+          "metrics": {
+            "spawns": 125,
+            "kills": 36,
+            "moves": 30751,
+            "harvested": 857924,
+            "transferred": 55542,
+            "stolen": 40639,
+            "fees": 819094,
+            "spawnOverhead": 5495,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 7741,
+          "teams": [
+            {
+              "count": 11,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 58,
+              "awake": 43,
+              "energy": 50049
+            }
+          ],
+          "energyIntegral": [
+            60125007,
+            231761494
+          ],
+          "meanEnergy": [
+            7767.085260302287,
+            29939.47732851053
+          ],
+          "metrics": {
+            "spawns": 70,
+            "kills": 3,
+            "moves": 10660,
+            "harvested": 369674,
+            "transferred": 7656,
+            "stolen": 1621,
+            "fees": 325420,
+            "spawnOverhead": 5765,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 16703,
+          "teams": [
+            {
+              "count": 80,
+              "awake": 10,
+              "energy": 10911
+            },
+            {
+              "count": 21,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            634380788,
+            158794970
+          ],
+          "meanEnergy": [
+            37980.05076932288,
+            9506.97299886248
+          ],
+          "metrics": {
+            "spawns": 126,
+            "kills": 27,
+            "moves": 33206,
+            "harvested": 1008979,
+            "transferred": 41922,
+            "stolen": 20822,
+            "fees": 976270,
+            "spawnOverhead": 10308,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 13821,
+          "teams": [
+            {
+              "count": 6,
+              "awake": 1,
+              "energy": 2195
+            },
+            {
+              "count": 18,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            108317731,
+            120812789
+          ],
+          "meanEnergy": [
+            7837.184791259678,
+            8741.248028362637
+          ],
+          "metrics": {
+            "spawns": 38,
+            "kills": 16,
+            "moves": 12277,
+            "harvested": 231236,
+            "transferred": 23820,
+            "stolen": 15066,
+            "fees": 220565,
+            "spawnOverhead": 656,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 13879,
+          "teams": [
+            {
+              "count": 11,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 18,
+              "awake": 11,
+              "energy": 22007
+            }
+          ],
+          "energyIntegral": [
+            103809913,
+            354383742
+          ],
+          "meanEnergy": [
+            7479.639239138266,
+            25533.80949636141
+          ],
+          "metrics": {
+            "spawns": 45,
+            "kills": 18,
+            "moves": 15224,
+            "harvested": 332888,
+            "transferred": 23790,
+            "stolen": 12746,
+            "fees": 301984,
+            "spawnOverhead": 1107,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 21861,
+          "teams": [
+            {
+              "count": 2,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 98,
+              "awake": 6,
+              "energy": 6797
+            }
+          ],
+          "energyIntegral": [
+            140586428,
+            644461743
+          ],
+          "meanEnergy": [
+            6430.923928457069,
+            29479.975435707423
+          ],
+          "metrics": {
+            "spawns": 105,
+            "kills": 7,
+            "moves": 33690,
+            "harvested": 862611,
+            "transferred": 29905,
+            "stolen": 20570,
+            "fees": 846253,
+            "spawnOverhead": 4211,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 15330,
+          "teams": [
+            {
+              "count": 95,
+              "awake": 27,
+              "energy": 23325
+            },
+            {
+              "count": 8,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            507975489,
+            238416205
+          ],
+          "meanEnergy": [
+            33136.0397260274,
+            15552.263861709067
+          ],
+          "metrics": {
+            "spawns": 119,
+            "kills": 18,
+            "moves": 29295,
+            "harvested": 819698,
+            "transferred": 62290,
+            "stolen": 29952,
+            "fees": 761799,
+            "spawnOverhead": 4927,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 10246,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 87,
+              "awake": 46,
+              "energy": 52636
+            }
+          ],
+          "energyIntegral": [
+            107610953,
+            374354935
+          ],
+          "meanEnergy": [
+            10502.728186609409,
+            36536.690903767325
+          ],
+          "metrics": {
+            "spawns": 91,
+            "kills": 2,
+            "moves": 16437,
+            "harvested": 550144,
+            "transferred": 13453,
+            "stolen": 10332,
+            "fees": 496090,
+            "spawnOverhead": 8032,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 22438,
+          "teams": [
+            {
+              "count": 49,
+              "awake": 5,
+              "energy": 3700
+            },
+            {
+              "count": 10,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            569206939,
+            339866980
+          ],
+          "meanEnergy": [
+            25367.989081023265,
+            15146.937338443711
+          ],
+          "metrics": {
+            "spawns": 79,
+            "kills": 22,
+            "moves": 33478,
+            "harvested": 985697,
+            "transferred": 48080,
+            "stolen": 45296,
+            "fees": 951624,
+            "spawnOverhead": 6520,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 20236,
+          "teams": [
+            {
+              "count": 13,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 71,
+              "awake": 5,
+              "energy": 4393
+            }
+          ],
+          "energyIntegral": [
+            66855954,
+            533313404
+          ],
+          "meanEnergy": [
+            3303.8127100217434,
+            26354.684917967978
+          ],
+          "metrics": {
+            "spawns": 83,
+            "kills": 1,
+            "moves": 30392,
+            "harvested": 725072,
+            "transferred": 11075,
+            "stolen": 802,
+            "fees": 728217,
+            "spawnOverhead": 2712,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 22173,
+          "teams": [
+            {
+              "count": 31,
+              "awake": 5,
+              "energy": 3244
+            },
+            {
+              "count": 17,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            272636469,
+            139294972
+          ],
+          "meanEnergy": [
+            12295.876471384116,
+            6282.188788165788
+          ],
+          "metrics": {
+            "spawns": 64,
+            "kills": 18,
+            "moves": 29121,
+            "harvested": 645450,
+            "transferred": 43458,
+            "stolen": 19029,
+            "fees": 621250,
+            "spawnOverhead": 1666,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 9794,
+          "teams": [
+            {
+              "count": 13,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 95,
+              "awake": 58,
+              "energy": 72833
+            }
+          ],
+          "energyIntegral": [
+            47941300,
+            445640612
+          ],
+          "meanEnergy": [
+            4894.966305901572,
+            45501.38983050847
+          ],
+          "metrics": {
+            "spawns": 106,
+            "kills": 0,
+            "moves": 19577,
+            "harvested": 637568,
+            "transferred": 11533,
+            "stolen": 845,
+            "fees": 567487,
+            "spawnOverhead": 8668,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 12273,
+          "teams": [
+            {
+              "count": 93,
+              "awake": 19,
+              "energy": 15571
+            },
+            {
+              "count": 6,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            632118243,
+            108759215
+          ],
+          "meanEnergy": [
+            51504.78636030311,
+            8861.66503707325
+          ],
+          "metrics": {
+            "spawns": 128,
+            "kills": 31,
+            "moves": 36645,
+            "harvested": 1017451,
+            "transferred": 48540,
+            "stolen": 46099,
+            "fees": 973427,
+            "spawnOverhead": 9771,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 19803,
+          "teams": [
+            {
+              "count": 29,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 54,
+              "awake": 3,
+              "energy": 1896
+            }
+          ],
+          "energyIntegral": [
+            424289440,
+            362757783
+          ],
+          "meanEnergy": [
+            21425.51330606474,
+            18318.32464778064
+          ],
+          "metrics": {
+            "spawns": 129,
+            "kills": 48,
+            "moves": 37130,
+            "harvested": 1049966,
+            "transferred": 68620,
+            "stolen": 64649,
+            "fees": 995872,
+            "spawnOverhead": 9038,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 15046,
+          "teams": [
+            {
+              "count": 60,
+              "awake": 5,
+              "energy": 7446
+            },
+            {
+              "count": 38,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            560713446,
+            297171369
+          ],
+          "meanEnergy": [
+            37266.61212282334,
+            19750.855310381496
+          ],
+          "metrics": {
+            "spawns": 157,
+            "kills": 61,
+            "moves": 35564,
+            "harvested": 1074562,
+            "transferred": 84786,
+            "stolen": 124584,
+            "fees": 998393,
+            "spawnOverhead": 11263,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        }
+      ],
+      "standings": [
+        {
+          "id": "empire",
+          "name": "Empire",
+          "played": 8,
+          "wins": 8,
+          "draws": 0,
+          "losses": 0,
+          "points": 24,
+          "energyDiff": 215042,
+          "meanEnergyDiff": 184558.5973004006,
+          "activeDiff": 189,
+          "populationDiff": 444
+        },
+        {
+          "id": "federation",
+          "name": "Federation",
+          "played": 8,
+          "wins": 6,
+          "draws": 0,
+          "losses": 2,
+          "points": 18,
+          "energyDiff": 53209,
+          "meanEnergyDiff": 98635.26351154842,
+          "activeDiff": 60,
+          "populationDiff": 306
+        },
+        {
+          "id": "champion-1",
+          "name": "Predator Longstride (S4-01) [Tuned]",
+          "played": 8,
+          "wins": 4,
+          "draws": 0,
+          "losses": 4,
+          "points": 12,
+          "energyDiff": -48030,
+          "meanEnergyDiff": -67131.35635175534,
+          "activeDiff": -45,
+          "populationDiff": -53
+        },
+        {
+          "id": "champion-2",
+          "name": "Shock Lancers (S4-07) [Tuned]",
+          "played": 8,
+          "wins": 2,
+          "draws": 0,
+          "losses": 6,
+          "points": 6,
+          "energyDiff": -70064,
+          "meanEnergyDiff": -70003.62115607537,
+          "activeDiff": -77,
+          "populationDiff": -411
+        },
+        {
+          "id": "champion-3",
+          "name": "Predator Vanguard (S4-02) [Tuned]",
+          "played": 8,
+          "wins": 0,
+          "draws": 0,
+          "losses": 8,
+          "points": 0,
+          "energyDiff": -150157,
+          "meanEnergyDiff": -146058.88330411832,
+          "activeDiff": -127,
+          "populationDiff": -286
+        }
+      ]
+    },
+    "desert": {
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.43,
+          "resourceThreshold": 0.33,
+          "resourceMin": 45,
+          "resourceMax": 350,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "desert",
+          "sandFraction": 0.65
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 1,
+          "load": 1,
+          "store": 1,
+          "add": 1,
+          "sub": 1,
+          "mul": 1,
+          "div": 1,
+          "mod": 1,
+          "floor": 1,
+          "ceil": 1,
+          "abs": 1,
+          "sqrt": 2,
+          "sin": 2,
+          "cos": 2,
+          "atan2": 2,
+          "set-g": 1,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 1,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "maps": [
+        {
+          "seed": "terrain-benchmark-v1-0",
+          "attempt": 0,
+          "rock": 26,
+          "sand": 47,
+          "foodTiles": 270,
+          "energy": 24745,
+          "queenPath": 59
+        }
+      ],
+      "matches": [
+        {
+          "a": "champion-1",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 4416,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 2,
+              "awake": 1,
+              "energy": 1071
+            }
+          ],
+          "energyIntegral": [
+            12937708,
+            17089572
+          ],
+          "meanEnergy": [
+            2929.7346014492755,
+            3869.921195652174
+          ],
+          "metrics": {
+            "spawns": 4,
+            "kills": 0,
+            "moves": 729,
+            "harvested": 1863,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 16609,
+            "spawnOverhead": 183,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 5451,
+          "teams": [
+            {
+              "count": 2,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 1005
+            }
+          ],
+          "energyIntegral": [
+            19435026,
+            20108667
+          ],
+          "meanEnergy": [
+            3565.4056136488716,
+            3688.9867914144193
+          ],
+          "metrics": {
+            "spawns": 3,
+            "kills": 0,
+            "moves": 742,
+            "harvested": 2974,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 17832,
+            "spawnOverhead": 137,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 5131,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 1,
+              "energy": 1342
+            },
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            16192415,
+            14930866
+          ],
+          "meanEnergy": [
+            3155.801013447671,
+            2909.9329565386865
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 1054,
+            "harvested": 4660,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 19147,
+            "spawnOverhead": 171,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 5525,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 922
+            }
+          ],
+          "energyIntegral": [
+            17474708,
+            20179980
+          ],
+          "meanEnergy": [
+            3162.8430769230768,
+            3652.4850678733033
+          ],
+          "metrics": {
+            "spawns": 5,
+            "kills": 0,
+            "moves": 862,
+            "harvested": 2928,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 17881,
+            "spawnOverhead": 125,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 3999,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 1,
+              "energy": 815
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            12913039,
+            13115917
+          ],
+          "meanEnergy": [
+            3229.0670167541884,
+            3279.79919979995
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 1570,
+            "harvested": 8830,
+            "transferred": 100,
+            "stolen": 0,
+            "fees": 23569,
+            "spawnOverhead": 346,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 5945,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 327
+            }
+          ],
+          "energyIntegral": [
+            13565449,
+            21171774
+          ],
+          "meanEnergy": [
+            2281.8248948696382,
+            3561.2740117746007
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 1292,
+            "harvested": 7754,
+            "transferred": 100,
+            "stolen": 0,
+            "fees": 23027,
+            "spawnOverhead": 300,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 1371,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 4,
+              "energy": 8588
+            }
+          ],
+          "energyIntegral": [
+            7861606,
+            8277223
+          ],
+          "meanEnergy": [
+            5734.212983223924,
+            6037.36177972283
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 625,
+            "harvested": 5282,
+            "transferred": 0,
+            "stolen": 3364,
+            "fees": 12210,
+            "spawnOverhead": 484,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 4118,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 4,
+              "awake": 2,
+              "energy": 3434
+            }
+          ],
+          "energyIntegral": [
+            13702952,
+            21744810
+          ],
+          "meanEnergy": [
+            3327.5745507527927,
+            5280.429820301117
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 2,
+            "moves": 1055,
+            "harvested": 8535,
+            "transferred": 120,
+            "stolen": 2499,
+            "fees": 20617,
+            "spawnOverhead": 484,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 5165,
+          "teams": [
+            {
+              "count": 2,
+              "awake": 1,
+              "energy": 310
+            },
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            19390959,
+            14734759
+          ],
+          "meanEnergy": [
+            3754.2999031945787,
+            2852.8090997095837
+          ],
+          "metrics": {
+            "spawns": 4,
+            "kills": 0,
+            "moves": 824,
+            "harvested": 1979,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 17591,
+            "spawnOverhead": 78,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 5645,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 1,
+              "energy": 370
+            },
+            {
+              "count": 2,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            17256594,
+            17731897
+          ],
+          "meanEnergy": [
+            3056.9697077059345,
+            3141.168644818423
+          ],
+          "metrics": {
+            "spawns": 4,
+            "kills": 0,
+            "moves": 812,
+            "harvested": 2660,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 18212,
+            "spawnOverhead": 78,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 3678,
+          "teams": [
+            {
+              "count": 2,
+              "awake": 1,
+              "energy": 1927
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            17729013,
+            11712730
+          ],
+          "meanEnergy": [
+            4820.286296900489,
+            3184.5377922784123
+          ],
+          "metrics": {
+            "spawns": 5,
+            "kills": 0,
+            "moves": 1112,
+            "harvested": 5875,
+            "transferred": 100,
+            "stolen": 0,
+            "fees": 19595,
+            "spawnOverhead": 253,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 5446,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 654
+            },
+            {
+              "count": 2,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            17808069,
+            18842171
+          ],
+          "meanEnergy": [
+            3269.9355490268085,
+            3459.8183988248256
+          ],
+          "metrics": {
+            "spawns": 5,
+            "kills": 0,
+            "moves": 1089,
+            "harvested": 6038,
+            "transferred": 100,
+            "stolen": 0,
+            "fees": 21031,
+            "spawnOverhead": 253,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 4290,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 2,
+              "energy": 1995
+            },
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            24411035,
+            10172431
+          ],
+          "meanEnergy": [
+            5690.217948717948,
+            2371.1960372960375
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 1,
+            "moves": 1343,
+            "harvested": 10518,
+            "transferred": 0,
+            "stolen": 3111,
+            "fees": 24087,
+            "spawnOverhead": 436,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 5485,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 1,
+              "energy": 277
+            },
+            {
+              "count": 2,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            17494280,
+            18574997
+          ],
+          "meanEnergy": [
+            3189.4767547857796,
+            3386.5081130355516
+          ],
+          "metrics": {
+            "spawns": 5,
+            "kills": 1,
+            "moves": 1186,
+            "harvested": 9146,
+            "transferred": 120,
+            "stolen": 0,
+            "fees": 24478,
+            "spawnOverhead": 391,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 5516,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 98
+            }
+          ],
+          "energyIntegral": [
+            17204632,
+            13923731
+          ],
+          "meanEnergy": [
+            3119.0413343002174,
+            2524.2441986947065
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 1338,
+            "harvested": 6404,
+            "transferred": 100,
+            "stolen": 0,
+            "fees": 21965,
+            "spawnOverhead": 241,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 5291,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 4,
+              "awake": 1,
+              "energy": 937
+            }
+          ],
+          "energyIntegral": [
+            13694035,
+            17341419
+          ],
+          "meanEnergy": [
+            2588.175203175203,
+            3277.5314685314684
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 1178,
+            "harvested": 6544,
+            "transferred": 200,
+            "stolen": 0,
+            "fees": 21266,
+            "spawnOverhead": 241,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 5998,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 1689
+            }
+          ],
+          "energyIntegral": [
+            17325325,
+            20123202
+          ],
+          "meanEnergy": [
+            2888.517005668556,
+            3354.985328442814
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 1213,
+            "harvested": 10884,
+            "transferred": 120,
+            "stolen": 0,
+            "fees": 24816,
+            "spawnOverhead": 379,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 6596,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 872
+            },
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            20781192,
+            17759887
+          ],
+          "meanEnergy": [
+            3150.5748938750758,
+            2692.523802304427
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 1417,
+            "harvested": 11624,
+            "transferred": 120,
+            "stolen": 0,
+            "fees": 26373,
+            "spawnOverhead": 379,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 3604,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 1014
+            }
+          ],
+          "energyIntegral": [
+            10539877,
+            14905337
+          ],
+          "meanEnergy": [
+            2924.4941731409544,
+            4135.776082130966
+          ],
+          "metrics": {
+            "spawns": 8,
+            "kills": 0,
+            "moves": 1173,
+            "harvested": 9457,
+            "transferred": 220,
+            "stolen": 0,
+            "fees": 23889,
+            "spawnOverhead": 554,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 4635,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 870
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            16430806,
+            11878384
+          ],
+          "meanEnergy": [
+            3544.9419633225457,
+            2562.758144552319
+          ],
+          "metrics": {
+            "spawns": 8,
+            "kills": 0,
+            "moves": 1402,
+            "harvested": 9103,
+            "transferred": 220,
+            "stolen": 0,
+            "fees": 23579,
+            "spawnOverhead": 554,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        }
+      ],
+      "standings": [
+        {
+          "id": "empire",
+          "name": "Empire",
+          "played": 8,
+          "wins": 6,
+          "draws": 0,
+          "losses": 2,
+          "points": 18,
+          "energyDiff": 7881,
+          "meanEnergyDiff": -2047.7746006159564,
+          "activeDiff": 5,
+          "populationDiff": 5
+        },
+        {
+          "id": "champion-1",
+          "name": "Predator Longstride (S4-01) [Tuned]",
+          "played": 8,
+          "wins": 6,
+          "draws": 0,
+          "losses": 2,
+          "points": 18,
+          "energyDiff": -1814,
+          "meanEnergyDiff": 2797.328038330479,
+          "activeDiff": 2,
+          "populationDiff": -1
+        },
+        {
+          "id": "champion-2",
+          "name": "Shock Lancers (S4-07) [Tuned]",
+          "played": 8,
+          "wins": 4,
+          "draws": 0,
+          "losses": 4,
+          "points": 12,
+          "energyDiff": 2997,
+          "meanEnergyDiff": 7143.979781126612,
+          "activeDiff": 1,
+          "populationDiff": -16
+        },
+        {
+          "id": "champion-3",
+          "name": "Predator Vanguard (S4-02) [Tuned]",
+          "played": 8,
+          "wins": 2,
+          "draws": 0,
+          "losses": 6,
+          "points": 6,
+          "energyDiff": -3926,
+          "meanEnergyDiff": -1361.5658018398249,
+          "activeDiff": -4,
+          "populationDiff": 1
+        },
+        {
+          "id": "federation",
+          "name": "Federation",
+          "played": 8,
+          "wins": 2,
+          "draws": 0,
+          "losses": 6,
+          "points": 6,
+          "energyDiff": -5138,
+          "meanEnergyDiff": -6531.9674170013095,
+          "activeDiff": -4,
+          "populationDiff": 11
+        }
+      ]
+    },
+    "maze": {
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": 0.08,
+          "resourceMin": 100,
+          "resourceMax": 850,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "maze",
+          "sandFraction": 0.12
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 1,
+          "load": 1,
+          "store": 1,
+          "add": 1,
+          "sub": 1,
+          "mul": 1,
+          "div": 1,
+          "mod": 1,
+          "floor": 1,
+          "ceil": 1,
+          "abs": 1,
+          "sqrt": 2,
+          "sin": 2,
+          "cos": 2,
+          "atan2": 2,
+          "set-g": 1,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 1,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "maps": [
+        {
+          "seed": "terrain-benchmark-v1-0",
+          "attempt": 0,
+          "rock": 1709,
+          "sand": 233,
+          "foodTiles": 761,
+          "energy": 255668,
+          "queenPath": 193
+        }
+      ],
+      "matches": [
+        {
+          "a": "champion-1",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 7695,
+          "teams": [
+            {
+              "count": 10,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 2236
+            }
+          ],
+          "energyIntegral": [
+            37537240,
+            48817145
+          ],
+          "meanEnergy": [
+            4878.133853151397,
+            6344.008447043535
+          ],
+          "metrics": {
+            "spawns": 11,
+            "kills": 0,
+            "moves": 1690,
+            "harvested": 40739,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 53999,
+            "spawnOverhead": 504,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 7039,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 2,
+              "energy": 3537
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            47868294,
+            33605969
+          ],
+          "meanEnergy": [
+            6800.439551072595,
+            4774.253303025998
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 1368,
+            "harvested": 27918,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 40107,
+            "spawnOverhead": 274,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 6523,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 6,
+              "awake": 1,
+              "energy": 845
+            }
+          ],
+          "energyIntegral": [
+            35586949,
+            30647921
+          ],
+          "meanEnergy": [
+            5455.610761919363,
+            4698.439521692473
+          ],
+          "metrics": {
+            "spawns": 9,
+            "kills": 0,
+            "moves": 2129,
+            "harvested": 36138,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 51054,
+            "spawnOverhead": 239,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 7623,
+          "teams": [
+            {
+              "count": 8,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 6,
+              "awake": 2,
+              "energy": 788
+            }
+          ],
+          "energyIntegral": [
+            38210982,
+            38817763
+          ],
+          "meanEnergy": [
+            5012.591105863833,
+            5092.18982028073
+          ],
+          "metrics": {
+            "spawns": 12,
+            "kills": 0,
+            "moves": 2320,
+            "harvested": 42235,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 57140,
+            "spawnOverhead": 307,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 7056,
+          "teams": [
+            {
+              "count": 6,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 2,
+              "energy": 1205
+            }
+          ],
+          "energyIntegral": [
+            27980932,
+            37857654
+          ],
+          "meanEnergy": [
+            3965.5515873015875,
+            5365.313775510204
+          ],
+          "metrics": {
+            "spawns": 9,
+            "kills": 0,
+            "moves": 2343,
+            "harvested": 49217,
+            "transferred": 300,
+            "stolen": 0,
+            "fees": 63574,
+            "spawnOverhead": 438,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 6746,
+          "teams": [
+            {
+              "count": 7,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 12,
+              "awake": 3,
+              "energy": 6003
+            }
+          ],
+          "energyIntegral": [
+            29571337,
+            55573235
+          ],
+          "meanEnergy": [
+            4383.536466053958,
+            8237.953602134598
+          ],
+          "metrics": {
+            "spawns": 17,
+            "kills": 0,
+            "moves": 1972,
+            "harvested": 51633,
+            "transferred": 300,
+            "stolen": 0,
+            "fees": 60694,
+            "spawnOverhead": 836,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 9189,
+          "teams": [
+            {
+              "count": 6,
+              "awake": 1,
+              "energy": 3801
+            },
+            {
+              "count": 11,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            41927791,
+            50439248
+          ],
+          "meanEnergy": [
+            4562.824137555774,
+            5489.089998911742
+          ],
+          "metrics": {
+            "spawns": 15,
+            "kills": 0,
+            "moves": 2107,
+            "harvested": 58192,
+            "transferred": 600,
+            "stolen": 0,
+            "fees": 69022,
+            "spawnOverhead": 1129,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-1",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 5054,
+          "teams": [
+            {
+              "count": 10,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 8,
+              "awake": 1,
+              "energy": 1051
+            }
+          ],
+          "energyIntegral": [
+            32156211,
+            28488368
+          ],
+          "meanEnergy": [
+            6362.52690937871,
+            5636.796201028888
+          ],
+          "metrics": {
+            "spawns": 16,
+            "kills": 0,
+            "moves": 1586,
+            "harvested": 40719,
+            "transferred": 515,
+            "stolen": 0,
+            "fees": 54415,
+            "spawnOverhead": 1133,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 8077,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 2,
+              "energy": 1846
+            },
+            {
+              "count": 6,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            50685562,
+            35492220
+          ],
+          "meanEnergy": [
+            6275.295530518757,
+            4394.233007304692
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 2179,
+            "harvested": 37928,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 51937,
+            "spawnOverhead": 145,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 8322,
+          "teams": [
+            {
+              "count": 7,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 438
+            }
+          ],
+          "energyIntegral": [
+            39166236,
+            48228403
+          ],
+          "meanEnergy": [
+            4706.348954578227,
+            5795.2899543379
+          ],
+          "metrics": {
+            "spawns": 8,
+            "kills": 0,
+            "moves": 2067,
+            "harvested": 37220,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 52626,
+            "spawnOverhead": 156,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 14902,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 306
+            },
+            {
+              "count": 10,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            61221532,
+            64415778
+          ],
+          "meanEnergy": [
+            4108.276204536304,
+            4322.626358878003
+          ],
+          "metrics": {
+            "spawns": 11,
+            "kills": 0,
+            "moves": 2769,
+            "harvested": 64925,
+            "transferred": 300,
+            "stolen": 0,
+            "fees": 80133,
+            "spawnOverhead": 486,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 9557,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 2388
+            }
+          ],
+          "energyIntegral": [
+            28963553,
+            44985627
+          ],
+          "meanEnergy": [
+            3030.6113843256253,
+            4707.086638066339
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 1902,
+            "harvested": 38823,
+            "transferred": 400,
+            "stolen": 0,
+            "fees": 51737,
+            "spawnOverhead": 298,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 9240,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 1739
+            },
+            {
+              "count": 11,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            48051968,
+            47327986
+          ],
+          "meanEnergy": [
+            5200.429437229437,
+            5122.076406926407
+          ],
+          "metrics": {
+            "spawns": 12,
+            "kills": 0,
+            "moves": 1751,
+            "harvested": 55016,
+            "transferred": 525,
+            "stolen": 0,
+            "fees": 67961,
+            "spawnOverhead": 1076,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-2",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 6485,
+          "teams": [
+            {
+              "count": 7,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 2,
+              "energy": 3777
+            }
+          ],
+          "energyIntegral": [
+            30643177,
+            44190384
+          ],
+          "meanEnergy": [
+            4725.23932151118,
+            6814.245797995374
+          ],
+          "metrics": {
+            "spawns": 8,
+            "kills": 0,
+            "moves": 1160,
+            "harvested": 32561,
+            "transferred": 137,
+            "stolen": 0,
+            "fees": 44085,
+            "spawnOverhead": 699,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 8114,
+          "teams": [
+            {
+              "count": 8,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 645
+            }
+          ],
+          "energyIntegral": [
+            37370799,
+            38748346
+          ],
+          "meanEnergy": [
+            4605.7183879714075,
+            4775.492482129653
+          ],
+          "metrics": {
+            "spawns": 11,
+            "kills": 0,
+            "moves": 2910,
+            "harvested": 56565,
+            "transferred": 300,
+            "stolen": 0,
+            "fees": 71635,
+            "spawnOverhead": 285,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 6746,
+          "teams": [
+            {
+              "count": 7,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 6,
+              "awake": 2,
+              "energy": 399
+            }
+          ],
+          "energyIntegral": [
+            29437662,
+            38577261
+          ],
+          "meanEnergy": [
+            4363.721019863623,
+            5718.5385413578415
+          ],
+          "metrics": {
+            "spawns": 11,
+            "kills": 0,
+            "moves": 2584,
+            "harvested": 45475,
+            "transferred": 300,
+            "stolen": 0,
+            "fees": 60591,
+            "spawnOverhead": 385,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 7147,
+          "teams": [
+            {
+              "count": 8,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 9,
+              "awake": 3,
+              "energy": 3853
+            }
+          ],
+          "energyIntegral": [
+            35507610,
+            46682590
+          ],
+          "meanEnergy": [
+            4968.183853365048,
+            6531.7741709808315
+          ],
+          "metrics": {
+            "spawns": 15,
+            "kills": 0,
+            "moves": 2411,
+            "harvested": 58536,
+            "transferred": 511,
+            "stolen": 0,
+            "fees": 69612,
+            "spawnOverhead": 831,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "champion-3",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 5688,
+          "teams": [
+            {
+              "count": 6,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 6,
+              "awake": 3,
+              "energy": 3247
+            }
+          ],
+          "energyIntegral": [
+            26457398,
+            32703618
+          ],
+          "meanEnergy": [
+            4651.441279887483,
+            5749.581223628692
+          ],
+          "metrics": {
+            "spawns": 10,
+            "kills": 0,
+            "moves": 1632,
+            "harvested": 33370,
+            "transferred": 301,
+            "stolen": 0,
+            "fees": 45634,
+            "spawnOverhead": 489,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "federation",
+          "b": "empire",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 9197,
+          "teams": [
+            {
+              "count": 6,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 18,
+              "awake": 6,
+              "energy": 5673
+            }
+          ],
+          "energyIntegral": [
+            32190326,
+            63870666
+          ],
+          "meanEnergy": [
+            3500.089811895183,
+            6944.728280961183
+          ],
+          "metrics": {
+            "spawns": 22,
+            "kills": 0,
+            "moves": 3300,
+            "harvested": 93246,
+            "transferred": 949,
+            "stolen": 0,
+            "fees": 101478,
+            "spawnOverhead": 1875,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        },
+        {
+          "a": "empire",
+          "b": "federation",
+          "seed": "terrain-benchmark-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 7238,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 631
+            }
+          ],
+          "energyIntegral": [
+            32344245,
+            34361674
+          ],
+          "meanEnergy": [
+            4468.671594363083,
+            4747.399005250069
+          ],
+          "metrics": {
+            "spawns": 8,
+            "kills": 0,
+            "moves": 2272,
+            "harvested": 53623,
+            "transferred": 534,
+            "stolen": 0,
+            "fees": 68438,
+            "spawnOverhead": 554,
+            "buildAttempts": 0,
+            "builds": 0
+          }
+        }
+      ],
+      "standings": [
+        {
+          "id": "champion-2",
+          "name": "Shock Lancers (S4-07) [Tuned]",
+          "played": 8,
+          "wins": 8,
+          "draws": 0,
+          "losses": 0,
+          "points": 24,
+          "energyDiff": 16267,
+          "meanEnergyDiff": 10091.548971098713,
+          "activeDiff": 11,
+          "populationDiff": -37
+        },
+        {
+          "id": "champion-1",
+          "name": "Predator Longstride (S4-01) [Tuned]",
+          "played": 8,
+          "wins": 4,
+          "draws": 0,
+          "losses": 4,
+          "points": 12,
+          "energyDiff": 3820,
+          "meanEnergyDiff": -1852.6325091287172,
+          "activeDiff": 1,
+          "populationDiff": 5
+        },
+        {
+          "id": "champion-3",
+          "name": "Predator Vanguard (S4-02) [Tuned]",
+          "played": 8,
+          "wins": 3,
+          "draws": 0,
+          "losses": 5,
+          "points": 9,
+          "energyDiff": -3079,
+          "meanEnergyDiff": -3087.180424156125,
+          "activeDiff": -3,
+          "populationDiff": 11
+        },
+        {
+          "id": "federation",
+          "name": "Federation",
+          "played": 8,
+          "wins": 3,
+          "draws": 0,
+          "losses": 5,
+          "points": 9,
+          "energyDiff": -12288,
+          "meanEnergyDiff": -8267.734532786026,
+          "activeDiff": -9,
+          "populationDiff": -11
+        },
+        {
+          "id": "empire",
+          "name": "Empire",
+          "played": 8,
+          "wins": 2,
+          "draws": 0,
+          "losses": 6,
+          "points": 6,
+          "energyDiff": -4720,
+          "meanEnergyDiff": 3115.9984949721543,
+          "activeDiff": 0,
+          "populationDiff": 32
+        }
+      ]
+    }
+  }
+}

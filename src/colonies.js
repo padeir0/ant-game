@@ -68,7 +68,22 @@ loop:
      classes:[{file:'queen.ant',source:queen('raider',8000,530)},{file:'raider.ant',source:raider}]}
  ];
  const copy=x=>JSON.parse(JSON.stringify(x));
- function builtins(){return copy([...champions,challenger,empire]);}
+ function archivedBuiltins(){return copy([...champions,challenger,empire]);}
+ // The archived strategies use encoded tile observations. Migrate only their
+ // known source patterns, preserving each instruction count and all labels.
+ const dir='(?:top-left|top-right|bottom-left|bottom-right|top|bottom|left|right|here)';
+ function migrateSource(source){
+   return source.split('\n').map(line=>{
+     const code=line.split(';')[0];
+     if(new RegExp('^\\s*mod '+dir+', r6 -> r0\\s*$').test(code))return line.replace(new RegExp('mod ('+dir+'), r6 -> r0'),'mov $1-tags -> r0');
+     if(/^\s*set-g here, r7 -> r0\s*$/.test(code))return line.replace('set-g here, r7 -> r0','mov here-energy -> r0');
+     if(new RegExp('^\\s*set-g '+dir+', r2 -> r0\\s*$').test(code))return line.replace(new RegExp('set-g ('+dir+'), r2'),'set-g $1-energy, r2');
+     if(/^\s*mov (160|240|320) -> r2\s*$/.test(code))return line.replace(/mov (160|240|320) -> r2/,(_,n)=>'mov '+Number(n)/8+' -> r2');
+     if(/^\s*mark r0\s*$/.test(code))return line.replace('mark r0','mark r0, 240');
+     return line;
+   }).join('\n');
+ }
+ function builtins(){return archivedBuiltins().map(c=>({...c,classes:c.classes.map(f=>({...f,source:migrateSource(f.source)}))}));}
  function legacyBuiltins(){return copy(builtin);}
  function starter(name='worker'){
    return `.class ${name}
@@ -85,5 +100,5 @@ loop:
     goto loop if r7
 `;
  }
- return Object.freeze({builtins,legacyBuiltins,starter});
+ return Object.freeze({builtins,archivedBuiltins,legacyBuiltins,starter});
 });

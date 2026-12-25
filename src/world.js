@@ -23,7 +23,7 @@
   function createGrid(width,height){
     if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>10000)throw Error('Invalid grid dimensions');
     const n=width*height;
-    return {width,height,blocked:new Uint8Array(n),energy:new Float64Array(n),marks:new Float64Array(n).fill(C.EMPTY),occupied:new Int32Array(n).fill(-1),queens:[]};
+    return {width,height,blocked:new Uint8Array(n),energy:new Float64Array(n),marks:new Float64Array(n).fill(C.EMPTY),occupied:new Int32Array(n).fill(-1),markExpiry:new Float64Array(n),queens:[]};
   }
   const index=(w,x,y)=>x<0||y<0||x>=w.width||y>=w.height?-1:y*w.width+x;
   const coords=(w,i)=>[i%w.width,Math.floor(i/w.width)];
@@ -60,23 +60,52 @@
     if(positions.some(i=>d[i]<0||d[i]>resourceDistance||!neighbors(w,i).some(j=>!positions.includes(j))))return false;
     return distances(w,[positions[0]])[positions[1]]>=queenDistance;
   }
+  // Thick walls prevent diagonal corner-cutting from bypassing the DFS maze.
+  function carveMaze(w,random){
+    w.blocked.fill(1);
+    const pitch=5, width=3, nx=Math.max(1,Math.floor((w.width-1)/pitch)),ny=Math.max(1,Math.floor((w.height-1)/pitch));
+    const seen=new Uint8Array(nx*ny);
+    const carve=(a,b=a)=>{
+      const ax=1+(a%nx)*pitch, ay=1+Math.floor(a/nx)*pitch,
+        bx=1+(b%nx)*pitch,by=1+Math.floor(b/nx)*pitch;
+      for(let y=Math.min(ay,by);y<Math.max(ay,by)+width;y++)
+        for(let x=Math.min(ax,bx);x<Math.max(ax,bx)+width;x++)if(index(w,x,y)>=0)w.blocked[index(w,x,y)]=0;
+    };
+    const adjacent=i=>[i%nx>0?i-1:-1,i%nx<nx-1?i+1:-1,i>=nx?i-nx:-1,i+nx<nx*ny?i+nx:-1].filter(j=>j>=0);
+    const first=Math.floor(random()*seen.length),stack=[first];seen[first]=1;carve(first);
+    while(stack.length){
+      const a=stack[stack.length-1],choices=adjacent(a).filter(b=>!seen[b]);
+      if(!choices.length){stack.pop();continue;}
+      const b=choices[Math.floor(random()*choices.length)];seen[b]=1;carve(a,b);stack.push(b);
+    }
+  }
+  function addSand(w,fraction,random){
+    if(fraction===0)return;
+    const walls=[];
+    for(let i=0;i<w.blocked.length;i++)if(w.blocked[i]===1)walls.push(i);
+    // Exact approximate fraction, chosen independently of placement RNG.
+    for(let i=walls.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[walls[i],walls[j]]=[walls[j],walls[i]];}
+    for(let i=0;i<Math.min(walls.length,Math.max(walls.length?1:0,Math.round(walls.length*fraction)));i++)w.blocked[walls[i]]=2;
+  }
   function generate(config,seed){
-    const c=config.world;
+    const c=config.world, legacy=C.isLegacy(config);
     for(let attempt=0;attempt<c.retries;attempt++){
       const base=String(seed)+'|'+attempt;
       const terrain=perlin(C.hash(base+'|terrain')),resources=perlin(C.hash(base+'|resources'));
       const w=createGrid(c.width,c.height);
       let obstacles=0, deposits=0;
+      if(c.type==='maze')carveMaze(w,C.rng(C.hash(base+'|maze')));
       for(let y=0;y<w.height;y++)for(let x=0;x<w.width;x++){
         const i=index(w,x,y), n=terrain((x+0.37)/c.obstacleScale,(y+0.73)/c.obstacleScale);
-        if(n>c.obstacleThreshold){w.blocked[i]=1;obstacles++;continue;}
+        if(c.type==='maze'?w.blocked[i]:n>c.obstacleThreshold){w.blocked[i]=1;obstacles++;continue;}
         const e=resources((x+9.81)/c.resourceScale,(y+17.23)/c.resourceScale);
         if(e>c.resourceThreshold){
           const t=Math.max(0,Math.min(1,(e-c.resourceThreshold)/0.48));
           w.energy[i]=Math.round(c.resourceMin+(c.resourceMax-c.resourceMin)*t);deposits++;
         }
       }
-      if(!obstacles||!deposits)continue;
+      if((legacy||c.type==='rich-cave')&&!obstacles||!deposits)continue;
+      if(!legacy)addSand(w,c.sandFraction,C.rng(C.hash(base+'|sand')));
       const d=resourceDistances(w), random=C.rng(C.hash(base+'|placement'));
       const {groups}=components(w);
       const viable=groups.map(g=>g.filter(i=>d[i]>=0&&d[i]<=c.resourceDistance&&neighbors(w,i).length>0))
@@ -109,5 +138,11 @@
     const e=Math.min(w.energy[i],Math.floor((Number.MAX_SAFE_INTEGER-7)/8));
     return 8*e+kind;
   }
-  return Object.freeze({perlin,createGrid,index,coords,neighbors,distances,components,resourceDistances,validPlacements,generate,tileInfo});
+  function tileObservation(w,ants,team,x,y){
+    const i=index(w,x,y);if(i<0)return [0,C.CONSTANTS.OUTSIDE];
+    const ant=w.occupied[i]===-1?null:ants.get(w.occupied[i]);
+    const tags=w.blocked[i]===2?C.CONSTANTS.SAND:w.blocked[i]===1?C.CONSTANTS.ROCK:ant?(ant.team===team?C.CONSTANTS.FRIEND:C.CONSTANTS.ENEMY):C.CONSTANTS.GROUND;
+    return [w.energy[i],tags];
+  }
+  return Object.freeze({perlin,createGrid,index,coords,neighbors,distances,components,resourceDistances,validPlacements,generate,tileInfo,tileObservation,carveMaze});
 });

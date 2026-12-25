@@ -7,7 +7,7 @@
   const OP_NAMES = Object.freeze([
     'mov','load','store','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2',
     'set-g','set-l','set-ge','set-le','set-e','set-ne','goto','energy','position','sense','send','recv',
-    'mark','read','move','harvest','deposit','attack','spawn','rand'
+    'mark','read','move','harvest','deposit','attack','spawn','rand','build'
   ]);
   const DIR_NAMES = Object.freeze(['top-left','top','top-right','left','here','right','bottom-left','bottom','bottom-right']);
   const DX = Object.freeze([-1,0,1,-1,0,1,-1,0,1]);
@@ -15,7 +15,7 @@
   const DIR = Object.freeze(Object.assign(Object.create(null), Object.fromEntries(DIR_NAMES.map((n,i)=>[n,i])),
     {nw:0,n:1,ne:2,w:3,stay:4,e:5,sw:6,s:7,se:8}));
   const EMPTY = -2147483648;
-  const CONSTANTS = Object.freeze(Object.assign(Object.create(null), {EMPTY, GROUND:0, FRIEND:1, ENEMY:2, OBSTACLE:3, OUTSIDE:4, TILE_BASE:8}));
+  const CONSTANTS = Object.freeze(Object.assign(Object.create(null), {EMPTY, GROUND:0, FRIEND:1, ENEMY:2, OBSTACLE:3, ROCK:3, OUTSIDE:4, SAND:5, TILE_BASE:8}));
   const freeze = o => {
     if (o && typeof o === 'object' && !Object.isFrozen(o)) {
       for (const x of Object.values(o)) freeze(x);
@@ -23,22 +23,34 @@
     }
     return o;
   };
-  const DEFAULT = freeze({
+  const LEGACY = freeze({
     world: { width:64, height:64, obstacleScale:5.5, resourceScale:4, obstacleThreshold:0.18,
       resourceThreshold:-0.02, resourceMin:120, resourceMax:1400, resourceDistance:4, queenDistance:10, retries:24 },
     spawn: { alpha:1, memoryCoeff:0.03, codeCoeff:0.005 },
     transfer: { harvest:0.30, attack:0.65, deposit:0.70 },
     sensing: { radius:2, capacity:64, inboxCapacity:16 },
     limits: { maxCycles:6000, maxAnts:256, maxSize:20000, maxMemory:1024, maxInstructions:512, maxClasses:24 },
-    costs: Object.assign(Object.fromEntries(OP_NAMES.map(op=>[op,1])), {
+    costs: Object.assign(Object.fromEntries(OP_NAMES.filter(op=>op!=='build').map(op=>[op,1])), {
       sense:3, send:2, recv:1, mark:2, read:1, move:1, harvest:2, deposit:2, attack:3, spawn:36,
       sqrt:2,sin:2,cos:2,atan2:2
     })
   });
   // Stage 07: exact archived Federation benchmark profile.
-  const SPECIALIZATION=freeze({...DEFAULT,spawn:{alpha:1,memoryCoeff:0.3,codeCoeff:0.005}});
+  const SPECIALIZATION=freeze({...LEGACY,spawn:{alpha:1,memoryCoeff:0.3,codeCoeff:0.005}});
   // Frozen configuration of the archived 64×64 tournaments and optimizer.
-  const HISTORICAL=freeze({...DEFAULT,spawn:{alpha:1,memoryCoeff:0.6,codeCoeff:0.018}});
+  const HISTORICAL=freeze({...LEGACY,spawn:{alpha:1,memoryCoeff:0.6,codeCoeff:0.018}});
+  const MAP_TYPES=freeze({'rich-cave':{name:'Rich Cave',world:{obstacleThreshold:.18,resourceThreshold:-.02,resourceMin:120,resourceMax:1400,sandFraction:.18}},
+    desert:{name:'Desert',world:{obstacleThreshold:.43,resourceThreshold:.33,resourceMin:45,resourceMax:350,sandFraction:.65}},
+    maze:{name:'Maze',world:{obstacleThreshold:.18,resourceThreshold:.08,resourceMin:100,resourceMax:850,sandFraction:.12}}});
+  const DEFAULT=freeze({...LEGACY,world:{...LEGACY.world,type:'rich-cave',sandFraction:.18},
+    limits:{...LEGACY.limits,maxCycles:24000},costs:{...LEGACY.costs,build:100},
+    build:{minSize:2200},marking:{maxTtl:1200,costPerCycle:.04}});
+  const isLegacy=c=>!!c&&Object.keys(LEGACY).every(k=>Object.hasOwn(c,k))&&!Object.hasOwn(c,'build')&&!Object.hasOwn(c,'marking')&&!Object.hasOwn(c.world||{},'type')&&!Object.hasOwn(c.costs||{},'build');
+  function withMap(config,type){
+    if(!Object.hasOwn(MAP_TYPES,type))throw Error('Unknown map type '+type);
+    if(isLegacy(config))throw Error('Map presets require current rules');
+    return validate({...config,world:{...config.world,type,...MAP_TYPES[type].world}});
+  }
   function merge(base, input, path='config') {
     if (input === undefined) return structuredClone(base);
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error(path+' must be an object');
@@ -54,7 +66,10 @@
       throw Error(path+' must be '+(integer?'an integer':'a number')+' in ['+lo+', '+hi+']');
   }
   function validate(input={}) {
-    const c=merge(DEFAULT,input);
+    const legacy=isLegacy(input), type=input?.world&&Object.hasOwn(input.world,'type')?input.world.type:'rich-cave';
+    if(!legacy&&(typeof type!=='string'||!Object.hasOwn(MAP_TYPES,type)))throw Error('Unknown map type '+type);
+    const base=legacy?LEGACY:{...DEFAULT,world:{...DEFAULT.world,type,...MAP_TYPES[type].world}};
+    const c=merge(base,input);
     const w=c.world, l=c.limits, q=c.sensing;
     number(w.width,'world.width',8,96,true); number(w.height,'world.height',8,96,true);
     number(w.obstacleScale,'world.obstacleScale',0.25,100); number(w.resourceScale,'world.resourceScale',0.25,100);
@@ -71,7 +86,13 @@
     number(l.maxCycles,'limits.maxCycles',1,1000000,true); number(l.maxAnts,'limits.maxAnts',2,2048,true);
     number(l.maxSize,'limits.maxSize',1,10000000,true); number(l.maxMemory,'limits.maxMemory',0,8192,true);
     number(l.maxInstructions,'limits.maxInstructions',1,4096,true); number(l.maxClasses,'limits.maxClasses',1,64,true);
-    for (const op of OP_NAMES) number(c.costs[op],'costs.'+op,1,10000000,true);
+    for (const op of (legacy?OP_NAMES.filter(op=>op!=='build'):OP_NAMES)) number(c.costs[op],'costs.'+op,1,10000000,true);
+    if(!legacy){
+      number(w.sandFraction,'world.sandFraction',0,1);
+      number(c.build.minSize,'build.minSize',1,10000000,true);
+      number(c.marking.maxTtl,'marking.maxTtl',1,1000000,true);
+      number(c.marking.costPerCycle,'marking.costPerCycle',0.000001,1000);
+    }
     return freeze(c);
   }
   const spawnCost = (cls,c) => Math.ceil(c.costs.spawn + c.spawn.alpha*cls.size + c.spawn.memoryCoeff*cls.memory**2 + c.spawn.codeCoeff*cls.code.length**2);
@@ -86,5 +107,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,SPECIALIZATION,HISTORICAL,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,withMap,validate,spawnCost,hash,rng});
 });

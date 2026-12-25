@@ -6,7 +6,7 @@ A dependency-free, client-side programming game. Write tiny assembly programs fo
 
 Extract the archive and open **index.html** in a modern browser. No build step, server, account, network, or runtime installation is required. If you prefer static HTTP hosting, run `python3 -m http.server 8000` inside the project and open `http://localhost:8000`.
 
-The first three of five built-in colonies are the cost-recalibrated tuned pilot versions of Predator Longstride (S4-01), Shock Lancers (S4-07), and Predator Vanguard (S4-02). They descend from four guided generations, then an automatic 38-parameter optimization pilot. The pilot is budget-exhausted, not a verified local maximum. The fourth colony, **Federation**, has five classes (queen, worker, scout, defender, sub-queen). The fifth colony, **Empire**, uses private exploration memory, persistent reproduction and threat-responsive behavior. See [Empire strategy and results](tournament/empire/README.md). See [specialization report](tournament/specialization/README.md) for its strategy and 156 matches against the champions. See [final release report](FINAL-REPORT.md), [champion strategies](tournament/selection/champions.md), and [optimization report](tournament/optimization/README.md). All 96 original and new contestants are archived, with individual editable class files under `tournament/selection/contestants/`. Start the match, pause, step a global instruction cycle, adjust playback speed, or restart. Choose a world seed to reproduce a map. Green dots represent ground energy, gray squares are obstacles, colored dots are ants, and hollow dots are comatose ants.
+The first three of five built-in colonies are the cost-recalibrated tuned pilot versions of Predator Longstride (S4-01), Shock Lancers (S4-07), and Predator Vanguard (S4-02). They descend from four guided generations, then an automatic 38-parameter optimization pilot. The pilot is budget-exhausted, not a verified local maximum. The fourth colony, **Federation**, has five classes (queen, worker, scout, defender, sub-queen). The fifth colony, **Empire**, uses private exploration memory, persistent reproduction and threat-responsive behavior. See [Empire strategy and results](tournament/empire/README.md). See [specialization report](tournament/specialization/README.md) for its strategy and 156 matches against the champions. See [final release report](FINAL-REPORT.md), [champion strategies](tournament/selection/champions.md), and [optimization report](tournament/optimization/README.md). All 96 original and new contestants are archived, with individual editable class files under `tournament/selection/contestants/`. Start the match, pause, step a global instruction cycle, adjust playback speed, or restart. Choose a map preset and a world seed to reproduce the arena; restart to apply changes. Green dots represent ground energy, gray squares are immovable rock, ochre squares are movable sand, colored dots are ants, and hollow dots are comatose ants. Matches default to 24,000 cycles.
 
 ### Edit a colony
 
@@ -19,11 +19,11 @@ The editor can be hidden. Source changes never silently change programs in the r
 
 ### Configure
 
-**Settings** exposes the JSON configuration used for instruction fees, resizing, Perlin noise, starting placements, energy transfer factors, sensing/inbox limits, spawn costs, and match limits. Apply changes and restart. Defaults are centralized in `src/config.js`. The approved terrain is 64×64, with richer energy deposits (120–1400), obstacle threshold 0.18, faster energy-stealing attacks (0.65 × size), harvest limit 0.30 × size, and movement cost 1. Current spawn overhead coefficients are memory 0.03 and code 0.005 (stage 07 was 0.3 and 0.005; older tournaments used 0.6 and 0.018); alpha remains 1 and the spawn fee remains 36.
+**Settings** exposes the JSON configuration used for instruction fees, resizing, Perlin noise, starting placements, energy transfer factors, sensing/inbox limits, spawn costs, and match limits. Apply changes and restart. Defaults are centralized in `src/config.js`. The default Rich Cave terrain is 64×64, with richer energy deposits (120–1400), obstacle threshold 0.18, faster energy-stealing attacks (0.65 × size), harvest limit 0.30 × size, and movement cost 1. Current spawn overhead coefficients are memory 0.03 and code 0.005 (stage 07 was 0.3 and 0.005; older tournaments used 0.6 and 0.018); alpha remains 1 and the spawn fee remains 36.
 
 ## The VM
 
-Each ant has 8 writable registers (`r0`…`r7`), 9 read-only neighborhood registers, class-sized private numeric memory, a program counter, a sensing FIFO and an inbox FIFO. Registers and memory are JavaScript Numbers (binary64). There is no arbitrary JS evaluation or global shared state.
+Each ant has 8 writable registers (`r0`…`r7`), 18 read-only neighborhood registers (two per tile), class-sized private numeric memory, a program counter, a sensing FIFO and an inbox FIFO. Registers and memory are JavaScript Numbers (binary64). There is no arbitrary JS evaluation or global shared state.
 
 ```asm
 .class scout
@@ -63,9 +63,10 @@ A class file requires `.class`, `.size`, and `.memory`. A `.const` defines a num
 | `set-g/set-l/set-ge/set-le/set-e/set-ne rA, rB -> rD` | Write 0 or 1. |
 | `goto LABEL if rA` | Conditional branch. |
 | `energy -> rD`, `position -> rX, rY` | Beginning-of-cycle state. |
-| `sense -> rX, rY, rInfo` | Pop one local tile event; empty returns (-1, -1, 0). |
+| `sense -> rX, rY, rEnergy, rTags` | Pop one local tile event; empty returns (-1, -1, 0, OUTSIDE). |
 | `send dir, rV`, `recv -> rD` | Send/poll numeric messages. Empty inbox returns EMPTY. |
-| `mark rV`, `read -> rD` | Write/read one numeric ground mark. EMPTY clears a mark. |
+| `mark rV, TTL`, `read -> rD`, `read -> rD, rTTL` | Write/read an expiring numeric ground message; optional remaining lifetime. EMPTY clears a mark. |
+| `build FROM, TO` | Move a sand obstacle from one adjacent tile to another; both directions must be distinct and not HERE. |
 | `move dir` | Attempt a neighboring move; HERE is a paid no-op. |
 | `harvest` | Refill energy from the ground beneath the ant. |
 | `deposit dir, rV` | Transfer energy to the target tile or ant; HERE deposits on ground. |
@@ -75,16 +76,32 @@ A class file requires `.class`, `.size`, and `.memory`. A `.const` defines a num
 
 `rD` is writable r0–r7. Inputs such as `rA` can also be neighborhood registers. Nonfinite results and invalid integer addresses/energy quantities are runtime faults. Comparisons take exactly two source registers and one writable destination.
 
-Direction codes and neighborhood register names:
+Direction codes (append `-energy` or `-tags` for read-only observation registers):
 
 | 0 top-left | 1 top | 2 top-right |
 |---|---|---|
 | 3 left | 4 here | 5 right |
 | 6 bottom-left | 7 bottom | 8 bottom-right |
 
-Direction operands accept these names, aliases NW/N/NE/W/STAY/E/SW/S/SE, a literal/constant code, or a register. The codes are distinct from the observations held in the named read-only registers. Diagonal movement requires only an unoccupied, traversable destination. Attack, send, spawn and deposit may target all eight surrounding tiles; only deposit and move also accept the center.
+Direction operands accept these names, aliases NW/N/NE/W/STAY/E/SW/S/SE, a literal/constant code, or a register. The codes are distinct from observations in the suffixed read-only registers. Diagonal movement requires only an unoccupied, traversable destination. Attack, send, spawn and deposit may target all eight surrounding tiles; only deposit and move also accept the center.
 
-A tile observation is `8 * groundEnergy + kind`. Kind = 0 (empty ground), 1 (friend, including oneself), 2 (enemy), 3 (obstacle), 4 (outside). Use remainder by 8 for the kind, then subtract it and divide by 8 for energy. Built-in constants: `TILE_BASE`, `GROUND`, `FRIEND`, `ENEMY`, `OBSTACLE`, `OUTSIDE`, and `EMPTY` (-2147483648). Messages/marks can hold finite fractional numbers; EMPTY is reserved.
+Each tile exposes raw ground energy and a separate structural tag. For example, `mov top-energy -> r0` and `mov top-tags -> r1`. Tags: `GROUND=0`, `FRIEND=1` (including oneself), `ENEMY=2`, `ROCK=3` (also `OBSTACLE`), `OUTSIDE=4`, `SAND=5`. Outside energy is zero. A covered resource remains beneath sand and cannot be harvested until the tile is cleared. Sensing events are generated when a visible tile's energy or tag changes or it becomes visible. The sensing and message FIFOs remain independent.
+
+Ground messages (user-written tags) are separate from structural tags and remain local to the current tile. `mark rV, TTL` accepts a duration literal, named constant or register; TTL must be an integer from 1 to `marking.maxTtl` (default 1,200). A successful message is visible for exactly TTL subsequent cycles. The fee is `costs.mark + ceil(TTL * marking.costPerCycle)` (default 2 + ceil(0.04 × TTL)); replacing a mark renews its timer. `read -> rV, rTTL` returns the remaining lifetime, or zero and `EMPTY` when absent. Marking EMPTY clears it immediately at commit. Payloads may be finite fractional numbers; EMPTY (-2147483648) is reserved.
+
+### Map presets
+
+| Map | Obstacles | Energy deposits |
+|---|---|---|
+| Rich Cave | Perlin rock/sand, obstacle threshold 0.18; 18% of obstacles movable | Threshold −0.02, amounts 120–1,400 |
+| Desert | Sparse Perlin obstacles, threshold 0.43; 65% movable | Threshold 0.33, amounts 45–350 |
+| Maze | Seeded depth-first maze, 3-tile corridors and 2-tile walls; 12% movable | Threshold 0.08, amounts 100–850 |
+
+Set `world.type` to `rich-cave`, `desert` or `maze` in a partial configuration, or choose Map in the UI (switching presets resets only the preset-specific parameters). `world.sandFraction` controls the fraction of existing obstacles that are sand. The Maze ignores the Perlin obstacle threshold/scale but uses Perlin resources. All presets require connected, resource-proximate queens before spawning.
+
+### Movable terrain
+
+`build FROM, TO` moves one sand tile. The destination must be open and unoccupied at the beginning of that cycle; FROM and TO are distinct adjacent tiles. Default fee **100 energy** (the highest base opcode fee), minimum size **2,200**. Both are tunable as `costs.build` and `build.minSize`. Failed affordable attempts pay the entire fee. Rock is immovable. Terrain changes do not move or erase energy or ground messages. Builds resolve before other actions, in descending body size, then youngest-first, then lowest ID. Shared source or destination conflicts allow only the highest-ranked valid intent; no chaining newly placed sand or swapping into newly vacated sand locations in the same build phase. Ordinary movement still uses its original smaller-first priority against the post-build terrain.
 
 ## Economy and simulation
 
@@ -94,12 +111,13 @@ Every cycle:
 1. Produce observations from the committed world.
 2. Evaluate one instruction per active ant without modifying world state.
 3. Apply pending private VM writes and opcode fees.
-4. Resolve queued world intents by smaller size, then younger age, then stable entity ID. Targets are fixed tile coordinates, resolved against the working world.
-5. Publish the result. Newborn and revived ants first execute in the next cycle.
+4. Resolve valid build intents against the frozen terrain/occupation snapshot, by larger size, then younger age, then stable entity ID.
+5. Resolve other world intents by smaller size, then younger age, then stable entity ID. Targets are fixed tile coordinates, resolved against the working world.
+6. Advance the cycle, expire ground messages whose lifetime ended, and publish the result. Newborn and revived ants first execute in the next cycle.
 
 A comatose ant retains data and queues, but its instruction pointer resets to zero. Energy can revive it. A later attack on it when it is still at zero removes it. The only colony with active (positive-energy) ants wins at the end of the committed cycle, even if its opponent has living comatose ants. If neither colony is active, the match draws; if both remain active at the cycle limit, it draws. Same-cycle revival is counted before determining the result.
 
-Independent seeded Perlin fields produce terrain and resource amounts. The map generator computes traversable connected components and multi-source BFS resource distances using eight-neighbor movement. It validates queen positions before spawning, retries deterministically within the configured budget, or reports a map-generation error.
+Independent seeded Perlin fields produce cave/desert terrain and all resource amounts; seeded DFS carves connected maze corridors. The map generator computes traversable connected components and multi-source BFS resource distances using eight-neighbor movement. It validates queen positions before spawning, retries deterministically within the configured budget, or reports a map-generation error.
 
 ## Project layout
 
@@ -117,13 +135,13 @@ Independent seeded Perlin fields produce terrain and resource amounts. The map g
 
 ## Tournament results
 
-Each generation contained 16 distinct class-program strategies. Each pair played mirrored matches: 240 games per generation, 480 total. The historical 48×32 baseline had only draws; the 64×64 replay with the active-ant victory rule produced 110 decisive games. The two highest-ranked programs changed, and the former champion placed third. All earlier candidate programs and pairings were kept fixed for a controlled comparison. Replay the archived 64×64 profile exactly with `node tools/replay-tournament.js`. To select the historical tuned champions instead, explicitly run `node tools/embed-champions.js tournament/tuned/champions.json`. The original evolution runner remains available for creating fresh cohorts under the current rules (default output: tournament/new-evolution).
+Each generation contained 16 distinct class-program strategies. Each pair played mirrored matches: 240 games per generation, 480 total. The historical 48×32 baseline had only draws; the 64×64 replay with the active-ant victory rule produced 110 decisive games. The two highest-ranked programs changed, and the former champion placed third. All earlier candidate programs and pairings were kept fixed for a controlled comparison. Replay the archived 64×64 profile exactly with `node tools/replay-tournament.js`. To select the historical tuned champions instead, explicitly run `node tools/embed-champions.js tournament/tuned/champions.json`. The original evolution runner remains available for creating fresh cohorts under the explicitly archived stage-09 rules (default output: tournament/new-evolution).
 
 The later four guided cohorts (960 selection matches) retain the same rules, with explicit, individually authored mutation rationales and per-colony action logs. A separate 246-match benchmark compares their finalists against all 32 historical candidates and nine previous guided champions. See [reproduction instructions and archive](tournament/selection/README.md). Regenerate the first four built-ins with `node tools/embed-specialized.js`; regenerate Empire with `node tools/embed-empire.js`. The previous tuned release is immutable under `tournament/optimization/release`. Restore the original guided finalists with `node tools/embed-champions.js tournament/selection/champions.json`.
 
 ## Tests and limitations
 
-Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging, the approved tuning and active-ant victory rule, and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling. Tournament verification additionally checks both cohorts, the mirrored schedule, mutation lineage, exact selected defaults, and reproducibility of a recorded match. All 57 automated tests passed, including guided lineage, archival completeness, 960 selection match records, 246 benchmark match records, and replay checks, plus six optimizer tests, two release-snapshot tests and five specialization/GUI tests and eight Empire tests.
+Run `npm test` or `node --test tests/*.test.js` with a modern Node.js installation. Node is not needed to play. The core suite checks VM arithmetic, constants, bounds, map connectivity, phase ordering, contests, energy conservation, coma, combat, spawning, messaging, the approved tuning and active-ant victory rule, and deterministic built-in matches. The UI smoke harness executes the actual browser scripts with a simulated DOM and verifies event handling. Tournament verification additionally checks both cohorts, the mirrored schedule, mutation lineage, exact selected defaults, and reproducibility of a recorded match. The current suite passes 72 tests. The historical stage-08 suite had 57 passing tests, including guided lineage, archival completeness, 960 selection match records, 246 benchmark match records, and replay checks, plus six optimizer tests, two release-snapshot tests and five specialization/GUI tests and eight Empire tests.
 
 **A real-browser visual check is still pending:** this environment's Chromium launcher was present but its browser executable was missing. The DOM smoke test passed; it does not prove actual rendering or browser portability. Open index.html, verify the canvas, editor collapse, controls, and settings in your browser. The MVP intentionally has no server, online competition, complex debugger, or external library.
 
@@ -135,5 +153,12 @@ The guided champions now have a reproducible, resumable offline optimizer. It ex
 
 See [the five-colony tournament](tournament/round-robin/README.md) for
 160 mirrored games on eight shared maps, evaluated at both 6,000 and 24,000
-cycles. The prior game configuration and all colony programs are unchanged.
+cycles. The archived game configuration and colony programs remain unchanged and replayable under their historical rules.
 Separate horizon reports, raw match JSON and CSV tables are included.
+
+
+## Stage 10: updated terrain and observation rules
+
+The five playable colonies now use `DIR-energy`, `DIR-tags`, and expiring scout marks (240 cycles). Food thresholds previously expressed in multiples of eight are divided by eight; the exact encoded occupied-tile threshold edge is no longer present. Their sizes, memory budgets, instruction counts, and spawn costs are preserved. No new construction tactic or map-specific retuning has been added. The old sources and every earlier contestant/report are retained. The live programs are available in [current colony files](tournament/terrain/colonies/). Older user-written custom programs containing bare observation registers, three-output sense or one-operand mark must be edited; no silent migration of arbitrary programs is attempted.
+
+`Config.DEFAULT` uses the new rules; `Config.LEGACY`, `SPECIALIZATION`, and `HISTORICAL` retain the old instruction set, map generation, permanent marks and historical cycle limits for reproducible archival tests. The archived tools use those profiles explicitly. To benchmark the current game across all map types run `node tools/terrain-benchmark.js --maps=1` (60 mirrored games at 24,000 cycles maximum); use a larger map count for meaningful ranking. See [terrain report](tournament/terrain/README.md).

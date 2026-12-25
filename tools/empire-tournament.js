@@ -39,7 +39,7 @@ class Observed extends S.Observed{
   return ok;
  }
 }
-function run(a,b,seed,config=C.DEFAULT,history=P.create().origin.historyBuckets){
+function run(a,b,seed,config=C.LEGACY,history=P.create().origin.historyBuckets){
  const s=new Observed({colonies:[a,b],seed,config},history),energyIntegral=[0,0],samples=[S.snapshot(s)];
  while(!s.result){
   s.tick();const counts=s.colonies.map(c=>Object.fromEntries(Object.keys(c.classes).map(k=>[k,0]))),active=[0,0];
@@ -91,7 +91,7 @@ async function main(){
  if(!['pilot','benchmark','extended','ablation'].includes(phase)||workers<1||!Number.isSafeInteger(workers))throw Error('Usage: node tools/empire-tournament.js pilot|benchmark|extended|ablation [workers]');
  const challenger=phase==='ablation'?navigationAblation():P.create(),others=phase==='ablation'?opponents().filter(c=>c.id==='federation'):opponents(),maps=phase==='pilot'?1:phase==='benchmark'?4:2;
  // Extended diagnostic reuses the first two benchmark maps (not independent).
- const config=['extended','ablation'].includes(phase)?C.validate({limits:{maxCycles:24000}}):C.DEFAULT;
+ const config=['extended','ablation'].includes(phase)?C.validate({...C.LEGACY,limits:{...C.LEGACY.limits,maxCycles:24000}}):C.LEGACY;
  const matches=await execute([challenger,...others],schedule(challenger,others,maps,['extended','ablation'].includes(phase)?'benchmark':phase),workers,config,challenger.origin.historyBuckets);
  const report={phase,maps,config,previousConfig:C.SPECIALIZATION,challenger,opponents:others,matches,summary:summarize(challenger,matches)};
  fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,phase+'.json'),JSON.stringify(report,null,2)+'\n');

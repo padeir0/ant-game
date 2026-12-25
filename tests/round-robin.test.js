@@ -1,11 +1,11 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const C=require('../src/config.js'),B=require('../src/colonies.js'),R=require('../tools/round-robin.js'),T=require('../tools/tournament.js');
-const data=require('../tournament/round-robin/matches.json'),entrants=B.builtins(),lookup=Object.fromEntries(entrants.map(c=>[c.id,c]));
+const data=require('../tournament/round-robin/matches.json'),entrants=B.archivedBuiltins(),lookup=Object.fromEntries(entrants.map(c=>[c.id,c]));
 const plain=({classMetrics,birthRoutes,peaks,peakByClass,samples,memoryOps,...rest})=>rest;
 test('round robin uses every playable policy, all ten pairings, common maps and mirrored seats',()=>{
  assert.deepEqual(data.entrants,entrants);assert.equal(entrants.length,5);assert.equal(data.maps,8);
- assert.deepEqual(data.standardConfig,C.DEFAULT);assert.deepEqual(data.extendedConfig,C.validate({limits:{maxCycles:24000}}));
+ assert.deepEqual(data.standardConfig,C.LEGACY);assert.deepEqual(data.extendedConfig,C.validate({...C.LEGACY,limits:{...C.LEGACY.limits,maxCycles:24000}}));
  assert.deepEqual(data.schedule,R.schedule(entrants,data.maps));
  for(const key of ['standard','extended']){
   const matches=data[key],s=data.summary[key];assert.equal(matches.length,160);

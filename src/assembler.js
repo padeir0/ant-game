@@ -8,22 +8,25 @@
   class AssemblyError extends Error {
     constructor(file,line,message){super(file+':'+line+': '+message);this.name='AssemblyError';this.file=file;this.line=line;}
   }
-  const srcReg = (token) => {
+  const srcReg = (token,legacy) => {
     const t=token.toLowerCase(), m=/^r([0-7])$/.exec(t);
     if(m)return {type:'reg',index:Number(m[1])};
-    const i=C.DIR_NAMES.indexOf(t); return i<0?null:{type:'neighbor',index:i};
+    if(legacy){const i=C.DIR_NAMES.indexOf(t);return i<0?null:{type:'neighbor',index:i};}
+    const m2=/^(.+)-(energy|tags)$/.exec(t);
+    if(!m2)return null;
+    const i=C.DIR_NAMES.indexOf(m2[1]);return i<0?null:{type:m2[2]==='energy'?'neighborEnergy':'neighborTags',index:i};
   };
   const writable = token => /^r[0-7]$/i.test(token)?Number(token[1]):null;
   const split = s => s.trim().split(/\s*,\s*/).filter(x=>x.length);
   function compileClass(source,config=C.DEFAULT,file='class.ant'){
     if(typeof source!=='string') throw new AssemblyError(file,1,'Expected a source file');
     if(source.length>500000)throw new AssemblyError(file,1,'Source exceeds 500,000 characters');
-    const lines=source.split(/\r?\n/);
+    const lines=source.split(/\r?\n/), legacy=C.isLegacy(config), reg=t=>srcReg(t,legacy);
     const constants=Object.assign(Object.create(null),C.CONSTANTS), labels=Object.create(null);
     const meta=Object.create(null), pending=[];
     const fail=(ln,msg)=>{throw new AssemblyError(file,ln,msg);};
     function define(name,value,line){
-      if(!IDENT.test(name)||srcReg(name)||Object.hasOwn(constants,name)||Object.hasOwn(labels,name))fail(line,'Invalid or duplicate constant '+name);
+      if(!IDENT.test(name)||reg(name)||Object.hasOwn(constants,name)||Object.hasOwn(labels,name))fail(line,'Invalid or duplicate constant '+name);
       constants[name]=value;
     }
     function literal(s,line){
@@ -51,11 +54,11 @@
       }
       const label=line.match(/^([A-Za-z_][A-Za-z0-9_-]*):\s*(.*)$/);
       if(label){
-        if(Object.hasOwn(labels,label[1])||Object.hasOwn(constants,label[1])||srcReg(label[1]))fail(ln,'Invalid or duplicate label '+label[1]);
+        if(Object.hasOwn(labels,label[1])||Object.hasOwn(constants,label[1])||reg(label[1]))fail(ln,'Invalid or duplicate label '+label[1]);
         labels[label[1]]=pending.length;line=label[2].trim();if(!line)continue;
       }
       const m=line.match(/^(\S+)\s*(.*)$/), op=m[1].toLowerCase();
-      if(!C.OP_NAMES.includes(op))fail(ln,'Unknown instruction '+op);
+      if(!C.OP_NAMES.includes(op)||(legacy&&op==='build'))fail(ln,'Unknown instruction '+op);
       pending.push({op,rest:m[2].trim(),line:ln});
     }
     for(const field of ['class','size','memory'])if(!Object.hasOwn(meta,field))fail(1,'Missing .'+field+' declaration');
@@ -64,11 +67,11 @@
     if(!pending.length||pending.length>config.limits.maxInstructions)fail(1,'Program must have 1–'+config.limits.maxInstructions+' instructions');
     const binary=new Set(['add','sub','mul','div','mod','atan2','set-g','set-l','set-ge','set-le','set-e','set-ne']);
     const unary=new Set(['floor','ceil','abs','sqrt','sin','cos','rand']);
-    const outOnly={energy:1,position:2,sense:3,recv:1,read:1};
+    const outOnly={energy:1,position:2,sense:legacy?3:4,recv:1,read:1};
     const code=pending.map(({op,rest,line})=>{
-      function src(t){const r=srcReg(t);if(!r)fail(line,'Expected a source register, got '+t);return r;}
+      function src(t){const r=reg(t);if(!r)fail(line,'Expected a source register, got '+t);return r;}
       function dst(t){const r=writable(t);if(r===null)fail(line,'Expected a writable r0–r7 register, got '+t);return r;}
-      function value(t){const r=srcReg(t);if(r)return r;if(Object.hasOwn(constants,t))return{type:'imm',value:constants[t]};return{type:'imm',value:literal(t,line)};}
+      function value(t){const r=reg(t);if(r)return r;if(Object.hasOwn(constants,t))return{type:'imm',value:constants[t]};return{type:'imm',value:literal(t,line)};}
       function addr(t){const m=t.match(/^\[\s*([^\]]+)\s*\]$/);if(!m)fail(line,'Expected [register] memory address');return src(m[1].trim());}
       function direction(t){
         const lower=t.toLowerCase();
@@ -94,7 +97,7 @@
       let args;
       if(binary.has(op)){const [a,b]=arrow(2,1);args=[src(a[0]),src(a[1]),dst(b[0])];}
       else if(unary.has(op)){const [a,b]=arrow(1,1);args=[src(a[0]),dst(b[0])];}
-      else if(Object.hasOwn(outOnly,op)){const [,b]=arrow(0,outOnly[op]);args=b.map(dst);if(new Set(args).size!==args.length)fail(line,'Output registers must be distinct');}
+      else if(Object.hasOwn(outOnly,op)){const [,b]=arrow(0,op==='read'&&!legacy&&rest.includes(',')?2:outOnly[op]);args=b.map(dst);if(new Set(args).size!==args.length)fail(line,'Output registers must be distinct');}
       else if(op==='mov'){const [a,b]=arrow(1,1);args=[value(a[0]),dst(b[0])];}
       else if(op==='load'){const [a,b]=arrow(1,1);args=[addr(a[0]),dst(b[0])];}
       else if(op==='store'){const [a,b]=arrow(1,1);args=[src(a[0]),addr(b[0])];}
@@ -103,7 +106,8 @@
         if(!Object.hasOwn(labels,m[1])||labels[m[1]]>=pending.length)fail(line,'Unknown or empty label '+m[1]);args=[labels[m[1]],src(m[2])];
       }else if(op==='harvest')args=operands(0);
       else if(op==='move'||op==='attack')args=[direction(operands(1)[0])];
-      else if(op==='mark')args=[src(operands(1)[0])];
+      else if(op==='mark'){const a=operands(legacy?1:2);args=legacy?[src(a[0])]:[src(a[0]),value(a[1])];}
+      else if(op==='build'){const a=operands(2);args=[direction(a[0]),direction(a[1])];}
       else if(op==='send'||op==='deposit'){const a=operands(2);args=[direction(a[0]),src(a[1])];}
       else if(op==='spawn'){const a=operands(2);if(!IDENT.test(a[0]))fail(line,'Invalid class reference');args=[a[0],direction(a[1])];}
       else fail(line,'Unsupported instruction '+op);

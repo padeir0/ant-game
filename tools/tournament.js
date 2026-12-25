@@ -174,7 +174,7 @@ function main(){
  const opt=(key,def)=>args.find(x=>x.startsWith('--'+key+'='))?.split('=').slice(1).join('=')??def;
  const seed=opt('seed',SEED),maps=Number(opt('maps',1)),out=path.resolve(ROOT,opt('out','tournament/new-evolution'));
  if(!Number.isSafeInteger(maps)||maps<1||maps>8)throw Error('--maps must be 1–8');
- fs.mkdirSync(out,{recursive:true});const config=C.validate(), start=Date.now();
+ fs.mkdirSync(out,{recursive:true});const config=C.validate(C.LEGACY), start=Date.now();
  const progress=r=>(done,total)=>console.log('Generation '+r+': '+done+'/'+total+' games, '+Math.round((Date.now()-start)/1000)+'s elapsed');
  const first=tournament(initial(seed,config),{seed,round:1,maps,config,onProgress:progress(1)});
  fs.writeFileSync(path.join(out,'generation-1.json'),JSON.stringify(first,null,2)+'\n');

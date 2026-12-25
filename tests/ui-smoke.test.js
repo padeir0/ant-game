@@ -79,3 +79,14 @@ test('Empire is selectable with all five memory-enabled class files',()=>{
  assert.equal($('queen-class').children.length,5);
  $('step').click();assert.equal($('cycle').textContent,'1');
 });
+
+test('map presets can be selected, restarted and synchronized with settings',()=>{
+ const {$}=harness();
+ assert.match($('cycle-limit').textContent,/24,000/);
+ for(const [id,name] of [['desert','Desert'],['maze','Maze'],['rich-cave','Rich Cave']]){
+  $('map-type').value=id;$('map-type').dispatchEvent({type:'change'});
+  $('restart').click();assert.match($('map-info').textContent,new RegExp(name));assert.equal($('cycle').textContent,'0');
+  $('open-settings').click();assert.equal(JSON.parse($('config-json').value).world.type,id);
+  $('apply-settings').click();
+ }
+});

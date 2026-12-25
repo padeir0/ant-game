@@ -461,3 +461,15 @@ No visual realism, physics simulation, health system, separate food inventories,
 | D35 | Decrease memory coefficient to 0.03; add Empire, combining previous local policies with meaningful private memory. Preserve all previous profiles, programs and data. | User-authorized; exact coefficient, design and benchmark delegated |
 
 **Before implementation:** approve the proposed defaults, particularly the shared neighborhood/sensing tile encoding, direction codes, numeric validation and payload semantics, constant declaration syntax and additional math instructions, exact commit ordering and target binding, retention of data across coma, map-generation and placement parameters, and unresolved contract details. The victory rule and current numerical tuning were subsequently approved (D29–D30). No Git repository is required for reviewing this document.
+
+## Stage 10 — approved extensions (supersede earlier conflicting clauses)
+
+| ID | Decision |
+|---|---|
+| D36 | Three maps: Rich Cave (original resource-rich Perlin cave), Desert (sparse obstacles/resources), Maze (connected DFS corridors, medium energy). Keep deterministic seeded generation and queen placement constraints. |
+| D37 | Terrain types ground, rock, sand. `build FROM, TO` moves adjacent sand to a distinct initially empty adjacent tile. Fee default 100; body size minimum 2,200. Both configurable. Failed affordable attempts pay. Resolve valid builds larger-first, younger-first, ID ascending, before ordinary intents. No same-cycle chaining. Energy and marks remain attached to coordinates. |
+| D38 | Each of nine tiles has two read-only fields, `DIR-energy` and `DIR-tags`. Raw energy is separate from structural tags (ground, friend, enemy, rock, outside, sand). `sense -> rX, rY, rEnergy, rTags` has four outputs; empty is (-1,-1,0,OUTSIDE). |
+| D39 | Ant-written ground marks use `mark rV, TTL` with finite lifetime (1–1,200 cycles by default). Fee base + ceil(TTL × 0.04); lifetime and coefficient configurable. `read -> rD` or `read -> rD, rTTL`. Structural tags do not decay. |
+| D40 | Modern matches default to 24,000 cycles. Migrate all five playable policies to the new language without changing class size, memory, instruction count or spawn cost; retain archived source and match profiles to preserve reproducibility. |
+
+Exact numerical presets, ordering and semantics are documented in the repository README. The earlier specification above is the archived pre-terrain design.

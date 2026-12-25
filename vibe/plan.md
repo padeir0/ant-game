@@ -40,3 +40,7 @@ first with 148 points, Empire second with 144, 135 decisive of 160.
 No policy or game changes. See [round-robin reports](../tournament/round-robin/README.md).
 61 automated tests passed, including independent engine replays of all ten
 standard pairings and one extended match.
+
+## Map presets and terrain construction (stage 10)
+
+Implemented three seeded map presets, distinct raw energy/structural tag observations, movable sand with larger-first build arbitration and configurable cost/minimum size, duration-priced expiring ground marks, a 24,000-cycle default, and migration of all five playable programs. Preserved every archival source/config/report and replayed archive regression tests. Ran a 60-match mirrored exploratory benchmark (one map per preset). See [terrain report](../tournament/terrain/README.md). No new build-oriented colony tactics or map-specific tuning were attempted.

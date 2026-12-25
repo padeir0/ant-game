@@ -5,7 +5,7 @@
  'use strict';
  function createState(cls){
    return{registers:new Float64Array(8),memory:new Float64Array(cls.memory),ip:0,
-     inbox:[],sensing:[],visible:new Map(),neighbors:new Float64Array(9)};
+     inbox:[],sensing:[],visible:new Map(),neighbors:new Float64Array(9),neighborEnergy:new Float64Array(9),neighborTags:new Float64Array(9)};
  }
  const binary={
    add:(a,b)=>a+b,sub:(a,b)=>a-b,mul:(a,b)=>a*b,div:(a,b)=>a/b,mod:(a,b)=>a%b,atan2:Math.atan2,
@@ -15,10 +15,14 @@
  const unary={floor:Math.floor,ceil:Math.ceil,abs:Math.abs,sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos};
  function evaluate(ant,local,config,random){
    // Return a delta exclusively; don't mutate ant, queues, memory, or world.
-   const instr=ant.cls.code[ant.ip], {op,args,line}=instr, fee=config.costs[op];
+   const instr=ant.cls.code[ant.ip], {op,args,line}=instr, legacy=C.isLegacy(config);
+   const get=o=>o.type==='imm'?o.value:o.type==='reg'?ant.registers[o.index]:
+     o.type==='neighborEnergy'?local.neighborEnergy[o.index]:o.type==='neighborTags'?local.neighborTags[o.index]:local.neighbors[o.index];
+   const ttl=op==='mark'&&!legacy?get(args[1]):0;
+   const validTtl=legacy||op!=='mark'||(Number.isSafeInteger(ttl)&&ttl>=1&&ttl<=config.marking.maxTtl);
+   const fee=config.costs[op]+(op==='mark'&&!legacy&&validTtl?Math.ceil(ttl*config.marking.costPerCycle):0);
    if(ant.energy<fee)return {fee:ant.energy,affordable:false,ip:ant.ip,writes:[]};
    const next={fee,affordable:true,ip:(ant.ip+1)%ant.cls.code.length,writes:[]};
-   const get=o=>o.type==='imm'?o.value:o.type==='reg'?ant.registers[o.index]:local.neighbors[o.index];
    const write=(i,v)=>{if(!Number.isFinite(v))throw Error('Nonfinite numerical result');next.writes.push([i,v]);};
    const addr=o=>{const i=get(o);if(!Number.isSafeInteger(i)||i<0||i>=ant.memory.length)throw Error('Memory address out of bounds: '+i);return i;};
    const dir=o=>{const d=get(o);if(!Number.isInteger(d)||d<0||d>8)throw Error('Invalid direction '+d);return d;};
@@ -34,10 +38,10 @@
        case 'energy':write(args[0],ant.energy);break;
        case 'position':write(args[0],local.x);write(args[1],local.y);break;
        case 'sense':{
-         const e=ant.sensing[0]||[-1,-1,0];for(let i=0;i<3;i++)write(args[i],e[i]);next.popSense=ant.sensing.length>0;break;
+         const e=ant.sensing[0]||(legacy?[-1,-1,0]:[-1,-1,0,C.CONSTANTS.OUTSIDE]);for(let i=0;i<args.length;i++)write(args[i],e[i]);next.popSense=ant.sensing.length>0;break;
        }
        case 'recv':write(args[0],ant.inbox.length?ant.inbox[0]:C.EMPTY);next.popInbox=ant.inbox.length>0;break;
-       case 'read':write(args[0],local.mark);break;
+       case 'read':write(args[0],local.mark);if(args.length===2)write(args[1],local.markTtl);break;
        case 'rand':{
          const bound=get(args[0]);if(!Number.isSafeInteger(bound)||bound<=0)throw Error('rand bound must be a positive safe integer');
          write(args[1],Math.floor(random()*bound));break;
@@ -45,7 +49,10 @@
        case 'move':action(op,dir(args[0]));break;
        case 'attack':action(op,dir(args[0]));break;
        case 'harvest':action(op);break;
-       case 'mark':action(op,4,{value:get(args[0])});break;
+       case 'mark':
+         if(!validTtl)throw Error('Mark duration must be an integer in [1, '+config.marking.maxTtl+']');
+         action(op,4,{value:get(args[0]),...(legacy?{}:{ttl})});break;
+       case 'build':action(op,dir(args[0]),{toDir:dir(args[1]),toX:local.x+C.DX[dir(args[1])],toY:local.y+C.DY[dir(args[1])]});break;
        case 'send':{
          const value=get(args[1]);if(value===C.EMPTY)throw Error('EMPTY is reserved for the empty inbox');
          action(op,dir(args[0]),{value});break;

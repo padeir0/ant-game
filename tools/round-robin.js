@@ -15,7 +15,7 @@ function schedule(entrants,maps=8,seed=SEED){
  }
  return jobs;
 }
-function run(a,b,seed,shortConfig=C.DEFAULT,longConfig=C.validate({limits:{maxCycles:EXTENDED}})){
+function run(a,b,seed,shortConfig=C.LEGACY,longConfig=C.validate({...C.LEGACY,limits:{...C.LEGACY.limits,maxCycles:EXTENDED}})){
  const s=new S.Observed({colonies:[a,b],seed,config:longConfig});
  const energyIntegral=[0,0],samples=[S.snapshot(s)],memoryOps=[{loads:0,stores:0},{loads:0,stores:0}];
  let short=null;
@@ -84,7 +84,7 @@ async function execute(entrants,jobs,workers,shortConfig,longConfig,onProgress=(
 async function main(){
  const maps=Number(process.argv[2]||8),workers=Number(process.argv[3]||Math.min(8,os.availableParallelism()));
  if(!Number.isInteger(maps)||maps<1||maps>32||!Number.isInteger(workers)||workers<1||workers>64)throw Error('Usage: node tools/round-robin.js [maps 1–32] [workers 1–64]');
- const entrants=B.builtins(),shortConfig=C.validate(),longConfig=C.validate({limits:{maxCycles:EXTENDED}});
+ const entrants=B.archivedBuiltins(),shortConfig=C.validate(C.LEGACY),longConfig=C.validate({...C.LEGACY,limits:{...C.LEGACY.limits,maxCycles:EXTENDED}});
  if(shortConfig.limits.maxCycles!==STANDARD)throw Error('Unexpected standard cap');
  entrants.forEach(c=>A.compileColony(c,longConfig));
  const scheduleJobs=schedule(entrants,maps),results=await execute(entrants,scheduleJobs,workers,shortConfig,longConfig,(done,total)=>{

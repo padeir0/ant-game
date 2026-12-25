@@ -1,25 +1,25 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const C=require('../src/config.js'),A=require('../src/assembler.js'),V=require('../src/vm.js'),B=require('../src/colonies.js'),P=require('../tools/empire-colony.js'),E=require('../tools/empire-tournament.js'),T=require('../tools/tournament.js');
-const dir=path.join(__dirname,'../tournament/empire'),colony=require(dir+'/challenger.json'),classes=A.compileColony(colony,C.DEFAULT).classes;
+const dir=path.join(__dirname,'../tournament/empire'),colony=require(dir+'/challenger.json'),classes=A.compileColony(colony,C.LEGACY).classes;
 const reports=['pilot','benchmark','extended','ablation'].map(x=>require(dir+'/'+x+'.json'));
 test('Empire reduces only memory overhead and preserves both cost profiles',()=>{
- assert.equal(C.DEFAULT.spawn.memoryCoeff,.03);
- assert.deepEqual({...C.DEFAULT,spawn:{...C.DEFAULT.spawn,memoryCoeff:.3}},C.SPECIALIZATION);
- assert.deepEqual({...C.DEFAULT,spawn:C.HISTORICAL.spawn},C.HISTORICAL);
+ assert.equal(C.LEGACY.spawn.memoryCoeff,.03);
+ assert.deepEqual({...C.LEGACY,spawn:{...C.LEGACY.spawn,memoryCoeff:.3}},C.SPECIALIZATION);
+ assert.deepEqual({...C.LEGACY,spawn:C.HISTORICAL.spawn},C.HISTORICAL);
  for(const cls of Object.values(classes)){
   assert.ok(cls.memory>0);assert.ok(cls.code.some(x=>x.op==='load'));assert.ok(cls.code.some(x=>x.op==='store'));
-  assert.equal(C.spawnCost(cls,C.DEFAULT),Math.ceil(36+cls.size+.03*cls.memory**2+.005*cls.code.length**2));
-  assert.ok(C.spawnCost(cls,C.DEFAULT)<C.spawnCost(cls,C.SPECIALIZATION));
-  assert.ok(C.spawnCost(cls,C.DEFAULT)>=cls.size);
+  assert.equal(C.spawnCost(cls,C.LEGACY),Math.ceil(36+cls.size+.03*cls.memory**2+.005*cls.code.length**2));
+  assert.ok(C.spawnCost(cls,C.LEGACY)<C.spawnCost(cls,C.SPECIALIZATION));
+  assert.ok(C.spawnCost(cls,C.LEGACY)>=cls.size);
  }
- assert.equal(C.spawnCost({size:100,memory:32,code:Array(20)},C.DEFAULT),169);
+ assert.equal(C.spawnCost({size:100,memory:32,code:Array(20)},C.LEGACY),169);
 });
 test('exact playable sources, reproducible cost-dependent thresholds and all class files',()=>{
- assert.deepEqual(P.create(),colony);assert.deepEqual(B.builtins().at(-1),colony);assert.equal(B.builtins().length,5);
+ assert.deepEqual(P.create(),colony);assert.deepEqual(B.archivedBuiltins().at(-1),colony);assert.equal(B.archivedBuiltins().length,5);
  assert.deepEqual(Object.keys(classes),['queen','worker','scout','legionary','governor']);
  for(const f of colony.classes)assert.equal(fs.readFileSync(path.join(dir,'colony',f.file),'utf8'),f.source);
- for(const [k,cost] of Object.entries(colony.origin.costs))assert.equal(C.spawnCost(classes[k],C.DEFAULT),cost);
+ for(const [k,cost] of Object.entries(colony.origin.costs))assert.equal(C.spawnCost(classes[k],C.LEGACY),cost);
  const spawnNames=(cls)=>new Set(cls.code.filter(x=>x.op==='spawn').map(x=>x.args[0]));
  assert.deepEqual([...spawnNames(classes.queen)].sort(),['governor','legionary','scout','worker']);
  assert.deepEqual([...spawnNames(classes.governor)].sort(),['legionary','scout','worker']);
@@ -30,7 +30,7 @@ function state(cls){
 }
 const local={x:3,y:2,neighbors:Float64Array.from([0,0,0,0,1,0,0,0,0]),mark:C.EMPTY};
 function step(a){
- const d=V.evaluate(a,local,C.DEFAULT,()=>0);assert.equal(d.fault,undefined);assert.ok(d.affordable);
+ const d=V.evaluate(a,local,C.LEGACY,()=>0);assert.equal(d.fault,undefined);assert.ok(d.affordable);
  V.apply(a,d);a.energy-=d.fee;return d;
 }
 function untilAction(a){
@@ -67,7 +67,7 @@ test('mirrored holdout logs have actual active-ant outcomes, real memory operati
   const isAblated=r.phase==='ablation',c=isAblated?E.navigationAblation():colony;
   const others=isAblated?E.opponents().filter(x=>x.id==='federation'):E.opponents();
   assert.deepEqual(r.challenger,c);assert.deepEqual(r.opponents,others);assert.deepEqual(r.previousConfig,C.SPECIALIZATION);
-  assert.deepEqual(r.config,['extended','ablation'].includes(r.phase)?C.validate({limits:{maxCycles:24000}}):C.DEFAULT);
+  assert.deepEqual(r.config,['extended','ablation'].includes(r.phase)?C.validate({...C.LEGACY,limits:{...C.LEGACY.limits,maxCycles:24000}}):C.LEGACY);
   assert.deepEqual(r.matches.map(({a,b,seed})=>({a,b,seed})),E.schedule(c,others,r.maps,['extended','ablation'].includes(r.phase)?'benchmark':r.phase));
   assert.deepEqual(E.summarize(c,r.matches),r.summary);
   for(const m of r.matches){
@@ -87,9 +87,9 @@ test('instrumented match is identical to uninstrumented production-engine replay
  assert.deepEqual(T.runOne(colony,r.opponents[0],m.seed,r.config),plain);
 });
 test('navigation ablation retains memory allocations and identical code/spawn costs',()=>{
- const alt=A.compileColony(E.navigationAblation(),C.DEFAULT).classes;
+ const alt=A.compileColony(E.navigationAblation(),C.LEGACY).classes;
  for(const [k,c] of Object.entries(classes)){
-  assert.equal(c.size,alt[k].size);assert.equal(c.memory,alt[k].memory);assert.equal(c.code.length,alt[k].code.length);assert.equal(C.spawnCost(c,C.DEFAULT),C.spawnCost(alt[k],C.DEFAULT));
+  assert.equal(c.size,alt[k].size);assert.equal(c.memory,alt[k].memory);assert.equal(c.code.length,alt[k].code.length);assert.equal(C.spawnCost(c,C.LEGACY),C.spawnCost(alt[k],C.LEGACY));
   assert.notDeepEqual(c.code,alt[k].code);
  }
 });

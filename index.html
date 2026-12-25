@@ -27,6 +27,7 @@
       <label class="team-picker"><span><i class="dot team-a"></i> Colony A</span><select id="colony-a"></select></label>
       <span class="vs" aria-hidden="true">vs</span>
       <label class="team-picker"><span><i class="dot team-b"></i> Colony B</span><select id="colony-b"></select></label>
+      <label>Map<select id="map-type"><option value="rich-cave">Rich Cave</option><option value="desert">Desert</option><option value="maze">Maze</option></select></label>
       <label class="seed-label">World seed<input id="seed" value="ant-game" maxlength="100" autocomplete="off"></label>
     </div>
     <div class="match-actions">
@@ -49,7 +50,7 @@
         </div>
         <div class="cycle-stat">
           <div class="muted">Cycle</div><strong id="cycle">0</strong>
-          <div id="cycle-limit" class="muted">/ 6,000</div>
+          <div id="cycle-limit" class="muted">/ 24,000</div>
           <div class="meter cycle-meter"><i id="cycle-meter"></i></div>
         </div>
         <div class="score team-b-card">
@@ -64,7 +65,7 @@
         <div id="board-result" hidden class="board-result"></div>
       </div>
       <div class="board-footer">
-        <div class="legend"><span><i class="legend-block obstacle"></i>Obstacle</span><span><i class="legend-block resource"></i>Energy</span><span><i class="legend-block sleeping"></i>Comatose</span><label><input type="checkbox" id="marks"> Marks</label></div>
+        <div class="legend"><span><i class="legend-block obstacle"></i>Rock</span><span><i class="legend-block sand"></i>Sand</span><span><i class="legend-block resource"></i>Energy</span><span><i class="legend-block sleeping"></i>Comatose</span><label><input type="checkbox" id="marks"> Marks</label></div>
         <span id="map-info" class="muted"></span>
       </div>
       <div class="match-summary" aria-label="Match statistics">
@@ -72,6 +73,7 @@
         <div><span>Eliminated</span><strong id="stat-kills">0</strong></div>
         <div><span>Harvested</span><strong id="stat-harvested">0</strong></div>
         <div><span>Stolen energy</span><strong id="stat-stolen">0</strong></div>
+        <div><span>Sand moved</span><strong id="stat-builds">0</strong></div>
       </div>
       <details class="diagnostics"><summary>Runtime diagnostics <span id="fault-count">0</span></summary><pre id="runtime-log">No runtime faults.</pre></details>
     </section>
@@ -116,12 +118,13 @@ start:
     mov 1 -> r7
     harvest
     goto start if r7</pre>
- <p>Each ant has eight writable registers (<code>r0–r7</code>), a private numeric memory array, and nine read-only tile registers. Numbers use JavaScript floating-point arithmetic. Each active ant attempts one instruction per cycle.</p>
+ <p>Each ant has eight writable registers (<code>r0–r7</code>), a private numeric memory array, and eighteen read-only tile registers. Numbers use JavaScript floating-point arithmetic. Each active ant attempts one instruction per cycle.</p>
  <h3>Directions</h3>
  <div class="direction-grid"><span>0 · top-left</span><span>1 · top</span><span>2 · top-right</span><span>3 · left</span><span>4 · here</span><span>5 · right</span><span>6 · bottom-left</span><span>7 · bottom</span><span>8 · bottom-right</span></div>
- <p>Direction names, numeric codes, named constants, and registers may be used for direction operands. Each tile register contains <code>8 × energy + kind</code>. Kind: 0 ground, 1 friendly, 2 hostile, 3 obstacle, 4 outside. Use <code>mod</code> by 8 to read kind; subtract kind and divide by 8 to read energy.</p>
+ <p>Direction names, numeric codes, named constants, and registers may be used for direction operands. Each direction has two read-only registers, e.g. <code>top-energy</code> and <code>top-tags</code>. Energy is the raw tile resource. Tags: <code>GROUND</code> (0), <code>FRIEND</code> (1), <code>ENEMY</code> (2), <code>ROCK</code> (3), <code>OUTSIDE</code> (4), <code>SAND</code> (5).</p>
  <h3>Instruction syntax</h3><div id="opcode-reference"></div>
- <h3>Communication and sensing</h3><p><code>sense</code> pops a local observation (x, y, info); an empty queue returns (-1, -1, 0). <code>recv</code> and <code>read</code> return <code>EMPTY</code> if no value is present. <code>mark</code> writes to the current tile, and marking EMPTY clears it. A send or deposit to a neighboring ant is resolved at commit, after all instructions are evaluated.</p>
+ <h3>Communication and sensing</h3><p><code>sense</code> pops (x, y, energy, tags); an empty queue returns (-1, -1, 0, OUTSIDE). <code>recv</code> and <code>read</code> return <code>EMPTY</code> if no value is present. <code>mark rV, TTL</code> writes a message under the ant for TTL cycles, with increasing energy cost. <code>read -> rV, rT</code> also returns remaining lifetime. Marking EMPTY clears it. A send or deposit to a neighboring ant is resolved at commit, after all instructions are evaluated.</p>
+ <h3>Terrain construction</h3><p><code>build FROM, TO</code> moves sand between two distinct adjacent tiles. Rock cannot move. Destination must be unoccupied walkable terrain. Larger ants win conflicts, then younger ants; every attempt costs energy. Minimum body size and fee are configurable.</p>
  <h3>Spawning</h3><p>Energy cost = base + α·size + k<sub>m</sub>·memory² + k<sub>n</sub>·instructions². Labels, comments, and constant definitions do not count as instructions. A queen is a large ant, not a separate entity. All costs are configurable in Settings.</p>
  <h3>Victory</h3><p>A colony loses when it has no active ants at the end of a committed cycle. If both colonies become inactive or the cycle limit is reached with both active, the game is a draw.</p>
  </div>

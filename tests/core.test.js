@@ -4,9 +4,9 @@ const C=require('../src/config.js'),A=require('../src/assembler.js'),W=require('
 const code=(name,size,memory,body)=>({file:name+'.ant',source:'.class '+name+'\n.size '+size+'\n.memory '+memory+'\n'+body});
 const colony=(name,classes,queen='queen')=>({name,queen,classes});
 const cl=(name,size,body,memory=0)=>colony(name,[code('queen',size,memory,body)]);
-const config=(over={})=>C.validate(over);
+const config=(over={})=>C.validate(Object.fromEntries(Object.entries(C.LEGACY).map(([k,v])=>[k,{...v,...over[k]}])));
 function fixture(a,b,extra={}){
- const w=W.createGrid(8,8),s=new Simulation({colonies:[a,b],config:extra,seed:'fixture',world:w,spawnQueens:false});
+ const w=W.createGrid(8,8),s=new Simulation({colonies:[a,b],config:config(extra),seed:'fixture',world:w,spawnQueens:false});
  return {s,w,at:(x,y)=>W.index(w,x,y),add:(team,x,y,birth=0,name='queen')=>s.addAnt(team,name,W.index(w,x,y),birth)};
 }
 const total=s=>s.world.energy.reduce((a,b)=>a+b,0)+[...s.ants.values()].reduce((a,b)=>a+b.energy,0);
@@ -47,9 +47,9 @@ finish: sqrt r1 -> r0`,1),cl('B',100,'move here'));
  f.s.advance(2);assert.equal(a.registers[2],.5);assert.equal(a.registers[0],Math.sqrt(2));assert.ok(b.energy<100);
 });
 test('VM evaluation does not mutate registers, memory, queues, or energy',()=>{
- const cls=A.compileClass(code('a',100,1,'sense -> r0, r1, r2').source);
+ const cls=A.compileClass(code('a',100,1,'sense -> r0, r1, r2').source,C.LEGACY);
  const a={cls,energy:100,...V.createState(cls)};a.sensing.push([3,4,12]);
- const delta=V.evaluate(a,{x:0,y:0,neighbors:a.neighbors,mark:C.EMPTY},C.DEFAULT,()=>0);
+ const delta=V.evaluate(a,{x:0,y:0,neighbors:a.neighbors,mark:C.EMPTY},C.LEGACY,()=>0);
  assert.deepEqual([...a.registers],Array(8).fill(0));assert.equal(a.sensing.length,1);assert.equal(a.energy,100);
  V.apply(a,delta);assert.deepEqual([...a.registers].slice(0,3),[3,4,12]);assert.equal(a.sensing.length,0);
 });
