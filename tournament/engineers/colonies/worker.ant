@@ -1,0 +1,245 @@
+.class worker
+.size 1150
+.memory 20
+; Local worker: optional guarded combat, exploit ground energy, then forage.
+    mov 1 -> r7
+    mov TILE_BASE -> r6
+    mov ENEMY -> r5
+    mov 0 -> r4
+    mov 989 -> r3
+    mov 20 -> r2
+loop:
+    harvest
+    harvest
+    harvest
+    mov top-tags -> r0
+    set-e r0, r5 -> r0
+    goto hit0 if r0
+    mov top-right-tags -> r0
+    set-e r0, r5 -> r0
+    goto hit1 if r0
+; Priority aid: eat first, then process a local signed-coordinate request before generic donations.
+    recv -> r0
+    mov 16384 -> r1
+    set-l r0, r1 -> r1
+    goto priorityDone if r1
+    mov 49152 -> r1
+    set-ge r0, r1 -> r1
+    goto priorityDone if r1
+    floor r0 -> r1
+    set-ne r0, r1 -> r1
+    goto priorityDone if r1
+    mov 16384 -> r1
+    mod r0, r1 -> r6
+    energy -> r0
+    mov 680 -> r1
+    set-l r0, r1 -> r0
+    goto priorityDone if r0
+    position -> r0, r1
+    mov 128 -> r5
+    mul r1, r5 -> r1
+    add r0, r1 -> r1
+    sub r6, r1 -> r6
+    mov ENEMY -> r5
+    mov -129 -> r1
+    set-e r6, r1 -> r0
+    goto priority_top-left if r0
+    mov -128 -> r1
+    set-e r6, r1 -> r0
+    goto priority_top if r0
+    mov -127 -> r1
+    set-e r6, r1 -> r0
+    goto priority_top-right if r0
+    mov 1 -> r1
+    set-e r6, r1 -> r0
+    goto priority_right if r0
+    mov 129 -> r1
+    set-e r6, r1 -> r0
+    goto priority_bottom-right if r0
+    mov 128 -> r1
+    set-e r6, r1 -> r0
+    goto priority_bottom if r0
+    mov 127 -> r1
+    set-e r6, r1 -> r0
+    goto priority_bottom-left if r0
+    mov -1 -> r1
+    set-e r6, r1 -> r0
+    goto priority_left if r0
+    goto priorityDone if r7
+priority_top-left:
+    set-ne top-left-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit top-left, r1
+    goto loop if r7
+priority_top:
+    set-ne top-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit top, r1
+    goto loop if r7
+priority_top-right:
+    set-ne top-right-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit top-right, r1
+    goto loop if r7
+priority_right:
+    set-ne right-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit right, r1
+    goto loop if r7
+priority_bottom-right:
+    set-ne bottom-right-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit bottom-right, r1
+    goto loop if r7
+priority_bottom:
+    set-ne bottom-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit bottom, r1
+    goto loop if r7
+priority_bottom-left:
+    set-ne bottom-left-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit bottom-left, r1
+    goto loop if r7
+priority_left:
+    set-ne left-tags, r7 -> r0
+    goto priorityDone if r0
+    mov 350 -> r1
+    deposit left, r1
+    goto loop if r7
+priorityDone:
+    energy -> r1
+    set-l r1, r3 -> r0
+    goto feedDone if r0
+    mov top-tags -> r0
+    set-ne r0, r7 -> r0
+    goto feedNext0 if r0
+    mov 120 -> r1
+    deposit top, r1
+    goto feedDone if r7
+feedNext0:
+    mov top-right-tags -> r0
+    set-ne r0, r7 -> r0
+    goto feedNext1 if r0
+    mov 120 -> r1
+    deposit top-right, r1
+    goto feedDone if r7
+feedNext1:
+feedDone:
+    energy -> r1
+    set-ge r1, r3 -> r0
+    goto seek if r0
+    mov here-energy -> r0
+    goto loop if r0
+seek:
+    set-g top-energy, r2 -> r0
+    goto food0 if r0
+next0:
+    set-g top-right-energy, r2 -> r0
+    goto food1 if r0
+next1:
+    set-g right-energy, r2 -> r0
+    goto food2 if r0
+next2:
+    set-g bottom-right-energy, r2 -> r0
+    goto food3 if r0
+next3:
+; Private origin history and persistent bearing.
+    position -> r0, r1
+    mov 128 -> r2
+    mul r1, r2 -> r1
+    add r0, r1 -> r1
+    add r1, r7 -> r1
+    mov 19 -> r2
+    mod r1, r2 -> r0
+    load [r0] -> r3
+    store r1 -> [r0]
+    set-e r3, r1 -> r3
+    goto navRandom if r3
+; Only unvisited origins consult a mark; bypass stale marks on revisit.
+    read -> r1
+    mov 100 -> r0
+    set-l r1, r0 -> r0
+    goto navRemember if r0
+    mov 100 -> r0
+    sub r1, r0 -> r1
+    mov 8 -> r0
+    set-g r1, r0 -> r0
+    goto navRemember if r0
+    floor r1 -> r1
+    mov 4 -> r0
+    set-e r1, r0 -> r0
+    goto navRemember if r0
+    mov 3 -> r0
+    rand r0 -> r0
+    goto navRemember if r0
+    goto navSave if r7
+navRemember:
+    mov 19 -> r0
+    load [r0] -> r1
+    goto navDecode if r1
+navRandom:
+    mov 8 -> r1
+    rand r1 -> r1
+    mov 4 -> r2
+    set-ge r1, r2 -> r2
+    add r1, r2 -> r1
+navSave:
+    add r1, r7 -> r1
+    mov 19 -> r0
+    store r1 -> [r0]
+navDecode:
+    sub r1, r7 -> r1
+    mov 20 -> r2
+    mov 989 -> r3
+    move r1
+    harvest
+    mov here-energy -> r0
+    goto loop if r0
+    move r1
+    harvest
+    mov here-energy -> r0
+    goto loop if r0
+    move r1
+    harvest
+    mov here-energy -> r0
+    goto loop if r0
+    move r1
+    goto loop if r7
+food0:
+    mov top-tags -> r0
+    set-ne r0, r4 -> r0
+    goto next0 if r0
+    move top
+    goto loop if r7
+food1:
+    mov top-right-tags -> r0
+    set-ne r0, r4 -> r0
+    goto next1 if r0
+    move top-right
+    goto loop if r7
+food2:
+    mov right-tags -> r0
+    set-ne r0, r4 -> r0
+    goto next2 if r0
+    move right
+    goto loop if r7
+food3:
+    mov bottom-right-tags -> r0
+    set-ne r0, r4 -> r0
+    goto next3 if r0
+    move bottom-right
+    goto loop if r7
+hit0:
+    attack top
+    goto loop if r7
+hit1:
+    attack top-right
+    goto loop if r7

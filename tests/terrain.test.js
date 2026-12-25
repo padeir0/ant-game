@@ -99,7 +99,7 @@ test('build commits before ordinary movement, with no chaining or new sand as a 
  g.s.tick();assert.equal(g.w.blocked[g.at(3,2)],2);assert.equal(g.w.blocked[g.at(4,1)],0);assert.equal(g.s.metrics.builds,1);
 });
 test('all playable classes migrate to modern syntax without changing instruction counts or spawn costs',()=>{
- for(const [i,c] of B.builtins().entries()){
+ for(const [i,c] of B.terrainBuiltins().entries()){
   const modern=A.compileColony(c),old=A.compileColony(B.archivedBuiltins()[i],C.LEGACY);
   for(const [name,cls] of Object.entries(modern.classes)){
    assert.equal(cls.code.length,old.classes[name].code.length);
@@ -110,7 +110,7 @@ test('all playable classes migrate to modern syntax without changing instruction
  assert.equal(C.DEFAULT.costs.build,Math.max(...Object.values(C.DEFAULT.costs)));
 });
 test('terrain benchmark covers all ten pairings per map, preserves exact sources and replays actual results',()=>{
- const T=require('../tools/tournament'),archive=require('../tournament/terrain/benchmark.json'),entrants=B.builtins(),lookup=Object.fromEntries(entrants.map(x=>[x.id,x]));
+ const T=require('../tools/tournament'),archive=require('../tournament/terrain/benchmark.json'),entrants=B.terrainBuiltins(),lookup=Object.fromEntries(entrants.map(x=>[x.id,x]));
  assert.deepEqual(archive.entrants,entrants);assert.equal(archive.mapsPerType,1);
  for(const [type,r] of Object.entries(archive.arenas)){
   assert.deepEqual(r.config,C.validate({world:{type}}));assert.equal(r.matches.length,20);

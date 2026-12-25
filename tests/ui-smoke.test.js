@@ -66,14 +66,14 @@ test('standalone scripts load in a browser-like context and wire match, editor, 
  assert.match($('map-info').textContent,/different/);assert.equal($('cycle').textContent,'1');
 });
 test('Federation is selectable and exposes all five class files',()=>{
- const {$}=harness();assert.equal($('colony-a').children.length,5);
+ const {$}=harness();assert.equal($('colony-a').children.length,6);
  $('colony-a').value='federation';$('colony-a').dispatchEvent({type:'change'});
  $('restart').click();assert.equal($('cycle').textContent,'0');assert.match($('compile-message').textContent,/valid/);
  assert.equal($('queen-class').children.length,5);
 });
 
 test('Empire is selectable with all five memory-enabled class files',()=>{
- const {$}=harness();assert.equal($('colony-a').children.length,5);
+ const {$}=harness();assert.equal($('colony-a').children.length,6);
  $('colony-a').value='empire';$('colony-a').dispatchEvent({type:'change'});
  $('restart').click();assert.equal($('cycle').textContent,'0');assert.match($('compile-message').textContent,/valid/);
  assert.equal($('queen-class').children.length,5);
@@ -89,4 +89,13 @@ test('map presets can be selected, restarted and synchronized with settings',()=
   $('open-settings').click();assert.equal(JSON.parse($('config-json').value).world.type,id);
   $('apply-settings').click();
  }
+});
+
+test('Engineers is selectable with its six editable class files including Builder',()=>{
+ const {$}=harness();assert.equal($('colony-a').children.length,6);
+ $('colony-a').value='engineers';$('colony-a').dispatchEvent({type:'change'});
+ $('restart').click();assert.match($('compile-message').textContent,/valid/);
+ assert.equal($('queen-class').children.length,6);
+ assert.ok($('queen-class').children.some(x=>x.value==='builder'));
+ $('step').click();assert.equal($('cycle').textContent,'1');
 });

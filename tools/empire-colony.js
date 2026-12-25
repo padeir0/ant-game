@@ -107,5 +107,5 @@ function create(config=C.LEGACY){
  const c={id:'empire',name:'Empire',description:'Memory-enabled colony: adaptive queens/governors, persistent exploration, scout food marks, worker donations and legionary pursuit.',queen:'queen',classes,origin:{type:'memory-aware',costs,profile:config.spawn,historyBuckets:{queen:13,governor:13,worker:19,scout:31,legionary:13}}};
  A.compileColony(c,config);return c;
 }
-module.exports={create};
+module.exports={create,brood};
 if(require.main===module){const c=create();console.table(Object.values(A.compileColony(c,C.LEGACY).classes).map(x=>({class:x.name,size:x.size,memory:x.memory,instructions:x.code.length,cost:C.spawnCost(x,C.LEGACY)})));}

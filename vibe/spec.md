@@ -473,3 +473,13 @@ No visual realism, physics simulation, health system, separate food inventories,
 | D40 | Modern matches default to 24,000 cycles. Migrate all five playable policies to the new language without changing class size, memory, instruction count or spawn cost; retain archived source and match profiles to preserve reproducibility. |
 
 Exact numerical presets, ordering and semantics are documented in the repository README. The earlier specification above is the archived pre-terrain design.
+
+## Stage 11 — sixth playable colony
+
+| ID | Decision | Status |
+|---|---|---|
+| D41 | Add Engineers, an Empire-inspired sixth colony, with a Builder that opens paths and creates walls. | User-authorized |
+| D42 | Workers prioritize energy transfers to builders and queens (including reproductive governors). | User-authorized |
+| D43 | Implement using existing local observations, messages, energy and build instruction; no changes to the world/VM/fees or previous policies. Choose adaptive reproduction and bounded private memory policy details locally. | Delegated implementation |
+
+The precise heuristic and message format are documented in tournament/engineers/README.md. No claim of optimal strategy, global communication, path connectivity after construction, or guaranteed donor delivery is intended.

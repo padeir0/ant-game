@@ -6,7 +6,7 @@ const C=require('../src/config'),B=require('../src/colonies'),W=require('../src/
 const args=process.argv.slice(2),opt=(k,d)=>args.find(x=>x.startsWith('--'+k+'='))?.slice(k.length+3)??d;
 const count=Number(opt('maps',1)),prefix=opt('seed','terrain-benchmark-v1'),out=path.resolve(opt('out','tournament/terrain/benchmark.json'));
 if(!Number.isSafeInteger(count)||count<1||count>32)throw Error('--maps must be 1–32');
-const entrants=B.builtins(),result={mapsPerType:count,seedPrefix:prefix,entrants,arenas:{}};
+const entrants=B.terrainBuiltins(),result={mapsPerType:count,seedPrefix:prefix,entrants,arenas:{}};
 for(const type of Object.keys(C.MAP_TYPES)){
  const config=C.validate({world:{type}}),matches=[],maps=[];
  for(let k=0;k<count;k++){

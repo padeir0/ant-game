@@ -1,0 +1,3941 @@
+{
+  "mapsPerType": 1,
+  "seedPrefix": "engineers-v1",
+  "entrants": [
+    {
+      "id": "champion-1",
+      "name": "Predator Longstride (S4-01) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 5932 -> r3\n    mov 40 -> r2\nloop:\n    harvest\n    harvest\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nbirth:\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1150\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 977 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 862 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 450 -> r1\n    deposit here, r1\nstrike2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-01",
+        "parent": "s3-12",
+        "genes": {
+          "size": 1150,
+          "harvest": 4,
+          "threat": 3,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 450,
+          "drainTrigger": 0.75,
+          "food": 2,
+          "foodMin": 20,
+          "stay": true,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4700,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 2,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 2,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 3,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-12",
+          "s3-12",
+          "s4-01"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "0e94737d71ea1e236152a6857a33fa71eb8b9e3af2d61b6fb68261be1a8c44a5",
+          "parentProgram": "s4-01"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "champion-2",
+      "name": "Shock Lancers (S4-07) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 6581 -> r3\n    mov 40 -> r2\nloop:\n    harvest\n    harvest\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    mov right-tags -> r0\n    goto birthnext3 if r0\n    spawn worker, right\n    goto seek if r7\nbirthnext3:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 2400\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 2040 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 1800 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 950 -> r1\n    deposit here, r1\nstrike2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    mov bottom-right-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-07",
+        "parent": "s3-09",
+        "genes": {
+          "size": 2400,
+          "harvest": 3,
+          "threat": 3,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 950,
+          "drainTrigger": 0.75,
+          "food": 2,
+          "foodMin": 20,
+          "stay": true,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4100,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 3,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 1,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 4,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-13",
+          "s3-09",
+          "s4-07"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "373a1f86947ab0543f5ab523590dbe316e7c32848338432dc724a70df49f1d44",
+          "parentProgram": "s4-07"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "champion-3",
+      "name": "Predator Vanguard (S4-02) [Tuned]",
+      "description": "Automatically tuned local policy (budget-exhausted). Hatch threshold recalibrated for cheaper spawn overhead.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; Mobile queen: preserve reserve, hatch locally, forage, optionally attack.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 5697 -> r3\n    mov 40 -> r2\nloop:\n    harvest\n    harvest\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto birth if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nfood1:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move bottom-right\n    goto loop if r7\nbirth:\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    spawn worker, bottom-left\n    goto seek if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    spawn worker, bottom\n    goto seek if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    spawn worker, bottom-right\n    goto seek if r7\nbirthnext2:\n    goto seek if r7\nhit0:\n    attack bottom-left\n    goto loop if r7\nhit1:\n    attack bottom\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 850\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 722 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    harvest\n    harvest\nseek:\n    set-g bottom-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    mov 9 -> r1\n    rand r1 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom-left\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 637 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 320 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "id": "s4-02",
+        "parent": "s3-12",
+        "genes": {
+          "size": 850,
+          "harvest": 2,
+          "threat": 1,
+          "hits": 2,
+          "attackFirst": true,
+          "drain": 320,
+          "drainTrigger": 0.75,
+          "food": 1,
+          "foodMin": 20,
+          "stay": false,
+          "fill": 0.85,
+          "burst": 3,
+          "burstHarvest": 1,
+          "burstStop": true,
+          "randomHere": true,
+          "rotation": 6,
+          "reverse": true,
+          "pursuit": 0,
+          "share": 0,
+          "shareChecks": 2,
+          "queenHarvest": 2,
+          "reserve": 4800,
+          "qThreat": 2,
+          "qHits": 1,
+          "qDrain": 0,
+          "qDrainTrigger": 0.75,
+          "qFood": 3,
+          "qFoodMin": 40,
+          "qStay": true,
+          "qMobile": true,
+          "qBurst": 1,
+          "qBurstHarvest": 1,
+          "qBurstStop": true,
+          "qRandomHere": true,
+          "qRotation": 6,
+          "qReverse": true,
+          "birthChecks": 3,
+          "birthHere": true
+        },
+        "ancestry": [
+          "g1-13",
+          "g2-14",
+          "s1-04",
+          "s2-12",
+          "s3-12",
+          "s4-02"
+        ],
+        "optimization": {
+          "status": "budget-exhausted",
+          "key": "ccdd959ab579c8e6c163407fdc898baa395f106d96a03e0502bb4f5b37e8627c",
+          "parentProgram": "s4-02"
+        },
+        "spawnProfile": {
+          "alpha": 1,
+          "memoryCoeff": 0.3,
+          "codeCoeff": 0.005
+        }
+      }
+    },
+    {
+      "id": "federation",
+      "name": "Federation",
+      "description": "Five-role colony: mobile queens and sub-queens reproduce locally, scouts leave food marks, workers gather/share, defenders fight.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 0\n; queen: independent local reproduction; rotate child roles and retain an energy margin.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 30 -> r2\nloop:\n    harvest\n    harvest\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack0 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack1 if r0\n    mov 0 -> r3\n    set-e r4, r3 -> r0\n    goto birth0 if r0\n    mov 1 -> r3\n    set-e r4, r3 -> r0\n    goto birth1 if r0\n    mov 2 -> r3\n    set-e r4, r3 -> r0\n    goto birth2 if r0\n    mov 3 -> r3\n    set-e r4, r3 -> r0\n    goto birth3 if r0\n    mov 4 -> r3\n    set-e r4, r3 -> r0\n    goto birth4 if r0\n    goto birth5 if r7\nbirth0:\n    energy -> r1\n    mov 7178 -> r3\n    set-l r1, r3 -> r0\n    goto birth1 if r0\n    mov top-right-tags -> r0\n    goto nextbirth0_0 if r0\n    spawn sub-queen, top-right\n    goto afterbirth if r7\nnextbirth0_0:\n    mov right-tags -> r0\n    goto nextbirth0_1 if r0\n    spawn sub-queen, right\n    goto afterbirth if r7\nnextbirth0_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth0_2 if r0\n    spawn sub-queen, bottom-right\n    goto afterbirth if r7\nnextbirth0_2:\n    mov bottom-tags -> r0\n    goto nextbirth0_3 if r0\n    spawn sub-queen, bottom\n    goto afterbirth if r7\nnextbirth0_3:\n    goto moveNow if r7\nbirth1:\n    energy -> r1\n    mov 4099 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth1_0 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth1_0:\n    mov right-tags -> r0\n    goto nextbirth1_1 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth1_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth1_2 if r0\n    spawn scout, bottom-right\n    goto afterbirth if r7\nnextbirth1_2:\n    mov bottom-tags -> r0\n    goto nextbirth1_3 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth1_3:\n    goto moveNow if r7\nbirth2:\n    energy -> r1\n    mov 4576 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth2_0 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth2_0:\n    mov right-tags -> r0\n    goto nextbirth2_1 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth2_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth2_2 if r0\n    spawn worker, bottom-right\n    goto afterbirth if r7\nnextbirth2_2:\n    mov bottom-tags -> r0\n    goto nextbirth2_3 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth2_3:\n    goto moveNow if r7\nbirth3:\n    energy -> r1\n    mov 5618 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth3_0 if r0\n    spawn defender, top-right\n    goto afterbirth if r7\nnextbirth3_0:\n    mov right-tags -> r0\n    goto nextbirth3_1 if r0\n    spawn defender, right\n    goto afterbirth if r7\nnextbirth3_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth3_2 if r0\n    spawn defender, bottom-right\n    goto afterbirth if r7\nnextbirth3_2:\n    mov bottom-tags -> r0\n    goto nextbirth3_3 if r0\n    spawn defender, bottom\n    goto afterbirth if r7\nnextbirth3_3:\n    goto moveNow if r7\nbirth4:\n    energy -> r1\n    mov 4576 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth4_0 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth4_0:\n    mov right-tags -> r0\n    goto nextbirth4_1 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth4_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth4_2 if r0\n    spawn worker, bottom-right\n    goto afterbirth if r7\nnextbirth4_2:\n    mov bottom-tags -> r0\n    goto nextbirth4_3 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth4_3:\n    goto moveNow if r7\nbirth5:\n    energy -> r1\n    mov 4099 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto nextbirth5_0 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth5_0:\n    mov right-tags -> r0\n    goto nextbirth5_1 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth5_1:\n    mov bottom-right-tags -> r0\n    goto nextbirth5_2 if r0\n    spawn scout, bottom-right\n    goto afterbirth if r7\nnextbirth5_2:\n    mov bottom-tags -> r0\n    goto nextbirth5_3 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth5_3:\n    goto moveNow if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 6 -> r3\n    mod r4, r3 -> r4\n    goto forage if r7\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g top-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto foodnext0 if r0\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-tags -> r0\n    goto foodnext1 if r0\n    move top\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    goto foodnext2 if r0\n    move left\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto foodnext3 if r0\n    move bottom-left\n    goto loop if r7\nattack0:\n    attack top-left\n    goto loop if r7\nattack1:\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1100\n.memory 0\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 990 -> r3\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov top-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-l r1, r3 -> r0\n    goto feedDone if r0\n    mov top-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext0 if r0\n    mov 100 -> r1\n    deposit top, r1\n    goto feedDone if r7\nfeedNext0:\n    mov top-right-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext1 if r0\n    mov 100 -> r1\n    deposit top-right, r1\n    goto feedDone if r7\nfeedNext1:\nfeedDone:\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g top-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    read -> r1\n    mov 100 -> r0\n    set-l r1, r0 -> r0\n    goto trailRandom if r0\n    mov 100 -> r0\n    sub r1, r0 -> r1\n    mov 8 -> r0\n    set-g r1, r0 -> r0\n    goto trailRandom if r0\n    floor r1 -> r1\n    mov 3 -> r0\n    rand r0 -> r0\n    goto trailRandom if r0\n    move r1\n    goto loop if r7\ntrailRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move top\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move top-right\n    goto loop if r7\nfood2:\n    mov right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move right\n    goto loop if r7\nhit0:\n    attack top\n    goto loop if r7\nhit1:\n    attack top-right\n    goto loop if r7\n"
+        },
+        {
+          "file": "scout.ant",
+          "source": ".class scout\n.size 650\n.memory 0\n; Fast scout: mark a direction to nearby food, then explore.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto next0 if r0\n    mov 100 -> r0\n    mark r0, 240\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    goto next1 if r0\n    mov 102 -> r0\n    mark r0, 240\n    move top-right\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    goto next2 if r0\n    mov 108 -> r0\n    mark r0, 240\n    move bottom-right\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto next3 if r0\n    mov 106 -> r0\n    mark r0, 240\n    move bottom-left\n    goto loop if r7\n"
+        },
+        {
+          "file": "defender.ant",
+          "source": ".class defender\n.size 2100\n.memory 0\n; Defender: attack before harvesting; guard repeated strikes and cache surplus.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1722 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-left-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom\n    goto loop if r7\nfood1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom-left\n    goto loop if r7\nhit0:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit1:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit2:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike2:\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    goto loop if r7\nhit3:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike3 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike3:\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    goto loop if r7\nhit4:\n    energy -> r1\n    mov 1470 -> r0\n    set-l r1, r0 -> r0\n    goto strike4 if r0\n    mov 750 -> r1\n    deposit here, r1\nstrike4:\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "sub-queen.ant",
+          "source": ".class sub-queen\n.size 3600\n.memory 0\n; sub-queen: independent local reproduction; rotate child roles and retain an energy margin.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 30 -> r2\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\nloop:\n    harvest\n    harvest\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack0 if r0\n    mov right-tags -> r0\n    set-e r0, r5 -> r0\n    goto attack1 if r0\n    mov 0 -> r3\n    set-e r4, r3 -> r0\n    goto birth0 if r0\n    mov 1 -> r3\n    set-e r4, r3 -> r0\n    goto birth1 if r0\n    mov 2 -> r3\n    set-e r4, r3 -> r0\n    goto birth2 if r0\n    goto birth3 if r7\nbirth0:\n    energy -> r1\n    mov 1899 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth0_0 if r0\n    spawn scout, bottom-left\n    goto afterbirth if r7\nnextbirth0_0:\n    mov bottom-tags -> r0\n    goto nextbirth0_1 if r0\n    spawn scout, bottom\n    goto afterbirth if r7\nnextbirth0_1:\n    mov right-tags -> r0\n    goto nextbirth0_2 if r0\n    spawn scout, right\n    goto afterbirth if r7\nnextbirth0_2:\n    mov top-right-tags -> r0\n    goto nextbirth0_3 if r0\n    spawn scout, top-right\n    goto afterbirth if r7\nnextbirth0_3:\n    goto moveNow if r7\nbirth1:\n    energy -> r1\n    mov 2376 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth1_0 if r0\n    spawn worker, bottom-left\n    goto afterbirth if r7\nnextbirth1_0:\n    mov bottom-tags -> r0\n    goto nextbirth1_1 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth1_1:\n    mov right-tags -> r0\n    goto nextbirth1_2 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth1_2:\n    mov top-right-tags -> r0\n    goto nextbirth1_3 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth1_3:\n    goto moveNow if r7\nbirth2:\n    energy -> r1\n    mov 3418 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth2_0 if r0\n    spawn defender, bottom-left\n    goto afterbirth if r7\nnextbirth2_0:\n    mov bottom-tags -> r0\n    goto nextbirth2_1 if r0\n    spawn defender, bottom\n    goto afterbirth if r7\nnextbirth2_1:\n    mov right-tags -> r0\n    goto nextbirth2_2 if r0\n    spawn defender, right\n    goto afterbirth if r7\nnextbirth2_2:\n    mov top-right-tags -> r0\n    goto nextbirth2_3 if r0\n    spawn defender, top-right\n    goto afterbirth if r7\nnextbirth2_3:\n    goto moveNow if r7\nbirth3:\n    energy -> r1\n    mov 2376 -> r3\n    set-l r1, r3 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto nextbirth3_0 if r0\n    spawn worker, bottom-left\n    goto afterbirth if r7\nnextbirth3_0:\n    mov bottom-tags -> r0\n    goto nextbirth3_1 if r0\n    spawn worker, bottom\n    goto afterbirth if r7\nnextbirth3_1:\n    mov right-tags -> r0\n    goto nextbirth3_2 if r0\n    spawn worker, right\n    goto afterbirth if r7\nnextbirth3_2:\n    mov top-right-tags -> r0\n    goto nextbirth3_3 if r0\n    spawn worker, top-right\n    goto afterbirth if r7\nnextbirth3_3:\n    goto moveNow if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 4 -> r3\n    mod r4, r3 -> r4\n    goto forage if r7\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g bottom-right-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g right-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g top-right-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g top-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-right-tags -> r0\n    goto foodnext0 if r0\n    move bottom-right\n    goto loop if r7\nfood1:\n    mov right-tags -> r0\n    goto foodnext1 if r0\n    move right\n    goto loop if r7\nfood2:\n    mov top-right-tags -> r0\n    goto foodnext2 if r0\n    move top-right\n    goto loop if r7\nfood3:\n    mov top-left-tags -> r0\n    goto foodnext3 if r0\n    move top-left\n    goto loop if r7\nattack0:\n    attack bottom-right\n    goto loop if r7\nattack1:\n    attack right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "type": "specialized",
+        "costs": {
+          "worker": 1176,
+          "scout": 699,
+          "defender": 2218,
+          "sub-queen": 3778
+        },
+        "roles": {
+          "queen": "sub-queen/scout/worker/defender/worker/scout",
+          "sub-queen": "scout/worker/defender/worker",
+          "worker": "resource gathering, limited sharing and trail use",
+          "scout": "fast exploration and local food marks",
+          "defender": "attack-first local patrol"
+        }
+      }
+    },
+    {
+      "id": "empire",
+      "name": "Empire",
+      "description": "Memory-enabled colony: adaptive queens/governors, persistent exploration, scout food marks, worker donations and legionary pursuit.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 16\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 30 -> r2\nloop:\n    harvest\n    harvest\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 3693 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto birthnext0 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext0:\n    mov right-tags -> r0\n    goto birthnext1 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    mov 8 -> r1\n    goto choose if r7\nbirthnext2:\n    mov bottom-tags -> r0\n    goto birthnext3 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_governor if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    mov 4 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    goto hatch_scout if r7\nhatch_governor:\n    mov 6980 -> r0\n    set-l r3, r0 -> r0\n    goto hatch_scout if r0\n    spawn governor, r1\n    goto afterbirth if r7\nhatch_scout:\n    mov 3693 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_worker:\n    mov 4174 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 5511 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nemergency:\n    mov 5511 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 6 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g top-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 30 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto foodnext0 if r0\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-tags -> r0\n    goto foodnext1 if r0\n    move top\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    goto foodnext2 if r0\n    move left\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto foodnext3 if r0\n    move bottom-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top-left\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1150\n.memory 20\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 989 -> r3\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    harvest\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov top-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    energy -> r1\n    set-l r1, r3 -> r0\n    goto feedDone if r0\n    mov top-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext0 if r0\n    mov 120 -> r1\n    deposit top, r1\n    goto feedDone if r7\nfeedNext0:\n    mov top-right-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext1 if r0\n    mov 120 -> r1\n    deposit top-right, r1\n    goto feedDone if r7\nfeedNext1:\nfeedDone:\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g top-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-right-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 19 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n; Only unvisited origins consult a mark; bypass stale marks on revisit.\n    read -> r1\n    mov 100 -> r0\n    set-l r1, r0 -> r0\n    goto navRemember if r0\n    mov 100 -> r0\n    sub r1, r0 -> r1\n    mov 8 -> r0\n    set-g r1, r0 -> r0\n    goto navRemember if r0\n    floor r1 -> r1\n    mov 4 -> r0\n    set-e r1, r0 -> r0\n    goto navRemember if r0\n    mov 3 -> r0\n    rand r0 -> r0\n    goto navRemember if r0\n    goto navSave if r7\nnavRemember:\n    mov 19 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 19 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 989 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move top\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move top-right\n    goto loop if r7\nfood2:\n    mov right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move right\n    goto loop if r7\nfood3:\n    mov bottom-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next3 if r0\n    move bottom-right\n    goto loop if r7\nhit0:\n    attack top\n    goto loop if r7\nhit1:\n    attack top-right\n    goto loop if r7\n"
+        },
+        {
+          "file": "scout.ant",
+          "source": ".class scout\n.size 700\n.memory 32\n; Scout: local directional marks plus a 31-bucket private exploration cache.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 31 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 31 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 31 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto next0 if r0\n    mov 100 -> r0\n    mark r0, 240\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    goto next1 if r0\n    mov 102 -> r0\n    mark r0, 240\n    move top-right\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    goto next2 if r0\n    mov 108 -> r0\n    mark r0, 240\n    move bottom-right\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto next3 if r0\n    mov 106 -> r0\n    mark r0, 240\n    move bottom-left\n    goto loop if r7\n"
+        },
+        {
+          "file": "legionary.ant",
+          "source": ".class legionary\n.size 2400\n.memory 15\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1896 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-left-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n    mov 14 -> r0\n    load [r0] -> r1\n    goto navPursue if r1\n    goto navRemember if r7\nnavPursue:\n    mov 0 -> r2\n    store r2 -> [r0]\n    sub r1, r7 -> r1\n    goto navSave if r7\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 1896 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom\n    goto loop if r7\nfood1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom-left\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move left\n    goto loop if r7\nhit0:\n    mov 14 -> r0\n    mov 8 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit1:\n    mov 14 -> r0\n    mov 7 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit2:\n    mov 14 -> r0\n    mov 4 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike2:\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    goto loop if r7\nhit3:\n    mov 14 -> r0\n    mov 1 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike3 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike3:\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    goto loop if r7\nhit4:\n    mov 14 -> r0\n    mov 2 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike4 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike4:\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "governor.ant",
+          "source": ".class governor\n.size 3900\n.memory 17\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 30 -> r2\n    mov 16 -> r0\n    load [r0] -> r1\n    goto loop if r1\n    store r7 -> [r0]\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\nloop:\n    harvest\n    harvest\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mov right-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 1843 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    mov 6 -> r1\n    goto choose if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext1:\n    mov right-tags -> r0\n    goto birthnext2 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext2:\n    mov top-right-tags -> r0\n    goto birthnext3 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    goto hatch_scout if r7\nhatch_scout:\n    mov 1843 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_worker:\n    mov 2324 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 3661 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nemergency:\n    mov 3661 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 5 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g bottom-right-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g right-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g top-right-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g top-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 30 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-right-tags -> r0\n    goto foodnext0 if r0\n    move bottom-right\n    goto loop if r7\nfood1:\n    mov right-tags -> r0\n    goto foodnext1 if r0\n    move right\n    goto loop if r7\nfood2:\n    mov top-right-tags -> r0\n    goto foodnext2 if r0\n    move top-right\n    goto loop if r7\nfood3:\n    mov top-left-tags -> r0\n    goto foodnext3 if r0\n    move top-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack bottom-right\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "type": "memory-aware",
+        "costs": {
+          "worker": 1274,
+          "scout": 793,
+          "legionary": 2611,
+          "governor": 4080
+        },
+        "profile": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "historyBuckets": {
+          "queen": 13,
+          "governor": 13,
+          "worker": 19,
+          "scout": 31,
+          "legionary": 13
+        }
+      }
+    },
+    {
+      "id": "engineers",
+      "name": "Engineers",
+      "description": "Empire-inspired memory colony with earthmoving builders, defensive sand walls and priority local refueling for builders and brood ants.",
+      "queen": "queen",
+      "classes": [
+        {
+          "file": "queen.ant",
+          "source": ".class queen\n.size 8000\n.memory 16\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 30 -> r2\nloop:\n    harvest\n    harvest\n; Broadcast own coordinates to adjacent tiles only when refueling is needed.\n    energy -> r0\n    mov 6200 -> r1\n    set-ge r0, r1 -> r0\n    goto aidDone if r0\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    mov 32768 -> r2\n    add r2, r1 -> r1\n    send top-left, r1\n    send top, r1\n    send top-right, r1\n    send right, r1\n    send bottom-right, r1\n    send bottom, r1\n    send bottom-left, r1\n    send left, r1\naidDone:\n    mov 30 -> r2\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 3193 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mov top-right-tags -> r0\n    goto birthnext0 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext0:\n    mov right-tags -> r0\n    goto birthnext1 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext1:\n    mov bottom-right-tags -> r0\n    goto birthnext2 if r0\n    mov 8 -> r1\n    goto choose if r7\nbirthnext2:\n    mov bottom-tags -> r0\n    goto birthnext3 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_builder if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 4 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    mov 5 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_governor if r0\n    mov 6 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    goto hatch_scout if r7\nhatch_worker:\n    mov 3819 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_builder:\n    mov 5941 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn builder, r1\n    goto afterbirth if r7\nhatch_scout:\n    mov 3193 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 5011 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nhatch_governor:\n    mov 7029 -> r0\n    set-l r3, r0 -> r0\n    goto hatch_scout if r0\n    spawn governor, r1\n    goto afterbirth if r7\nemergency:\n    mov 5011 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 8 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\n    goto loop if r7\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g top-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 30 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto foodnext0 if r0\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-tags -> r0\n    goto foodnext1 if r0\n    move top\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    goto foodnext2 if r0\n    move left\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto foodnext3 if r0\n    move bottom-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top-left\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "worker.ant",
+          "source": ".class worker\n.size 1150\n.memory 20\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 989 -> r3\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    harvest\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov top-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n; Priority aid: eat first, then process a local signed-coordinate request before generic donations.\n    recv -> r0\n    mov 16384 -> r1\n    set-l r0, r1 -> r1\n    goto priorityDone if r1\n    mov 49152 -> r1\n    set-ge r0, r1 -> r1\n    goto priorityDone if r1\n    floor r0 -> r1\n    set-ne r0, r1 -> r1\n    goto priorityDone if r1\n    mov 16384 -> r1\n    mod r0, r1 -> r6\n    energy -> r0\n    mov 720 -> r1\n    set-l r0, r1 -> r0\n    goto priorityDone if r0\n    position -> r0, r1\n    mov 128 -> r5\n    mul r1, r5 -> r1\n    add r0, r1 -> r1\n    sub r6, r1 -> r6\n    mov ENEMY -> r5\n    mov -129 -> r1\n    set-e r6, r1 -> r0\n    goto priority_top-left if r0\n    mov -128 -> r1\n    set-e r6, r1 -> r0\n    goto priority_top if r0\n    mov -127 -> r1\n    set-e r6, r1 -> r0\n    goto priority_top-right if r0\n    mov 1 -> r1\n    set-e r6, r1 -> r0\n    goto priority_right if r0\n    mov 129 -> r1\n    set-e r6, r1 -> r0\n    goto priority_bottom-right if r0\n    mov 128 -> r1\n    set-e r6, r1 -> r0\n    goto priority_bottom if r0\n    mov 127 -> r1\n    set-e r6, r1 -> r0\n    goto priority_bottom-left if r0\n    mov -1 -> r1\n    set-e r6, r1 -> r0\n    goto priority_left if r0\n    goto priorityDone if r7\npriority_top-left:\n    set-ne top-left-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit top-left, r1\n    goto loop if r7\npriority_top:\n    set-ne top-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit top, r1\n    goto loop if r7\npriority_top-right:\n    set-ne top-right-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit top-right, r1\n    goto loop if r7\npriority_right:\n    set-ne right-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit right, r1\n    goto loop if r7\npriority_bottom-right:\n    set-ne bottom-right-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit bottom-right, r1\n    goto loop if r7\npriority_bottom:\n    set-ne bottom-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit bottom, r1\n    goto loop if r7\npriority_bottom-left:\n    set-ne bottom-left-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit bottom-left, r1\n    goto loop if r7\npriority_left:\n    set-ne left-tags, r7 -> r0\n    goto priorityDone if r0\n    mov 350 -> r1\n    deposit left, r1\n    goto loop if r7\npriorityDone:\n    energy -> r1\n    set-l r1, r3 -> r0\n    goto feedDone if r0\n    mov top-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext0 if r0\n    mov 120 -> r1\n    deposit top, r1\n    goto feedDone if r7\nfeedNext0:\n    mov top-right-tags -> r0\n    set-ne r0, r7 -> r0\n    goto feedNext1 if r0\n    mov 120 -> r1\n    deposit top-right, r1\n    goto feedDone if r7\nfeedNext1:\nfeedDone:\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g top-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-right-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 19 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n; Only unvisited origins consult a mark; bypass stale marks on revisit.\n    read -> r1\n    mov 100 -> r0\n    set-l r1, r0 -> r0\n    goto navRemember if r0\n    mov 100 -> r0\n    sub r1, r0 -> r1\n    mov 8 -> r0\n    set-g r1, r0 -> r0\n    goto navRemember if r0\n    floor r1 -> r1\n    mov 4 -> r0\n    set-e r1, r0 -> r0\n    goto navRemember if r0\n    mov 3 -> r0\n    rand r0 -> r0\n    goto navRemember if r0\n    goto navSave if r7\nnavRemember:\n    mov 19 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 19 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 989 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov top-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move top\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move top-right\n    goto loop if r7\nfood2:\n    mov right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move right\n    goto loop if r7\nfood3:\n    mov bottom-right-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next3 if r0\n    move bottom-right\n    goto loop if r7\nhit0:\n    attack top\n    goto loop if r7\nhit1:\n    attack top-right\n    goto loop if r7\n"
+        },
+        {
+          "file": "scout.ant",
+          "source": ".class scout\n.size 700\n.memory 32\n; Scout: local directional marks plus a 31-bucket private exploration cache.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov 20 -> r2\nloop:\n    harvest\n    harvest\n    set-g top-left-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g top-right-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g bottom-right-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n    set-g bottom-left-energy, r2 -> r0\n    goto food3 if r0\nnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 31 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 31 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 31 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    goto loop if r7\nfood0:\n    mov top-left-tags -> r0\n    goto next0 if r0\n    mov 100 -> r0\n    mark r0, 240\n    move top-left\n    goto loop if r7\nfood1:\n    mov top-right-tags -> r0\n    goto next1 if r0\n    mov 102 -> r0\n    mark r0, 240\n    move top-right\n    goto loop if r7\nfood2:\n    mov bottom-right-tags -> r0\n    goto next2 if r0\n    mov 108 -> r0\n    mark r0, 240\n    move bottom-right\n    goto loop if r7\nfood3:\n    mov bottom-left-tags -> r0\n    goto next3 if r0\n    mov 106 -> r0\n    mark r0, 240\n    move bottom-left\n    goto loop if r7\n"
+        },
+        {
+          "file": "legionary.ant",
+          "source": ".class legionary\n.size 2400\n.memory 15\n; Local worker: optional guarded combat, exploit ground energy, then forage.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 0 -> r4\n    mov 1896 -> r3\n    mov 20 -> r2\nloop:\n    mov bottom-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit0 if r0\n    mov bottom-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit1 if r0\n    mov left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit2 if r0\n    mov top-left-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit3 if r0\n    mov top-tags -> r0\n    set-e r0, r5 -> r0\n    goto hit4 if r0\n    harvest\n    harvest\n    harvest\n    energy -> r1\n    set-ge r1, r3 -> r0\n    goto seek if r0\n    mov here-energy -> r0\n    goto loop if r0\nseek:\n    set-g bottom-energy, r2 -> r0\n    goto food0 if r0\nnext0:\n    set-g bottom-left-energy, r2 -> r0\n    goto food1 if r0\nnext1:\n    set-g left-energy, r2 -> r0\n    goto food2 if r0\nnext2:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n    mov 14 -> r0\n    load [r0] -> r1\n    goto navPursue if r1\n    goto navRemember if r7\nnavPursue:\n    mov 0 -> r2\n    store r2 -> [r0]\n    sub r1, r7 -> r1\n    goto navSave if r7\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 20 -> r2\n    mov 1896 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next0 if r0\n    move bottom\n    goto loop if r7\nfood1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next1 if r0\n    move bottom-left\n    goto loop if r7\nfood2:\n    mov left-tags -> r0\n    set-ne r0, r4 -> r0\n    goto next2 if r0\n    move left\n    goto loop if r7\nhit0:\n    mov 14 -> r0\n    mov 8 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike0 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike0:\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    mov bottom-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom\n    goto loop if r7\nhit1:\n    mov 14 -> r0\n    mov 7 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike1 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike1:\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    mov bottom-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack bottom-left\n    goto loop if r7\nhit2:\n    mov 14 -> r0\n    mov 4 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike2 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike2:\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    mov left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack left\n    goto loop if r7\nhit3:\n    mov 14 -> r0\n    mov 1 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike3 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike3:\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    mov top-left-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top-left\n    goto loop if r7\nhit4:\n    mov 14 -> r0\n    mov 2 -> r1\n    store r1 -> [r0]\n    energy -> r1\n    mov 1728 -> r0\n    set-l r1, r0 -> r0\n    goto strike4 if r0\n    mov 850 -> r1\n    deposit here, r1\nstrike4:\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    mov top-tags -> r0\n    set-ne r0, r5 -> r0\n    goto loop if r0\n    attack top\n    goto loop if r7\n"
+        },
+        {
+          "file": "builder.ant",
+          "source": ".class builder\n.size 2500\n.memory 14\n; Builder: persistent origin cache, resource-safe earthworks and local defensive walls.\n    mov 1 -> r7\n    mov ENEMY -> r5\n    mov SAND -> r6\nloop:\n    harvest\n    harvest\n; Broadcast own coordinates to adjacent tiles only when refueling is needed.\n    energy -> r0\n    mov 1550 -> r1\n    set-ge r0, r1 -> r0\n    goto aidDone if r0\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    mov 16384 -> r2\n    add r2, r1 -> r1\n    send top-left, r1\n    send top, r1\n    send top-right, r1\n    send right, r1\n    send bottom-right, r1\n    send bottom, r1\n    send bottom-left, r1\n    send left, r1\naidDone:\n    energy -> r0\n    mov 1050 -> r1\n    set-l r0, r1 -> r0\n    goto forage if r0\n    set-e top-left-tags, r5 -> r0\n    goto wall_top-left if r0\n    set-e top-tags, r5 -> r0\n    goto wall_top if r0\n    set-e top-right-tags, r5 -> r0\n    goto wall_top-right if r0\n    set-e right-tags, r5 -> r0\n    goto wall_right if r0\n    set-e bottom-right-tags, r5 -> r0\n    goto wall_bottom-right if r0\n    set-e bottom-tags, r5 -> r0\n    goto wall_bottom if r0\n    set-e bottom-left-tags, r5 -> r0\n    goto wall_bottom-left if r0\n    set-e left-tags, r5 -> r0\n    goto wall_left if r0\nforage:\n    energy -> r0\n    mov 2100 -> r1\n    set-ge r0, r1 -> r0\n    goto foodScan if r0\n    goto loop if here-energy\nfoodScan:\n    goto foodNext_top-left if top-left-tags\n    goto food_top-left if top-left-energy\nfoodNext_top-left:\n    goto foodNext_top if top-tags\n    goto food_top if top-energy\nfoodNext_top:\n    goto foodNext_top-right if top-right-tags\n    goto food_top-right if top-right-energy\nfoodNext_top-right:\n    goto foodNext_right if right-tags\n    goto food_right if right-energy\nfoodNext_right:\n    goto foodNext_bottom-right if bottom-right-tags\n    goto food_bottom-right if bottom-right-energy\nfoodNext_bottom-right:\n    goto foodNext_bottom if bottom-tags\n    goto food_bottom if bottom-energy\nfoodNext_bottom:\n    goto foodNext_bottom-left if bottom-left-tags\n    goto food_bottom-left if bottom-left-energy\nfoodNext_bottom-left:\n    goto foodNext_left if left-tags\n    goto food_left if left-energy\nfoodNext_left:\n; Remember recent origins and the bearing, change bearing when a move stalls.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 0 -> r0\n    set-e r1, r0 -> r0\n    goto path_top-left if r0\n    mov 1 -> r0\n    set-e r1, r0 -> r0\n    goto path_top if r0\n    mov 2 -> r0\n    set-e r1, r0 -> r0\n    goto path_top-right if r0\n    mov 5 -> r0\n    set-e r1, r0 -> r0\n    goto path_right if r0\n    mov 8 -> r0\n    set-e r1, r0 -> r0\n    goto path_bottom-right if r0\n    mov 7 -> r0\n    set-e r1, r0 -> r0\n    goto path_bottom if r0\n    mov 6 -> r0\n    set-e r1, r0 -> r0\n    goto path_bottom-left if r0\n    mov 3 -> r0\n    set-e r1, r0 -> r0\n    goto path_left if r0\n    goto loop if r7\npathMove:\n    move r1\n    goto loop if r7\nfood_top-left:\n    move top-left\n    goto loop if r7\nfood_top:\n    move top\n    goto loop if r7\nfood_top-right:\n    move top-right\n    goto loop if r7\nfood_right:\n    move right\n    goto loop if r7\nfood_bottom-right:\n    move bottom-right\n    goto loop if r7\nfood_bottom:\n    move bottom\n    goto loop if r7\nfood_bottom-left:\n    move bottom-left\n    goto loop if r7\nfood_left:\n    move left\n    goto loop if r7\npath_top-left:\n    set-ne top-left-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_top-left_0 if bottom-right-tags\n    goto pathNext_top-left_0 if bottom-right-energy\n    mov 8 -> r2\n    goto passageBuild if r7\npathNext_top-left_0:\n    goto pathNext_top-left_1 if top-right-tags\n    goto pathNext_top-left_1 if top-right-energy\n    mov 2 -> r2\n    goto passageBuild if r7\npathNext_top-left_1:\n    goto pathNext_top-left_2 if bottom-left-tags\n    goto pathNext_top-left_2 if bottom-left-energy\n    mov 6 -> r2\n    goto passageBuild if r7\npathNext_top-left_2:\n    goto loop if r7\npath_top:\n    set-ne top-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_top_0 if bottom-tags\n    goto pathNext_top_0 if bottom-energy\n    mov 7 -> r2\n    goto passageBuild if r7\npathNext_top_0:\n    goto pathNext_top_1 if right-tags\n    goto pathNext_top_1 if right-energy\n    mov 5 -> r2\n    goto passageBuild if r7\npathNext_top_1:\n    goto pathNext_top_2 if left-tags\n    goto pathNext_top_2 if left-energy\n    mov 3 -> r2\n    goto passageBuild if r7\npathNext_top_2:\n    goto loop if r7\npath_top-right:\n    set-ne top-right-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_top-right_0 if bottom-left-tags\n    goto pathNext_top-right_0 if bottom-left-energy\n    mov 6 -> r2\n    goto passageBuild if r7\npathNext_top-right_0:\n    goto pathNext_top-right_1 if bottom-right-tags\n    goto pathNext_top-right_1 if bottom-right-energy\n    mov 8 -> r2\n    goto passageBuild if r7\npathNext_top-right_1:\n    goto pathNext_top-right_2 if top-left-tags\n    goto pathNext_top-right_2 if top-left-energy\n    mov 0 -> r2\n    goto passageBuild if r7\npathNext_top-right_2:\n    goto loop if r7\npath_right:\n    set-ne right-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_right_0 if left-tags\n    goto pathNext_right_0 if left-energy\n    mov 3 -> r2\n    goto passageBuild if r7\npathNext_right_0:\n    goto pathNext_right_1 if bottom-tags\n    goto pathNext_right_1 if bottom-energy\n    mov 7 -> r2\n    goto passageBuild if r7\npathNext_right_1:\n    goto pathNext_right_2 if top-tags\n    goto pathNext_right_2 if top-energy\n    mov 1 -> r2\n    goto passageBuild if r7\npathNext_right_2:\n    goto loop if r7\npath_bottom-right:\n    set-ne bottom-right-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_bottom-right_0 if top-left-tags\n    goto pathNext_bottom-right_0 if top-left-energy\n    mov 0 -> r2\n    goto passageBuild if r7\npathNext_bottom-right_0:\n    goto pathNext_bottom-right_1 if bottom-left-tags\n    goto pathNext_bottom-right_1 if bottom-left-energy\n    mov 6 -> r2\n    goto passageBuild if r7\npathNext_bottom-right_1:\n    goto pathNext_bottom-right_2 if top-right-tags\n    goto pathNext_bottom-right_2 if top-right-energy\n    mov 2 -> r2\n    goto passageBuild if r7\npathNext_bottom-right_2:\n    goto loop if r7\npath_bottom:\n    set-ne bottom-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_bottom_0 if top-tags\n    goto pathNext_bottom_0 if top-energy\n    mov 1 -> r2\n    goto passageBuild if r7\npathNext_bottom_0:\n    goto pathNext_bottom_1 if left-tags\n    goto pathNext_bottom_1 if left-energy\n    mov 3 -> r2\n    goto passageBuild if r7\npathNext_bottom_1:\n    goto pathNext_bottom_2 if right-tags\n    goto pathNext_bottom_2 if right-energy\n    mov 5 -> r2\n    goto passageBuild if r7\npathNext_bottom_2:\n    goto loop if r7\npath_bottom-left:\n    set-ne bottom-left-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_bottom-left_0 if top-right-tags\n    goto pathNext_bottom-left_0 if top-right-energy\n    mov 2 -> r2\n    goto passageBuild if r7\npathNext_bottom-left_0:\n    goto pathNext_bottom-left_1 if top-left-tags\n    goto pathNext_bottom-left_1 if top-left-energy\n    mov 0 -> r2\n    goto passageBuild if r7\npathNext_bottom-left_1:\n    goto pathNext_bottom-left_2 if bottom-right-tags\n    goto pathNext_bottom-left_2 if bottom-right-energy\n    mov 8 -> r2\n    goto passageBuild if r7\npathNext_bottom-left_2:\n    goto loop if r7\npath_left:\n    set-ne left-tags, r6 -> r0\n    goto pathMove if r0\n    goto pathNext_left_0 if right-tags\n    goto pathNext_left_0 if right-energy\n    mov 5 -> r2\n    goto passageBuild if r7\npathNext_left_0:\n    goto pathNext_left_1 if top-tags\n    goto pathNext_left_1 if top-energy\n    mov 1 -> r2\n    goto passageBuild if r7\npathNext_left_1:\n    goto pathNext_left_2 if bottom-tags\n    goto pathNext_left_2 if bottom-energy\n    mov 7 -> r2\n    goto passageBuild if r7\npathNext_left_2:\n    goto loop if r7\npassageBuild:\n    energy -> r0\n    mov 1050 -> r3\n    set-l r0, r3 -> r0\n    goto loop if r0\n    build r1, r2 ; passage\n    move r1\n    goto loop if r7\nwall_top-left:\n    set-ne bottom-right-tags, r6 -> r0\n    goto wallFrom_top-left_0 if r0\n    mov 8 -> r1\n    goto wallDest_top-left if r7\nwallFrom_top-left_0:\n    set-ne right-tags, r6 -> r0\n    goto wallFrom_top-left_1 if r0\n    mov 5 -> r1\n    goto wallDest_top-left if r7\nwallFrom_top-left_1:\n    set-ne bottom-tags, r6 -> r0\n    goto wallFrom_top-left_2 if r0\n    mov 7 -> r1\n    goto wallDest_top-left if r7\nwallFrom_top-left_2:\n    goto wallAttack_top-left if r7\nwallDest_top-left:\n    goto wallTo_top-left_0 if left-tags\n    goto wallTo_top-left_0 if left-energy\n    mov 3 -> r2\n    goto wallBuild if r7\nwallTo_top-left_0:\n    goto wallTo_top-left_1 if top-tags\n    goto wallTo_top-left_1 if top-energy\n    mov 1 -> r2\n    goto wallBuild if r7\nwallTo_top-left_1:\nwallAttack_top-left:\n    attack top-left\n    goto loop if r7\nwall_top:\n    set-ne bottom-tags, r6 -> r0\n    goto wallFrom_top_0 if r0\n    mov 7 -> r1\n    goto wallDest_top if r7\nwallFrom_top_0:\n    set-ne bottom-right-tags, r6 -> r0\n    goto wallFrom_top_1 if r0\n    mov 8 -> r1\n    goto wallDest_top if r7\nwallFrom_top_1:\n    set-ne bottom-left-tags, r6 -> r0\n    goto wallFrom_top_2 if r0\n    mov 6 -> r1\n    goto wallDest_top if r7\nwallFrom_top_2:\n    goto wallAttack_top if r7\nwallDest_top:\n    goto wallTo_top_0 if top-left-tags\n    goto wallTo_top_0 if top-left-energy\n    mov 0 -> r2\n    goto wallBuild if r7\nwallTo_top_0:\n    goto wallTo_top_1 if top-right-tags\n    goto wallTo_top_1 if top-right-energy\n    mov 2 -> r2\n    goto wallBuild if r7\nwallTo_top_1:\nwallAttack_top:\n    attack top\n    goto loop if r7\nwall_top-right:\n    set-ne bottom-left-tags, r6 -> r0\n    goto wallFrom_top-right_0 if r0\n    mov 6 -> r1\n    goto wallDest_top-right if r7\nwallFrom_top-right_0:\n    set-ne bottom-tags, r6 -> r0\n    goto wallFrom_top-right_1 if r0\n    mov 7 -> r1\n    goto wallDest_top-right if r7\nwallFrom_top-right_1:\n    set-ne left-tags, r6 -> r0\n    goto wallFrom_top-right_2 if r0\n    mov 3 -> r1\n    goto wallDest_top-right if r7\nwallFrom_top-right_2:\n    goto wallAttack_top-right if r7\nwallDest_top-right:\n    goto wallTo_top-right_0 if top-tags\n    goto wallTo_top-right_0 if top-energy\n    mov 1 -> r2\n    goto wallBuild if r7\nwallTo_top-right_0:\n    goto wallTo_top-right_1 if right-tags\n    goto wallTo_top-right_1 if right-energy\n    mov 5 -> r2\n    goto wallBuild if r7\nwallTo_top-right_1:\nwallAttack_top-right:\n    attack top-right\n    goto loop if r7\nwall_right:\n    set-ne left-tags, r6 -> r0\n    goto wallFrom_right_0 if r0\n    mov 3 -> r1\n    goto wallDest_right if r7\nwallFrom_right_0:\n    set-ne bottom-left-tags, r6 -> r0\n    goto wallFrom_right_1 if r0\n    mov 6 -> r1\n    goto wallDest_right if r7\nwallFrom_right_1:\n    set-ne top-left-tags, r6 -> r0\n    goto wallFrom_right_2 if r0\n    mov 0 -> r1\n    goto wallDest_right if r7\nwallFrom_right_2:\n    goto wallAttack_right if r7\nwallDest_right:\n    goto wallTo_right_0 if top-right-tags\n    goto wallTo_right_0 if top-right-energy\n    mov 2 -> r2\n    goto wallBuild if r7\nwallTo_right_0:\n    goto wallTo_right_1 if bottom-right-tags\n    goto wallTo_right_1 if bottom-right-energy\n    mov 8 -> r2\n    goto wallBuild if r7\nwallTo_right_1:\nwallAttack_right:\n    attack right\n    goto loop if r7\nwall_bottom-right:\n    set-ne top-left-tags, r6 -> r0\n    goto wallFrom_bottom-right_0 if r0\n    mov 0 -> r1\n    goto wallDest_bottom-right if r7\nwallFrom_bottom-right_0:\n    set-ne left-tags, r6 -> r0\n    goto wallFrom_bottom-right_1 if r0\n    mov 3 -> r1\n    goto wallDest_bottom-right if r7\nwallFrom_bottom-right_1:\n    set-ne top-tags, r6 -> r0\n    goto wallFrom_bottom-right_2 if r0\n    mov 1 -> r1\n    goto wallDest_bottom-right if r7\nwallFrom_bottom-right_2:\n    goto wallAttack_bottom-right if r7\nwallDest_bottom-right:\n    goto wallTo_bottom-right_0 if right-tags\n    goto wallTo_bottom-right_0 if right-energy\n    mov 5 -> r2\n    goto wallBuild if r7\nwallTo_bottom-right_0:\n    goto wallTo_bottom-right_1 if bottom-tags\n    goto wallTo_bottom-right_1 if bottom-energy\n    mov 7 -> r2\n    goto wallBuild if r7\nwallTo_bottom-right_1:\nwallAttack_bottom-right:\n    attack bottom-right\n    goto loop if r7\nwall_bottom:\n    set-ne top-tags, r6 -> r0\n    goto wallFrom_bottom_0 if r0\n    mov 1 -> r1\n    goto wallDest_bottom if r7\nwallFrom_bottom_0:\n    set-ne top-left-tags, r6 -> r0\n    goto wallFrom_bottom_1 if r0\n    mov 0 -> r1\n    goto wallDest_bottom if r7\nwallFrom_bottom_1:\n    set-ne top-right-tags, r6 -> r0\n    goto wallFrom_bottom_2 if r0\n    mov 2 -> r1\n    goto wallDest_bottom if r7\nwallFrom_bottom_2:\n    goto wallAttack_bottom if r7\nwallDest_bottom:\n    goto wallTo_bottom_0 if bottom-right-tags\n    goto wallTo_bottom_0 if bottom-right-energy\n    mov 8 -> r2\n    goto wallBuild if r7\nwallTo_bottom_0:\n    goto wallTo_bottom_1 if bottom-left-tags\n    goto wallTo_bottom_1 if bottom-left-energy\n    mov 6 -> r2\n    goto wallBuild if r7\nwallTo_bottom_1:\nwallAttack_bottom:\n    attack bottom\n    goto loop if r7\nwall_bottom-left:\n    set-ne top-right-tags, r6 -> r0\n    goto wallFrom_bottom-left_0 if r0\n    mov 2 -> r1\n    goto wallDest_bottom-left if r7\nwallFrom_bottom-left_0:\n    set-ne top-tags, r6 -> r0\n    goto wallFrom_bottom-left_1 if r0\n    mov 1 -> r1\n    goto wallDest_bottom-left if r7\nwallFrom_bottom-left_1:\n    set-ne right-tags, r6 -> r0\n    goto wallFrom_bottom-left_2 if r0\n    mov 5 -> r1\n    goto wallDest_bottom-left if r7\nwallFrom_bottom-left_2:\n    goto wallAttack_bottom-left if r7\nwallDest_bottom-left:\n    goto wallTo_bottom-left_0 if bottom-tags\n    goto wallTo_bottom-left_0 if bottom-energy\n    mov 7 -> r2\n    goto wallBuild if r7\nwallTo_bottom-left_0:\n    goto wallTo_bottom-left_1 if left-tags\n    goto wallTo_bottom-left_1 if left-energy\n    mov 3 -> r2\n    goto wallBuild if r7\nwallTo_bottom-left_1:\nwallAttack_bottom-left:\n    attack bottom-left\n    goto loop if r7\nwall_left:\n    set-ne right-tags, r6 -> r0\n    goto wallFrom_left_0 if r0\n    mov 5 -> r1\n    goto wallDest_left if r7\nwallFrom_left_0:\n    set-ne top-right-tags, r6 -> r0\n    goto wallFrom_left_1 if r0\n    mov 2 -> r1\n    goto wallDest_left if r7\nwallFrom_left_1:\n    set-ne bottom-right-tags, r6 -> r0\n    goto wallFrom_left_2 if r0\n    mov 8 -> r1\n    goto wallDest_left if r7\nwallFrom_left_2:\n    goto wallAttack_left if r7\nwallDest_left:\n    goto wallTo_left_0 if bottom-left-tags\n    goto wallTo_left_0 if bottom-left-energy\n    mov 6 -> r2\n    goto wallBuild if r7\nwallTo_left_0:\n    goto wallTo_left_1 if top-left-tags\n    goto wallTo_left_1 if top-left-energy\n    mov 0 -> r2\n    goto wallBuild if r7\nwallTo_left_1:\nwallAttack_left:\n    attack left\n    goto loop if r7\nwallBuild:\n    energy -> r0\n    mov 1050 -> r3\n    set-l r0, r3 -> r0\n    goto loop if r0\n    build r1, r2 ; wall\n    goto loop if r7\n"
+        },
+        {
+          "file": "governor.ant",
+          "source": ".class governor\n.size 4400\n.memory 17\n; Independent reproductive centre. Persistent brood cursor and recent enemy alert.\n    mov 1 -> r7\n    mov TILE_BASE -> r6\n    mov ENEMY -> r5\n    mov 30 -> r2\n    mov 16 -> r0\n    load [r0] -> r1\n    goto loop if r1\n    store r7 -> [r0]\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r0\n    set-ge r1, r0 -> r0\n    add r1, r0 -> r1\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\n    harvest\n    move r1\nloop:\n    harvest\n    harvest\n; Broadcast own coordinates to adjacent tiles only when refueling is needed.\n    energy -> r0\n    mov 3200 -> r1\n    set-ge r0, r1 -> r0\n    goto aidDone if r0\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    mov 32768 -> r2\n    add r2, r1 -> r1\n    send top-left, r1\n    send top, r1\n    send top-right, r1\n    send right, r1\n    send bottom-right, r1\n    send bottom, r1\n    send bottom-left, r1\n    send left, r1\naidDone:\n    mov 30 -> r2\n    mov bottom-right-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat0 if r0\n    mov right-tags -> r0\n    set-e r0, r5 -> r0\n    goto threat1 if r0\n    energy -> r3\n    mov 1443 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    mov bottom-left-tags -> r0\n    goto birthnext0 if r0\n    mov 6 -> r1\n    goto choose if r7\nbirthnext0:\n    mov bottom-tags -> r0\n    goto birthnext1 if r0\n    mov 7 -> r1\n    goto choose if r7\nbirthnext1:\n    mov right-tags -> r0\n    goto birthnext2 if r0\n    mov 5 -> r1\n    goto choose if r7\nbirthnext2:\n    mov top-right-tags -> r0\n    goto birthnext3 if r0\n    mov 2 -> r1\n    goto choose if r7\nbirthnext3:\n    goto moveNow if r7\nchoose:\n    mov 15 -> r0\n    load [r0] -> r0\n    goto emergency if r0\nregular:\n    mov 14 -> r0\n    load [r0] -> r4\n    mov 0 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 1 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_builder if r0\n    mov 2 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_scout if r0\n    mov 3 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_worker if r0\n    mov 4 -> r0\n    set-e r4, r0 -> r0\n    goto hatch_legionary if r0\n    goto hatch_scout if r7\nhatch_worker:\n    mov 2069 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn worker, r1\n    goto afterbirth if r7\nhatch_builder:\n    mov 4191 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn builder, r1\n    goto afterbirth if r7\nhatch_scout:\n    mov 1443 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn scout, r1\n    goto afterbirth if r7\nhatch_legionary:\n    mov 3261 -> r0\n    set-l r3, r0 -> r0\n    goto forage if r0\n    spawn legionary, r1\n    goto afterbirth if r7\nemergency:\n    mov 3261 -> r0\n    set-l r3, r0 -> r0\n    goto regular if r0\n    spawn legionary, r1\n    mov 15 -> r0\n    mov 0 -> r1\n    store r1 -> [r0]\n    goto forage if r7\nafterbirth:\n    add r4, r7 -> r4\n    mov 6 -> r0\n    mod r4, r0 -> r4\n    mov 14 -> r0\n    store r4 -> [r0]\n    goto loop if r7\nforage:\n    mov here-energy -> r0\n    goto loop if r0\nmoveNow:\n    set-g bottom-right-energy, r2 -> r0\n    goto food0 if r0\nfoodnext0:\n    set-g right-energy, r2 -> r0\n    goto food1 if r0\nfoodnext1:\n    set-g top-right-energy, r2 -> r0\n    goto food2 if r0\nfoodnext2:\n    set-g top-left-energy, r2 -> r0\n    goto food3 if r0\nfoodnext3:\n; Private origin history and persistent bearing.\n    position -> r0, r1\n    mov 128 -> r2\n    mul r1, r2 -> r1\n    add r0, r1 -> r1\n    add r1, r7 -> r1\n    mov 13 -> r2\n    mod r1, r2 -> r0\n    load [r0] -> r3\n    store r1 -> [r0]\n    set-e r3, r1 -> r3\n    goto navRandom if r3\nnavRemember:\n    mov 13 -> r0\n    load [r0] -> r1\n    goto navDecode if r1\nnavRandom:\n    mov 8 -> r1\n    rand r1 -> r1\n    mov 4 -> r2\n    set-ge r1, r2 -> r2\n    add r1, r2 -> r1\nnavSave:\n    add r1, r7 -> r1\n    mov 13 -> r0\n    store r1 -> [r0]\nnavDecode:\n    sub r1, r7 -> r1\n    mov 30 -> r2\n    mov 0 -> r3\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    harvest\n    mov here-energy -> r0\n    goto loop if r0\n    move r1\n    goto loop if r7\nfood0:\n    mov bottom-right-tags -> r0\n    goto foodnext0 if r0\n    move bottom-right\n    goto loop if r7\nfood1:\n    mov right-tags -> r0\n    goto foodnext1 if r0\n    move right\n    goto loop if r7\nfood2:\n    mov top-right-tags -> r0\n    goto foodnext2 if r0\n    move top-right\n    goto loop if r7\nfood3:\n    mov top-left-tags -> r0\n    goto foodnext3 if r0\n    move top-left\n    goto loop if r7\nthreat0:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack bottom-right\n    goto loop if r7\nthreat1:\n    mov 15 -> r0\n    store r7 -> [r0]\n    attack right\n    goto loop if r7\n"
+        }
+      ],
+      "origin": {
+        "type": "engineering",
+        "parent": "empire",
+        "costs": {
+          "worker": 1419,
+          "scout": 793,
+          "legionary": 2611,
+          "builder": 3541,
+          "governor": 4629
+        },
+        "parameters": {
+          "builderSize": 2500,
+          "builderHistory": 13,
+          "buildReserve": 1050,
+          "builderAidBelow": 1550,
+          "queenAidBelow": 6200,
+          "governorAidBelow": 3200,
+          "workerAidMin": 720,
+          "aidAmount": 350,
+          "builderMessage": 16384,
+          "broodMessage": 32768
+        },
+        "profile": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        }
+      }
+    }
+  ],
+  "arenas": {
+    "rich-cave": {
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": -0.02,
+          "resourceMin": 120,
+          "resourceMax": 1400,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "rich-cave",
+          "sandFraction": 0.18
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 1,
+          "load": 1,
+          "store": 1,
+          "add": 1,
+          "sub": 1,
+          "mul": 1,
+          "div": 1,
+          "mod": 1,
+          "floor": 1,
+          "ceil": 1,
+          "abs": 1,
+          "sqrt": 2,
+          "sin": 2,
+          "cos": 2,
+          "atan2": 2,
+          "set-g": 1,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 1,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "matches": [
+        {
+          "a": "engineers",
+          "b": "champion-1",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 14780,
+          "teams": [
+            {
+              "count": 17,
+              "awake": 8,
+              "energy": 9998
+            },
+            {
+              "count": 9,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            220801430,
+            131180279
+          ],
+          "meanEnergy": [
+            14939.203653585926,
+            8875.526319350474
+          ],
+          "metrics": {
+            "spawns": 45,
+            "kills": 21,
+            "moves": 11491,
+            "harvested": 363029,
+            "transferred": 8496,
+            "stolen": 1406,
+            "fees": 355678,
+            "spawnOverhead": 6393,
+            "buildAttempts": 2,
+            "builds": 2
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 6,
+              "scout": 6,
+              "legionary": 2,
+              "builder": 3,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 6,
+              "scout": 6,
+              "legionary": 2,
+              "builder": 3,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 2,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 2,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 160
+            }
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 20676,
+          "teams": [
+            {
+              "count": 26,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 35,
+              "awake": 7,
+              "energy": 8212
+            }
+          ],
+          "energyIntegral": [
+            277224255,
+            373811633
+          ],
+          "meanEnergy": [
+            13408.021619268717,
+            18079.49472818727
+          ],
+          "metrics": {
+            "spawns": 97,
+            "kills": 38,
+            "moves": 21095,
+            "harvested": 710809,
+            "transferred": 42312,
+            "stolen": 35740,
+            "fees": 668088,
+            "spawnOverhead": 13188,
+            "buildAttempts": 4,
+            "builds": 4
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 16,
+              "scout": 15,
+              "legionary": 6,
+              "builder": 5,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 8,
+              "scout": 9,
+              "legionary": 3,
+              "builder": 3,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 4,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 4,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 1750,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 5,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 120,
+              "governor": 0,
+              "builder": 167
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "champion-2",
+          "seed": "engineers-v1-0",
+          "winner": null,
+          "reason": "Cycle limit reached",
+          "cycles": 24000,
+          "teams": [
+            {
+              "count": 49,
+              "awake": 9,
+              "energy": 11428
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 2325
+            }
+          ],
+          "energyIntegral": [
+            502427735,
+            293102193
+          ],
+          "meanEnergy": [
+            20934.48895833333,
+            12212.591375
+          ],
+          "metrics": {
+            "spawns": 62,
+            "kills": 12,
+            "moves": 23232,
+            "harvested": 752154,
+            "transferred": 35832,
+            "stolen": 26488,
+            "fees": 709486,
+            "spawnOverhead": 14278,
+            "buildAttempts": 7,
+            "builds": 7
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 20,
+              "scout": 19,
+              "legionary": 6,
+              "builder": 7,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 12,
+              "scout": 14,
+              "legionary": 3,
+              "builder": 6,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 7,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 7,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 1050,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 3,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 360,
+              "governor": 0,
+              "builder": 902
+            }
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 16158,
+          "teams": [
+            {
+              "count": 8,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 47,
+              "awake": 20,
+              "energy": 30546
+            }
+          ],
+          "energyIntegral": [
+            262211683,
+            528282286
+          ],
+          "meanEnergy": [
+            16227.978895902957,
+            32694.781903700954
+          ],
+          "metrics": {
+            "spawns": 68,
+            "kills": 15,
+            "moves": 20566,
+            "harvested": 727790,
+            "transferred": 46600,
+            "stolen": 58270,
+            "fees": 660468,
+            "spawnOverhead": 15172,
+            "buildAttempts": 1,
+            "builds": 1
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 22,
+              "scout": 18,
+              "legionary": 8,
+              "builder": 7,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 14,
+              "scout": 13,
+              "legionary": 4,
+              "builder": 6,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 1,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 1,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 1750,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 5,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 600,
+              "governor": 0,
+              "builder": 751
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "champion-3",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 20480,
+          "teams": [
+            {
+              "count": 13,
+              "awake": 2,
+              "energy": 3129
+            },
+            {
+              "count": 25,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            178527776,
+            153135796
+          ],
+          "meanEnergy": [
+            8717.1765625,
+            7477.3337890625
+          ],
+          "metrics": {
+            "spawns": 49,
+            "kills": 13,
+            "moves": 14735,
+            "harvested": 340012,
+            "transferred": 10260,
+            "stolen": 3096,
+            "fees": 340328,
+            "spawnOverhead": 3985,
+            "buildAttempts": 2,
+            "builds": 2
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 5,
+              "scout": 4,
+              "legionary": 1,
+              "builder": 2,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 5,
+              "scout": 4,
+              "legionary": 1,
+              "builder": 2,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 2,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 2,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 350,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 1,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 41
+            }
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 10137,
+          "teams": [
+            {
+              "count": 32,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 25,
+              "awake": 21,
+              "energy": 21400
+            }
+          ],
+          "energyIntegral": [
+            184600428,
+            243402963
+          ],
+          "meanEnergy": [
+            18210.558153299793,
+            24011.340929269016
+          ],
+          "metrics": {
+            "spawns": 69,
+            "kills": 14,
+            "moves": 23347,
+            "harvested": 550036,
+            "transferred": 21773,
+            "stolen": 13611,
+            "fees": 516839,
+            "spawnOverhead": 6867,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 10,
+              "scout": 9,
+              "legionary": 3,
+              "builder": 3,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 10,
+              "scout": 9,
+              "legionary": 3,
+              "builder": 3,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 120,
+              "governor": 0,
+              "builder": 106
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "federation",
+          "seed": "engineers-v1-0",
+          "winner": null,
+          "reason": "Cycle limit reached",
+          "cycles": 24000,
+          "teams": [
+            {
+              "count": 11,
+              "awake": 1,
+              "energy": 223
+            },
+            {
+              "count": 65,
+              "awake": 3,
+              "energy": 1857
+            }
+          ],
+          "energyIntegral": [
+            170411819,
+            506335059
+          ],
+          "meanEnergy": [
+            7100.492458333333,
+            21097.294125
+          ],
+          "metrics": {
+            "spawns": 83,
+            "kills": 9,
+            "moves": 30234,
+            "harvested": 804809,
+            "transferred": 16929,
+            "stolen": 29202,
+            "fees": 804211,
+            "spawnOverhead": 6348,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 4,
+              "scout": 4,
+              "legionary": 2,
+              "builder": 2,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 4,
+              "scout": 4,
+              "legionary": 2,
+              "builder": 2,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 120,
+              "governor": 0,
+              "builder": 140
+            }
+          }
+        },
+        {
+          "a": "federation",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 19331,
+          "teams": [
+            {
+              "count": 44,
+              "awake": 9,
+              "energy": 11215
+            },
+            {
+              "count": 12,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            445876259,
+            193264192
+          ],
+          "meanEnergy": [
+            23065.34886969117,
+            9997.630334695566
+          ],
+          "metrics": {
+            "spawns": 67,
+            "kills": 13,
+            "moves": 26416,
+            "harvested": 732222,
+            "transferred": 19060,
+            "stolen": 47366,
+            "fees": 714916,
+            "spawnOverhead": 6171,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 6,
+              "scout": 5,
+              "legionary": 3,
+              "builder": 2,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 6,
+              "scout": 5,
+              "legionary": 3,
+              "builder": 2,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 350
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 1
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 40
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "empire",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 19053,
+          "teams": [
+            {
+              "count": 42,
+              "awake": 5,
+              "energy": 5600
+            },
+            {
+              "count": 63,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            326672652,
+            482257315
+          ],
+          "meanEnergy": [
+            17145.47063454574,
+            25311.358578701518
+          ],
+          "metrics": {
+            "spawns": 120,
+            "kills": 17,
+            "moves": 29940,
+            "harvested": 981720,
+            "transferred": 33449,
+            "stolen": 50497,
+            "fees": 951367,
+            "spawnOverhead": 18123,
+            "buildAttempts": 5,
+            "builds": 5
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 17,
+              "scout": 15,
+              "legionary": 8,
+              "builder": 5,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 7,
+              "scout": 8,
+              "legionary": 6,
+              "builder": 3,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 4,
+              "wall": 1
+            },
+            "successes": {
+              "passage": 4,
+              "wall": 1
+            },
+            "priorityAid": {
+              "queen": 3150,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 9,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 489,
+              "governor": 0,
+              "builder": 295
+            }
+          }
+        },
+        {
+          "a": "empire",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 13583,
+          "teams": [
+            {
+              "count": 24,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 31,
+              "awake": 16,
+              "energy": 18209
+            }
+          ],
+          "energyIntegral": [
+            175933781,
+            304609840
+          ],
+          "meanEnergy": [
+            12952.498049031878,
+            22425.814621217698
+          ],
+          "metrics": {
+            "spawns": 59,
+            "kills": 6,
+            "moves": 15453,
+            "harvested": 546144,
+            "transferred": 15692,
+            "stolen": 5453,
+            "fees": 526191,
+            "spawnOverhead": 10844,
+            "buildAttempts": 2,
+            "builds": 2
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 12,
+              "scout": 12,
+              "legionary": 4,
+              "builder": 4,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 9,
+              "scout": 9,
+              "legionary": 4,
+              "builder": 3,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 2,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 2,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 2800,
+              "governor": 0,
+              "builder": 350
+            },
+            "priorityEvents": {
+              "queen": 8,
+              "governor": 0,
+              "builder": 1
+            },
+            "ordinaryAid": {
+              "queen": 240,
+              "governor": 0,
+              "builder": 348
+            }
+          }
+        }
+      ],
+      "summary": {
+        "played": 10,
+        "wins": 7,
+        "draws": 2,
+        "losses": 1,
+        "points": 23,
+        "births": {
+          "queen": 10,
+          "worker": 118,
+          "scout": 107,
+          "legionary": 43,
+          "builder": 40,
+          "governor": 0
+        },
+        "peak": {
+          "queen": 1,
+          "worker": 14,
+          "scout": 14,
+          "legionary": 6,
+          "builder": 6,
+          "governor": 0
+        },
+        "attempts": {
+          "passage": 22,
+          "wall": 1
+        },
+        "successes": {
+          "passage": 22,
+          "wall": 1
+        },
+        "priorityAid": {
+          "queen": 10850,
+          "governor": 0,
+          "builder": 700
+        },
+        "priorityEvents": {
+          "queen": 31,
+          "governor": 0,
+          "builder": 2
+        },
+        "ordinaryAid": {
+          "queen": 2049,
+          "governor": 0,
+          "builder": 2950
+        }
+      },
+      "opponents": [
+        {
+          "id": "champion-1",
+          "played": 2,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "points": 6,
+          "births": {
+            "queen": 2,
+            "worker": 22,
+            "scout": 21,
+            "legionary": 8,
+            "builder": 8,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 8,
+            "scout": 9,
+            "legionary": 3,
+            "builder": 3,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 6,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 6,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 1750,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 5,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 120,
+            "governor": 0,
+            "builder": 327
+          }
+        },
+        {
+          "id": "champion-2",
+          "played": 2,
+          "wins": 1,
+          "draws": 1,
+          "losses": 0,
+          "points": 4,
+          "births": {
+            "queen": 2,
+            "worker": 42,
+            "scout": 37,
+            "legionary": 14,
+            "builder": 14,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 14,
+            "scout": 14,
+            "legionary": 4,
+            "builder": 6,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 8,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 8,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 2800,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 8,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 960,
+            "governor": 0,
+            "builder": 1653
+          }
+        },
+        {
+          "id": "champion-3",
+          "played": 2,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "points": 6,
+          "births": {
+            "queen": 2,
+            "worker": 15,
+            "scout": 13,
+            "legionary": 4,
+            "builder": 5,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 10,
+            "scout": 9,
+            "legionary": 3,
+            "builder": 3,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 2,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 2,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 350,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 1,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 120,
+            "governor": 0,
+            "builder": 147
+          }
+        },
+        {
+          "id": "federation",
+          "played": 2,
+          "wins": 0,
+          "draws": 1,
+          "losses": 1,
+          "points": 1,
+          "births": {
+            "queen": 2,
+            "worker": 10,
+            "scout": 9,
+            "legionary": 5,
+            "builder": 4,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 6,
+            "scout": 5,
+            "legionary": 3,
+            "builder": 2,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 0,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 0,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 350
+          },
+          "priorityEvents": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 1
+          },
+          "ordinaryAid": {
+            "queen": 120,
+            "governor": 0,
+            "builder": 180
+          }
+        },
+        {
+          "id": "empire",
+          "played": 2,
+          "wins": 2,
+          "draws": 0,
+          "losses": 0,
+          "points": 6,
+          "births": {
+            "queen": 2,
+            "worker": 29,
+            "scout": 27,
+            "legionary": 12,
+            "builder": 9,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 9,
+            "scout": 9,
+            "legionary": 6,
+            "builder": 3,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 6,
+            "wall": 1
+          },
+          "successes": {
+            "passage": 6,
+            "wall": 1
+          },
+          "priorityAid": {
+            "queen": 5950,
+            "governor": 0,
+            "builder": 350
+          },
+          "priorityEvents": {
+            "queen": 17,
+            "governor": 0,
+            "builder": 1
+          },
+          "ordinaryAid": {
+            "queen": 729,
+            "governor": 0,
+            "builder": 643
+          }
+        }
+      ]
+    },
+    "desert": {
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.43,
+          "resourceThreshold": 0.33,
+          "resourceMin": 45,
+          "resourceMax": 350,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "desert",
+          "sandFraction": 0.65
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 1,
+          "load": 1,
+          "store": 1,
+          "add": 1,
+          "sub": 1,
+          "mul": 1,
+          "div": 1,
+          "mod": 1,
+          "floor": 1,
+          "ceil": 1,
+          "abs": 1,
+          "sqrt": 2,
+          "sin": 2,
+          "cos": 2,
+          "atan2": 2,
+          "set-g": 1,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 1,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "matches": [
+        {
+          "a": "engineers",
+          "b": "champion-1",
+          "seed": "engineers-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 3205,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 2773
+            }
+          ],
+          "energyIntegral": [
+            10689252,
+            15622951
+          ],
+          "meanEnergy": [
+            3335.180031201248,
+            4874.555694227769
+          ],
+          "metrics": {
+            "spawns": 4,
+            "kills": 0,
+            "moves": 570,
+            "harvested": 3354,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 15251,
+            "spawnOverhead": 1330,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 3387,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 3168
+            },
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            17012300,
+            10450868
+          ],
+          "meanEnergy": [
+            5022.822556834957,
+            3085.5825214053734
+          ],
+          "metrics": {
+            "spawns": 4,
+            "kills": 0,
+            "moves": 623,
+            "harvested": 3945,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 15447,
+            "spawnOverhead": 1330,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "champion-2",
+          "seed": "engineers-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 4099,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 2,
+              "awake": 1,
+              "energy": 1369
+            }
+          ],
+          "energyIntegral": [
+            11468810,
+            19716091
+          ],
+          "meanEnergy": [
+            2797.953159307148,
+            4809.975847767748
+          ],
+          "metrics": {
+            "spawns": 3,
+            "kills": 0,
+            "moves": 656,
+            "harvested": 5198,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 18546,
+            "spawnOverhead": 1283,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 3387,
+          "teams": [
+            {
+              "count": 2,
+              "awake": 1,
+              "energy": 2855
+            },
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            17601326,
+            11366210
+          ],
+          "meanEnergy": [
+            5196.730439917331,
+            3355.8340714496603
+          ],
+          "metrics": {
+            "spawns": 3,
+            "kills": 0,
+            "moves": 468,
+            "harvested": 3502,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 15364,
+            "spawnOverhead": 1283,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "champion-3",
+          "seed": "engineers-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 3205,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 4,
+              "awake": 1,
+              "energy": 2572
+            }
+          ],
+          "energyIntegral": [
+            10690816,
+            14205433
+          ],
+          "meanEnergy": [
+            3335.668018720749,
+            4432.272386895475
+          ],
+          "metrics": {
+            "spawns": 5,
+            "kills": 0,
+            "moves": 816,
+            "harvested": 4564,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 16721,
+            "spawnOverhead": 1271,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 3387,
+          "teams": [
+            {
+              "count": 4,
+              "awake": 1,
+              "energy": 2117
+            },
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            14646999,
+            10693685
+          ],
+          "meanEnergy": [
+            4324.475642161205,
+            3157.27339828757
+          ],
+          "metrics": {
+            "spawns": 5,
+            "kills": 0,
+            "moves": 595,
+            "harvested": 3194,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 15806,
+            "spawnOverhead": 1271,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "federation",
+          "seed": "engineers-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 3205,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 1125
+            }
+          ],
+          "energyIntegral": [
+            10690816,
+            10195482
+          ],
+          "meanEnergy": [
+            3335.668018720749,
+            3181.117628705148
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 772,
+            "harvested": 3742,
+            "transferred": 100,
+            "stolen": 0,
+            "fees": 17071,
+            "spawnOverhead": 1446,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "federation",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 3387,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 1203
+            },
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            11631811,
+            10693685
+          ],
+          "meanEnergy": [
+            3434.251845290818,
+            3157.27339828757
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 709,
+            "harvested": 4001,
+            "transferred": 100,
+            "stolen": 0,
+            "fees": 17352,
+            "spawnOverhead": 1446,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "empire",
+          "seed": "engineers-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 3205,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 2340
+            }
+          ],
+          "energyIntegral": [
+            10686981,
+            14798841
+          ],
+          "meanEnergy": [
+            3334.471450858034,
+            4617.423088923557
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 884,
+            "harvested": 9063,
+            "transferred": 120,
+            "stolen": 0,
+            "fees": 21139,
+            "spawnOverhead": 1584,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 0,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "empire",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 3988,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 3,
+              "awake": 1,
+              "energy": 1280
+            }
+          ],
+          "energyIntegral": [
+            12293488,
+            14832657
+          ],
+          "meanEnergy": [
+            3082.6198595787364,
+            3719.32221664995
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 2,
+            "moves": 840,
+            "harvested": 8228,
+            "transferred": 120,
+            "stolen": 2744,
+            "fees": 21364,
+            "spawnOverhead": 1584,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "played": 10,
+        "wins": 1,
+        "draws": 0,
+        "losses": 9,
+        "points": 3,
+        "births": {
+          "queen": 10,
+          "worker": 10,
+          "scout": 1,
+          "legionary": 0,
+          "builder": 10,
+          "governor": 0
+        },
+        "peak": {
+          "queen": 1,
+          "worker": 1,
+          "scout": 1,
+          "legionary": 0,
+          "builder": 1,
+          "governor": 0
+        },
+        "attempts": {
+          "passage": 0,
+          "wall": 0
+        },
+        "successes": {
+          "passage": 0,
+          "wall": 0
+        },
+        "priorityAid": {
+          "queen": 0,
+          "governor": 0,
+          "builder": 0
+        },
+        "priorityEvents": {
+          "queen": 0,
+          "governor": 0,
+          "builder": 0
+        },
+        "ordinaryAid": {
+          "queen": 0,
+          "governor": 0,
+          "builder": 0
+        }
+      },
+      "opponents": [
+        {
+          "id": "champion-1",
+          "played": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "points": 0,
+          "births": {
+            "queen": 2,
+            "worker": 2,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 1,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 0,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 0,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          }
+        },
+        {
+          "id": "champion-2",
+          "played": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "points": 0,
+          "births": {
+            "queen": 2,
+            "worker": 2,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 1,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 0,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 0,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          }
+        },
+        {
+          "id": "champion-3",
+          "played": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "points": 0,
+          "births": {
+            "queen": 2,
+            "worker": 2,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 1,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 0,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 0,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          }
+        },
+        {
+          "id": "federation",
+          "played": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "points": 0,
+          "births": {
+            "queen": 2,
+            "worker": 2,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 1,
+            "scout": 0,
+            "legionary": 0,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 0,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 0,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          }
+        },
+        {
+          "id": "empire",
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "points": 3,
+          "births": {
+            "queen": 2,
+            "worker": 2,
+            "scout": 1,
+            "legionary": 0,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 1,
+            "scout": 1,
+            "legionary": 0,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 0,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 0,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          }
+        }
+      ]
+    },
+    "maze": {
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": 0.08,
+          "resourceMin": 100,
+          "resourceMax": 850,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "maze",
+          "sandFraction": 0.12
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 1,
+          "load": 1,
+          "store": 1,
+          "add": 1,
+          "sub": 1,
+          "mul": 1,
+          "div": 1,
+          "mod": 1,
+          "floor": 1,
+          "ceil": 1,
+          "abs": 1,
+          "sqrt": 2,
+          "sin": 2,
+          "cos": 2,
+          "atan2": 2,
+          "set-g": 1,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 1,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "matches": [
+        {
+          "a": "engineers",
+          "b": "champion-1",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 5430,
+          "teams": [
+            {
+              "count": 6,
+              "awake": 2,
+              "energy": 3595
+            },
+            {
+              "count": 6,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            23397373,
+            23635666
+          ],
+          "meanEnergy": [
+            4308.90847145488,
+            4352.793001841621
+          ],
+          "metrics": {
+            "spawns": 10,
+            "kills": 0,
+            "moves": 842,
+            "harvested": 22859,
+            "transferred": 0,
+            "stolen": 0,
+            "fees": 33331,
+            "spawnOverhead": 1933,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "champion-1",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "champion-1",
+          "reason": "Opponent has no active ants",
+          "cycles": 4211,
+          "teams": [
+            {
+              "count": 12,
+              "awake": 5,
+              "energy": 7587
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            38647953,
+            18658699
+          ],
+          "meanEnergy": [
+            9177.856328663025,
+            4430.94253146521
+          ],
+          "metrics": {
+            "spawns": 15,
+            "kills": 0,
+            "moves": 1188,
+            "harvested": 35101,
+            "transferred": 350,
+            "stolen": 0,
+            "fees": 41480,
+            "spawnOverhead": 2034,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 350,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 1,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "champion-2",
+          "seed": "engineers-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 8421,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            },
+            {
+              "count": 2,
+              "awake": 1,
+              "energy": 203
+            }
+          ],
+          "energyIntegral": [
+            33026898,
+            37193721
+          ],
+          "meanEnergy": [
+            3921.9686498040614,
+            4416.781973637335
+          ],
+          "metrics": {
+            "spawns": 5,
+            "kills": 0,
+            "moves": 735,
+            "harvested": 22071,
+            "transferred": 350,
+            "stolen": 0,
+            "fees": 36295,
+            "spawnOverhead": 1573,
+            "buildAttempts": 1,
+            "builds": 1
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 1,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 1,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 350,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 1,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "champion-2",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "champion-2",
+          "reason": "Opponent has no active ants",
+          "cycles": 4793,
+          "teams": [
+            {
+              "count": 3,
+              "awake": 3,
+              "energy": 2895
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            32269642,
+            18800524
+          ],
+          "meanEnergy": [
+            6732.660546630503,
+            3922.496140204465
+          ],
+          "metrics": {
+            "spawns": 6,
+            "kills": 0,
+            "moves": 881,
+            "harvested": 22100,
+            "transferred": 192,
+            "stolen": 0,
+            "fees": 33587,
+            "spawnOverhead": 1618,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 120,
+              "governor": 0,
+              "builder": 72
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "champion-3",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 6932,
+          "teams": [
+            {
+              "count": 8,
+              "awake": 1,
+              "energy": 1894
+            },
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            30658963,
+            25313111
+          ],
+          "meanEnergy": [
+            4422.816358915176,
+            3651.631708020773
+          ],
+          "metrics": {
+            "spawns": 10,
+            "kills": 0,
+            "moves": 1141,
+            "harvested": 27533,
+            "transferred": 470,
+            "stolen": 0,
+            "fees": 39613,
+            "spawnOverhead": 2026,
+            "buildAttempts": 0,
+            "builds": 0
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 3,
+              "scout": 2,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 0,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 0,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 350,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 1,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 120,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "champion-3",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "champion-3",
+          "reason": "Opponent has no active ants",
+          "cycles": 3985,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 2,
+              "energy": 3218
+            },
+            {
+              "count": 4,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            18956303,
+            17666438
+          ],
+          "meanEnergy": [
+            4756.91417816813,
+            4433.234127979925
+          ],
+          "metrics": {
+            "spawns": 7,
+            "kills": 0,
+            "moves": 777,
+            "harvested": 16172,
+            "transferred": 470,
+            "stolen": 0,
+            "fees": 27615,
+            "spawnOverhead": 1339,
+            "buildAttempts": 3,
+            "builds": 3
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 1,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 3,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 3,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 350,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 1,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 120
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "federation",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 5431,
+          "teams": [
+            {
+              "count": 7,
+              "awake": 2,
+              "energy": 3039
+            },
+            {
+              "count": 6,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            27372691,
+            24673373
+          ],
+          "meanEnergy": [
+            5040.083041797091,
+            4543.062603572086
+          ],
+          "metrics": {
+            "spawns": 11,
+            "kills": 0,
+            "moves": 1067,
+            "harvested": 29575,
+            "transferred": 201,
+            "stolen": 0,
+            "fees": 40428,
+            "spawnOverhead": 2008,
+            "buildAttempts": 1,
+            "builds": 1
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 2,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 1,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 1,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "federation",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "federation",
+          "reason": "Opponent has no active ants",
+          "cycles": 4807,
+          "teams": [
+            {
+              "count": 5,
+              "awake": 1,
+              "energy": 644
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            17287631,
+            18001408
+          ],
+          "meanEnergy": [
+            3596.3451216975245,
+            3744.8321198252547
+          ],
+          "metrics": {
+            "spawns": 8,
+            "kills": 0,
+            "moves": 910,
+            "harvested": 19790,
+            "transferred": 890,
+            "stolen": 0,
+            "fees": 33410,
+            "spawnOverhead": 1736,
+            "buildAttempts": 1,
+            "builds": 1
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 1,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 1,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 350,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 1,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 240
+            }
+          }
+        },
+        {
+          "a": "engineers",
+          "b": "empire",
+          "seed": "engineers-v1-0",
+          "winner": "engineers",
+          "reason": "Opponent has no active ants",
+          "cycles": 5520,
+          "teams": [
+            {
+              "count": 9,
+              "awake": 4,
+              "energy": 3614
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            25312577,
+            26613809
+          ],
+          "meanEnergy": [
+            4585.611775362318,
+            4821.342210144928
+          ],
+          "metrics": {
+            "spawns": 12,
+            "kills": 0,
+            "moves": 705,
+            "harvested": 26658,
+            "transferred": 8,
+            "stolen": 0,
+            "fees": 36617,
+            "spawnOverhead": 2427,
+            "buildAttempts": 2,
+            "builds": 2
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 3,
+              "scout": 3,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 2,
+              "legionary": 1,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 2,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 2,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        },
+        {
+          "a": "empire",
+          "b": "engineers",
+          "seed": "engineers-v1-0",
+          "winner": "empire",
+          "reason": "Opponent has no active ants",
+          "cycles": 8965,
+          "teams": [
+            {
+              "count": 13,
+              "awake": 4,
+              "energy": 3352
+            },
+            {
+              "count": 5,
+              "awake": 0,
+              "energy": 0
+            }
+          ],
+          "energyIntegral": [
+            60153588,
+            29696949
+          ],
+          "meanEnergy": [
+            6709.825766871166,
+            3312.5431121026213
+          ],
+          "metrics": {
+            "spawns": 16,
+            "kills": 0,
+            "moves": 1771,
+            "harvested": 60059,
+            "transferred": 1173,
+            "stolen": 0,
+            "fees": 69698,
+            "spawnOverhead": 2659,
+            "buildAttempts": 1,
+            "builds": 1
+          },
+          "engineers": {
+            "births": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "peak": {
+              "queen": 1,
+              "worker": 2,
+              "scout": 1,
+              "legionary": 0,
+              "builder": 1,
+              "governor": 0
+            },
+            "attempts": {
+              "passage": 1,
+              "wall": 0
+            },
+            "successes": {
+              "passage": 1,
+              "wall": 0
+            },
+            "priorityAid": {
+              "queen": 700,
+              "governor": 0,
+              "builder": 0
+            },
+            "priorityEvents": {
+              "queen": 2,
+              "governor": 0,
+              "builder": 0
+            },
+            "ordinaryAid": {
+              "queen": 0,
+              "governor": 0,
+              "builder": 0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "played": 10,
+        "wins": 4,
+        "draws": 0,
+        "losses": 6,
+        "points": 12,
+        "births": {
+          "queen": 10,
+          "worker": 21,
+          "scout": 14,
+          "legionary": 4,
+          "builder": 10,
+          "governor": 0
+        },
+        "peak": {
+          "queen": 1,
+          "worker": 2,
+          "scout": 2,
+          "legionary": 1,
+          "builder": 1,
+          "governor": 0
+        },
+        "attempts": {
+          "passage": 9,
+          "wall": 0
+        },
+        "successes": {
+          "passage": 9,
+          "wall": 0
+        },
+        "priorityAid": {
+          "queen": 2450,
+          "governor": 0,
+          "builder": 0
+        },
+        "priorityEvents": {
+          "queen": 7,
+          "governor": 0,
+          "builder": 0
+        },
+        "ordinaryAid": {
+          "queen": 240,
+          "governor": 0,
+          "builder": 432
+        }
+      },
+      "opponents": [
+        {
+          "id": "champion-1",
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "points": 3,
+          "births": {
+            "queen": 2,
+            "worker": 4,
+            "scout": 2,
+            "legionary": 1,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 2,
+            "scout": 1,
+            "legionary": 1,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 0,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 0,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 350,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 1,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          }
+        },
+        {
+          "id": "champion-2",
+          "played": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "points": 0,
+          "births": {
+            "queen": 2,
+            "worker": 4,
+            "scout": 2,
+            "legionary": 0,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 2,
+            "scout": 1,
+            "legionary": 0,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 1,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 1,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 350,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 1,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 120,
+            "governor": 0,
+            "builder": 72
+          }
+        },
+        {
+          "id": "champion-3",
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "points": 3,
+          "births": {
+            "queen": 2,
+            "worker": 4,
+            "scout": 3,
+            "legionary": 1,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 2,
+            "scout": 1,
+            "legionary": 1,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 3,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 3,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 700,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 2,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 120,
+            "governor": 0,
+            "builder": 120
+          }
+        },
+        {
+          "id": "federation",
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "points": 3,
+          "births": {
+            "queen": 2,
+            "worker": 4,
+            "scout": 3,
+            "legionary": 1,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 2,
+            "scout": 1,
+            "legionary": 1,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 2,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 2,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 350,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 1,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 240
+          }
+        },
+        {
+          "id": "empire",
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "points": 3,
+          "births": {
+            "queen": 2,
+            "worker": 5,
+            "scout": 4,
+            "legionary": 1,
+            "builder": 2,
+            "governor": 0
+          },
+          "peak": {
+            "queen": 1,
+            "worker": 2,
+            "scout": 2,
+            "legionary": 1,
+            "builder": 1,
+            "governor": 0
+          },
+          "attempts": {
+            "passage": 3,
+            "wall": 0
+          },
+          "successes": {
+            "passage": 3,
+            "wall": 0
+          },
+          "priorityAid": {
+            "queen": 700,
+            "governor": 0,
+            "builder": 0
+          },
+          "priorityEvents": {
+            "queen": 2,
+            "governor": 0,
+            "builder": 0
+          },
+          "ordinaryAid": {
+            "queen": 0,
+            "governor": 0,
+            "builder": 0
+          }
+        }
+      ]
+    }
+  }
+}

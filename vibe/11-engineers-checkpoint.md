@@ -1,0 +1,9 @@
+# Stage 11 checkpoint — Engineers
+
+**Base:** 15650ae (stage 10). **Status:** implemented, automated verification passed; real browser rendering pending. User authorized the sixth colony; no new rules/settings changed. See D41–D43 in spec, 11-engineers.md, 11-engineers-report.md, and the full report and benchmark under tournament/engineers/.
+
+Expected state: six selectable colonies; all original five unchanged. New colony has queen, worker, scout, legionary, builder and governor. Builder size 2,500, memory 14, 469 executable instructions, reproducible default spawn cost 3,642. It shifts sand laterally from selected bearings, and rear sand toward hostile flanks or outward from requested brood positions. Workers prioritize coordinate-coded requests, threshold 680 and donation attempt 350. Queen/governor use locally observed sand or abundant resource gating for builder slots, otherwise spawn scout. No sender authentication or global knowledge added.
+
+72/72 baseline tests, 83/83 final tests. Pilot 30 and final 60 mirrored matches, all completed without runtime faults. Final: 21 passage relocations, 3 wall placements, 37,450 priority energy to queens, 700 to builders. Engineers won 20, drew 10 and lost 30 final games; Desert remains weak; no governor births recorded in final benchmark. No local optimum claim. Both versions preserved in benchmark JSON; current exact classes in tournament/engineers/colonies.
+
+Manual acceptance: open index.html, select Engineers and test both Rich Cave and Maze; observe builder marker, sand moves, and six class editor files. Actual Chromium executable unavailable. Further balancing, optimizing the brood rotation/governor affordability, stronger proximity cooperation, and designing better wall geometries are possible later stages only on user authorization.

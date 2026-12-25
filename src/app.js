@@ -134,6 +134,7 @@
      if(a.cls.name===sim.colonies[a.team].queen){
        ctx.strokeStyle='#f1f4d7';ctx.lineWidth=.07;ctx.beginPath();ctx.arc(x+.5,y+.5,r-.09,0,Math.PI*2);ctx.stroke();
      }
+     if(a.cls.name==='builder'){ctx.fillStyle='#f1f4d7';ctx.fillRect(x+.5-.105,y+.5-.105,.21,.21);}
      const d=a.lastDir,dx=C.DX[d],dy=C.DY[d],norm=Math.hypot(dx,dy)||1;
      if(d!==4){ctx.fillStyle='#1d2e23';ctx.beginPath();ctx.arc(x+.5+dx/norm*r*.43,y+.5+dy/norm*r*.43,.085,0,Math.PI*2);ctx.fill();}
    }

@@ -1,8 +1,8 @@
 (function(root,factory){
  const node=typeof module==='object'&&module.exports;
- const api=factory(node?require('./champions.js'):root.AntGame.Champions,node?require('./challenger.js'):root.AntGame.Challenger,node?require('./empire.js'):root.AntGame.Empire);
+ const api=factory(node?require('./champions.js'):root.AntGame.Champions,node?require('./challenger.js'):root.AntGame.Challenger,node?require('./empire.js'):root.AntGame.Empire,node?require('./engineers.js'):root.AntGame.Engineers);
  if(node)module.exports=api;else root.AntGame.Colonies=api;
-})(globalThis,function(champions,challenger,empire){
+})(globalThis,function(champions,challenger,empire,engineers){
  'use strict';
  const queen=(worker,size,threshold)=>`.class queen
 .size ${size}
@@ -83,7 +83,8 @@ loop:
      return line;
    }).join('\n');
  }
- function builtins(){return archivedBuiltins().map(c=>({...c,classes:c.classes.map(f=>({...f,source:migrateSource(f.source)}))}));}
+ function terrainBuiltins(){return archivedBuiltins().map(c=>({...c,classes:c.classes.map(f=>({...f,source:migrateSource(f.source)}))}));}
+ function builtins(){return [...terrainBuiltins(),copy(engineers)];}
  function legacyBuiltins(){return copy(builtin);}
  function starter(name='worker'){
    return `.class ${name}
@@ -100,5 +101,5 @@ loop:
     goto loop if r7
 `;
  }
- return Object.freeze({builtins,archivedBuiltins,legacyBuiltins,starter});
+ return Object.freeze({builtins,terrainBuiltins,archivedBuiltins,legacyBuiltins,starter,migrateSource});
 });
