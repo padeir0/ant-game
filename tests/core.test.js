@@ -25,7 +25,7 @@ goto start if r1`).source;
   ['sense -> r0, r0, r1',/distinct/],['add r0,,r1 -> r2',/operand count/],['move 9',/Direction/]
  ])assert.throws(()=>A.compileClass(code('bad',20,0,body).source,config(),'bad.ant'),error);
  assert.throws(()=>A.compileColony(cl('bad',200,'spawn missing, left')),/Unknown spawn class/);
- assert.throws(()=>C.validate({costs:{move:0}}),/costs.move/);
+ assert.throws(()=>C.validate({costs:{move:-1}}),/costs.move/);
 });
 test('VM float arithmetic, floor/ceil, private memory, conditional goto and nonfinite faults',()=>{
  const f=fixture(cl('A',100,`mov 1 -> r0

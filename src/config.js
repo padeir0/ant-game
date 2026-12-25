@@ -42,9 +42,12 @@
   const MAP_TYPES=freeze({'rich-cave':{name:'Rich Cave',world:{obstacleThreshold:.18,resourceThreshold:-.02,resourceMin:120,resourceMax:1400,sandFraction:.18}},
     desert:{name:'Desert',world:{obstacleThreshold:.43,resourceThreshold:.33,resourceMin:45,resourceMax:350,sandFraction:.65}},
     maze:{name:'Maze',world:{obstacleThreshold:.18,resourceThreshold:.08,resourceMin:100,resourceMax:850,sandFraction:.12}}});
-  const DEFAULT=freeze({...LEGACY,world:{...LEGACY.world,type:'rich-cave',sandFraction:.18},
+  // Stage 10–12 terrain benchmark profile; retain original paid arithmetic.
+  const TERRAIN_HISTORICAL=freeze({...LEGACY,world:{...LEGACY.world,type:'rich-cave',sandFraction:.18},
     limits:{...LEGACY.limits,maxCycles:24000},costs:{...LEGACY.costs,build:100},
     build:{minSize:2200},marking:{maxTtl:1200,costPerCycle:.04}});
+  const FREE_OPS=Object.freeze(['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2']);
+  const DEFAULT=freeze({...TERRAIN_HISTORICAL,costs:{...TERRAIN_HISTORICAL.costs,...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
   const isLegacy=c=>!!c&&Object.keys(LEGACY).every(k=>Object.hasOwn(c,k))&&!Object.hasOwn(c,'build')&&!Object.hasOwn(c,'marking')&&!Object.hasOwn(c.world||{},'type')&&!Object.hasOwn(c.costs||{},'build');
   function withMap(config,type){
     if(!Object.hasOwn(MAP_TYPES,type))throw Error('Unknown map type '+type);
@@ -86,7 +89,7 @@
     number(l.maxCycles,'limits.maxCycles',1,1000000,true); number(l.maxAnts,'limits.maxAnts',2,2048,true);
     number(l.maxSize,'limits.maxSize',1,10000000,true); number(l.maxMemory,'limits.maxMemory',0,8192,true);
     number(l.maxInstructions,'limits.maxInstructions',1,4096,true); number(l.maxClasses,'limits.maxClasses',1,64,true);
-    for (const op of (legacy?OP_NAMES.filter(op=>op!=='build'):OP_NAMES)) number(c.costs[op],'costs.'+op,1,10000000,true);
+    for (const op of (legacy?OP_NAMES.filter(op=>op!=='build'):OP_NAMES)) number(c.costs[op],'costs.'+op,0,10000000,true);
     if(!legacy){
       number(w.sandFraction,'world.sandFraction',0,1);
       number(c.build.minSize,'build.minSize',1,10000000,true);
@@ -107,5 +110,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,withMap,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,withMap,validate,spawnCost,hash,rng});
 });

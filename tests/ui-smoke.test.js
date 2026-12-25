@@ -50,7 +50,9 @@ test('standalone scripts load in a browser-like context and wire match, editor, 
  $('step').click();assert.equal($('cycle').textContent,'1');
  $('play').click();assert.equal($('play').textContent,'Pause');h.frame(50);h.frame(100);$('play').click();
  assert.ok(Number($('cycle').textContent)>1);assert.equal($('play').textContent,'Resume');
- $('editor-toggle').click();assert.ok($('workspace').classes.has('collapsed'));$('editor-toggle').click();assert.ok(!$('workspace').classes.has('collapsed'));
+ assert.equal($('editor-toggle').textContent,'<');assert.equal($('editor-toggle').attrs['aria-label'],'Collapse editor');
+ $('editor-toggle').click();assert.ok($('workspace').classes.has('collapsed'));assert.equal($('editor-toggle').textContent,'>');assert.equal($('editor-toggle').attrs['aria-expanded'],'false');assert.equal($('editor-toggle').attrs['aria-label'],'Expand editor');
+ $('editor-toggle').click();assert.ok(!$('workspace').classes.has('collapsed'));assert.equal($('editor-toggle').textContent,'<');assert.equal($('editor-toggle').attrs['aria-expanded'],'true');
  $('duplicate').click();assert.equal($('source').readOnly,false);assert.match($('colony-name').value,/copy/);
  $('add-class').click();assert.match($('source').value,/\.class worker1/);
  $('rename-class').click();assert.match($('source').value,/\.class renamed/);
@@ -204,4 +206,24 @@ test('stepping an inspected cycle-zero ant does not silently restart for pending
  $('tab-debug').click();$('step').click();
  assert.equal(h.sim(),sim);assert.equal(sim.cycle,1);assert.equal($('debug-content').hidden,false);
  assert.match($('match-status').textContent,/pending/);
+});
+
+test('Stats shows every opcode with actual fees by colony and resets on restart',()=>{
+ const h=harness(),{$,box}=h;
+ $('tab-stats').click();const rows=$('instruction-fees').children;
+ assert.equal(rows.length,box.AntGame.Config.OP_NAMES.length);
+ const expected=()=>h.sim().stats().instructionFees;
+ const check=()=>{
+  const fees=expected();
+  for(const row of rows){
+   const op=row.children[0].textContent,a=fees[0][op],b=fees[1][op];
+   assert.deepEqual(row.children.slice(1).map(cell=>cell.textContent),[a,b,a+b].map(n=>n.toLocaleString('en-US')));
+  }
+  assert.equal($('instruction-fee-total').textContent,h.sim().metrics.fees.toLocaleString('en-US'));
+ };
+ check();for(let i=0;i<12;i++)$('step').click();check();
+ assert.ok(h.sim().metrics.fees>0);
+ assert.equal(expected()[0].mov,0);
+ $('editor-toggle').click();$('step').click();$('editor-toggle').click();check();
+ $('restart').click();check();assert.equal($('instruction-fee-total').textContent,'0');
 });

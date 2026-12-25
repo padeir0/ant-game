@@ -6,6 +6,11 @@
  'use strict';
  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
  const MIN_ZOOM=.5, MAX_ZOOM=16;
+ // Monotonic, logarithmic size scale, bounded to a single tile.
+ function antAppearance(size,maxSize){
+   const strength=clamp(Math.log1p(size/100)/Math.log1p(maxSize/100),0,1);
+   return {radius:.16+.26*strength,intensity:.45+.55*strength};
+ }
  const fitCamera=world=>({x:world.width/2,y:world.height/2,zoom:1});
  const constrain=(camera,world)=>({x:clamp(camera.x,0,world.width),y:clamp(camera.y,0,world.height),zoom:clamp(camera.zoom,MIN_ZOOM,MAX_ZOOM)});
  function transform(camera,world,width,height){
@@ -59,5 +64,5 @@
      neighborEnergy:Array.from(ant.neighborEnergy),neighborTags:Array.from(ant.neighborTags),
      sensing:ant.sensing.map(event=>[...event]),inbox:[...ant.inbox]};
  }
- return Object.freeze({MIN_ZOOM,MAX_ZOOM,fitCamera,transform,toWorld,tileAt,zoomAt,panBy,highlight,highlightLine,antSnapshot});
+ return Object.freeze({MIN_ZOOM,MAX_ZOOM,fitCamera,transform,toWorld,tileAt,zoomAt,panBy,antAppearance,highlight,highlightLine,antSnapshot});
 });

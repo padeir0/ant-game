@@ -86,7 +86,7 @@ function main(){
  const entrants=B.builtins(),engineer=entrants.find(x=>x.id==='engineers'),opponents=entrants.filter(x=>x.id!=='engineers');
  const result={mapsPerType:count,seedPrefix:prefix,entrants,arenas:{}};
  for(const type of Object.keys(C.MAP_TYPES)){
-  const config=C.validate({world:{type}}),matches=[];
+  const config=C.withMap(C.TERRAIN_HISTORICAL,type),matches=[];
   for(let k=0;k<count;k++)for(const o of opponents)for(const [a,b] of [[engineer,o],[o,engineer]]){
    const m=run(a,b,prefix+'-'+k,config);matches.push(m);
    console.log(type,matches.length+'/'+(10*count),a.id,b.id,'winner='+m.winner,'cycles='+m.cycles,'builders='+m.engineers.births.builder,'builds='+JSON.stringify(m.engineers.successes),'aid='+JSON.stringify(m.engineers.priorityAid));

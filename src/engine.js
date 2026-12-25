@@ -14,6 +14,7 @@
      this.seed=String(seed);this.world=world||W.generate(this.config,this.seed);
      this.ants=new Map();this.nextId=1;this.cycle=0;this.result=null;this.log=[];
      this.metrics={spawns:0,kills:0,moves:0,harvested:0,transferred:0,stolen:0,fees:0,spawnOverhead:0};
+     this.instructionFees=[0,1].map(()=>Object.fromEntries(C.OP_NAMES.map(op=>[op,0])));
      this.activeMarks=new Set();
      if(!this.legacy){
        Object.assign(this.metrics,{buildAttempts:0,builds:0});
@@ -73,6 +74,8 @@
      const pending=active.map(({ant,local})=>({ant,result:V.evaluate(ant,local,this.config,C.rng(C.hash(this.seed+'|'+this.cycle+'|'+ant.id)))}));
      // Commit phase, first private state and opcode fees. Fees use start-of-cycle affordability.
      for(const {ant,result} of pending){
+       // Record the actual charge against the attempted opcode before IP changes.
+       this.instructionFees[ant.team][ant.cls.code[ant.ip].op]+=result.fee;
        V.apply(ant,result);
        this.metrics.fees+=result.fee;
        this.setEnergy(ant,ant.energy-result.fee);
@@ -175,7 +178,7 @@
    stats(){
      const teams=[{count:0,awake:0,energy:0},{count:0,awake:0,energy:0}];
      for(const a of this.ants.values()){const t=teams[a.team];t.count++;t.energy+=a.energy;if(a.energy>0)t.awake++;}
-     return{teams,cycle:this.cycle,result:this.result,metrics:{...this.metrics}};
+     return{teams,cycle:this.cycle,result:this.result,metrics:{...this.metrics},instructionFees:this.instructionFees.map(team=>({...team}))};
    }
    advance(n){let count=0;for(let i=0;i<n&&this.tick();i++)count++;return count;}
    snapshot(){
@@ -184,7 +187,7 @@
        occupied:Array.from(w.occupied),...(this.legacy?{}:{markExpiry:Array.from(w.markExpiry)}),ants:[...this.ants.values()].sort((a,b)=>a.id-b.id).map(a=>({
          id:a.id,team:a.team,className:a.cls.name,tile:a.tile,birth:a.birth,energy:a.energy,ip:a.ip,registers:Array.from(a.registers),
          memory:Array.from(a.memory),inbox:[...a.inbox],sensing:[...a.sensing],...(this.legacy?{neighbors:Array.from(a.neighbors)}:{neighborEnergy:Array.from(a.neighborEnergy),neighborTags:Array.from(a.neighborTags)})
-       })),metrics:{...this.metrics}};
+       })),metrics:{...this.metrics},instructionFees:this.instructionFees.map(team=>({...team}))};
    }
  }
  return Object.freeze({Simulation,compare});

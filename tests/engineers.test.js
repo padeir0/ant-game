@@ -82,7 +82,7 @@ test('pilot and final archives cover all five mirrored opponents and attribute c
   const lookup=Object.fromEntries(archive.entrants.map(c=>[c.id,c]));
   assert.deepEqual(archive.entrants.slice(0,5),B.terrainBuiltins());
   for(const [type,r] of Object.entries(archive.arenas)){
-   assert.deepEqual(r.config,C.validate({world:{type}}));assert.equal(r.matches.length,10*archive.mapsPerType);
+   assert.deepEqual(r.config,C.withMap(C.TERRAIN_HISTORICAL,type));assert.equal(r.matches.length,10*archive.mapsPerType);
    assert.equal(new Set(r.matches.map(m=>[m.seed,m.a,m.b].join(':'))).size,r.matches.length);
    assert.deepEqual(r.summary,R.summarize(r.matches));
    for(const m of r.matches){

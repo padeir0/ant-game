@@ -8,7 +8,7 @@ const count=Number(opt('maps',1)),prefix=opt('seed','terrain-benchmark-v1'),out=
 if(!Number.isSafeInteger(count)||count<1||count>32)throw Error('--maps must be 1–32');
 const entrants=B.terrainBuiltins(),result={mapsPerType:count,seedPrefix:prefix,entrants,arenas:{}};
 for(const type of Object.keys(C.MAP_TYPES)){
- const config=C.validate({world:{type}}),matches=[],maps=[];
+ const config=C.withMap(C.TERRAIN_HISTORICAL,type),matches=[],maps=[];
  for(let k=0;k<count;k++){
   const seed=prefix+'-'+k,w=W.generate(config,seed);
   maps.push({seed,attempt:w.attempt,rock:w.blocked.filter(x=>x===1).length,sand:w.blocked.filter(x=>x===2).length,foodTiles:w.energy.filter(x=>x>0).length,energy:w.energy.reduce((a,b)=>a+b,0),queenPath:W.distances(w,[w.queens[0]])[w.queens[1]]});

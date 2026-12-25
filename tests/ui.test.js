@@ -44,3 +44,12 @@ test('debug snapshots are read-only copies and carry the actual next source line
  a.registers[0]=990;a.memory[0]=430;a.inbox.push(99);if(a.sensing.length)a.sensing[0][0]=99;
  assert.deepEqual(sim.snapshot(),before);
 });
+
+test('ant glyphs grow and brighten monotonically with body size, staying within a tile',()=>{
+ const sizes=[1,100,1000,2500,8000,20000],forms=sizes.map(s=>U.antAppearance(s,20000));
+ for(let i=1;i<forms.length;i++){
+  assert.ok(forms[i].radius>forms[i-1].radius);assert.ok(forms[i].intensity>forms[i-1].intensity);
+ }
+ assert.ok(forms[0].radius>0);assert.ok(forms.at(-1).radius+.055<.5);
+ assert.ok(forms[0].intensity>0);assert.equal(forms.at(-1).intensity,1);
+});

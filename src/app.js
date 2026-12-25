@@ -85,15 +85,19 @@
    $('editing-context').hidden=tab!=='colony'&&tab!=='code';
    if(tab==='code')syncHighlight();
    if(tab==='debug')updateDebug(true);
+   if(tab==='stats')updateStats();
    if(focus)$('tab-'+tab).focus();
  }
  function setMenu(open){
    state.showMenu=open;$('workspace').classList.toggle('collapsed',!open);
    $('menu-body').hidden=!open;
-   text('editor-toggle',open?'Hide editor':'Show editor');
-   $('editor-toggle').setAttribute('aria-expanded',String(open));
+   const toggle=$('editor-toggle'),label=open?'Collapse editor':'Expand editor';
+   text('editor-toggle',open?'<':'>');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',label);toggle.title=label;
    if(open&&state.menuTab==='code')syncHighlight();
    if(open&&state.menuTab==='debug')updateDebug(true);
+   if(open&&state.menuTab==='stats')updateStats();
    requestAnimationFrame(draw);
  }
  function updatePlay(){
@@ -150,21 +154,17 @@
      }
    }
    for(const a of sim.ants.values()){
-     const [x,y]=W.coords(w,a.tile),color=teamColors[a.team],r=Math.min(.41,.22+.075*Math.log10(Math.max(1,a.size/100)));
+     const [x,y]=W.coords(w,a.tile),color=teamColors[a.team],{radius:r,intensity}=U.antAppearance(a.size,sim.config.limits.maxSize);
      if(x<x0||x>=x1||y<y0||y>=y1)continue;
      ctx.lineWidth=.09;
      if(a.energy===0){
-       ctx.strokeStyle=color;ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(x+.5,y+.5,r,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+       ctx.strokeStyle=color;ctx.globalAlpha=intensity*.75;ctx.beginPath();ctx.arc(x+.5,y+.5,r,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
        ctx.strokeStyle='#111b13';ctx.beginPath();ctx.moveTo(x+.5-r*.6,y+.5+r*.6);ctx.lineTo(x+.5+r*.6,y+.5-r*.6);ctx.stroke();continue;
      }
      ctx.fillStyle='#0d1712';ctx.beginPath();ctx.arc(x+.5,y+.5,r+.055,0,Math.PI*2);ctx.fill();
-     ctx.fillStyle=color;ctx.beginPath();ctx.arc(x+.5,y+.5,r,0,Math.PI*2);ctx.fill();
-     if(a.cls.name===sim.colonies[a.team].queen){
-       ctx.strokeStyle='#f1f4d7';ctx.lineWidth=.07;ctx.beginPath();ctx.arc(x+.5,y+.5,r-.09,0,Math.PI*2);ctx.stroke();
-     }
-     if(a.cls.name==='builder'){ctx.fillStyle='#f1f4d7';ctx.fillRect(x+.5-.105,y+.5-.105,.21,.21);}
+     ctx.fillStyle=color;ctx.globalAlpha=intensity;ctx.beginPath();ctx.arc(x+.5,y+.5,r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
      const d=a.lastDir,dx=C.DX[d],dy=C.DY[d],norm=Math.hypot(dx,dy)||1;
-     if(d!==4){ctx.fillStyle='#1d2e23';ctx.beginPath();ctx.arc(x+.5+dx/norm*r*.43,y+.5+dy/norm*r*.43,.085,0,Math.PI*2);ctx.fill();}
+     if(d!==4){ctx.fillStyle='#1d2e23';ctx.beginPath();ctx.arc(x+.5+dx/norm*r*.43,y+.5+dy/norm*r*.43,r*.25,0,Math.PI*2);ctx.fill();}
    }
    const selected=state.inspection&&sim.ants.get(state.inspection.id);
    if(selected){
@@ -177,6 +177,23 @@
    $('zoom-in').disabled=state.camera.zoom>=U.MAX_ZOOM;
    $('zoom-out').disabled=state.camera.zoom<=U.MIN_ZOOM;
  }
+ const feeRows=new Map();
+ function updateInstructionFees(s){
+   if(!feeRows.size){
+     for(const op of C.OP_NAMES){
+       const row=document.createElement('tr'),name=document.createElement('th');
+       name.setAttribute('scope','row');name.textContent=op;
+       const cells=[0,1,2].map(()=>document.createElement('td'));
+       row.append(name,...cells);$('instruction-fees').append(row);feeRows.set(op,cells);
+     }
+   }
+   for(const [op,cells] of feeRows){
+     const a=s.instructionFees[0][op],b=s.instructionFees[1][op];
+     for(const [i,value] of [a,b,a+b].entries())cells[i].textContent=fmt(value);
+   }
+   text('instruction-fee-total',fmt(s.metrics.fees));
+   text('spawn-overhead',fmt(s.metrics.spawnOverhead));
+ }
  function updateStats(){
    if(!state.sim)return;
    const s=state.sim.stats(),sim=state.sim;
@@ -187,6 +204,7 @@
    }
    text('cycle',fmt(s.cycle));text('hud-cycle',fmt(s.cycle));text('cycle-limit','/ '+fmt(sim.config.limits.maxCycles));$('cycle-meter').style.width=Math.min(100,s.cycle*100/sim.config.limits.maxCycles)+'%';
    for(const key of ['spawns','kills','harvested','stolen','builds'])text('stat-'+key,fmt(s.metrics[key]));
+   if(state.showMenu&&state.menuTab==='stats')updateInstructionFees(s);
    text('map-info',(C.MAP_TYPES[sim.config.world.type]?.name||'Archived cave')+' · '+sim.world.width+' × '+sim.world.height+' · seed '+sim.seed);
    text('fault-count',sim.log.length);text('runtime-log',sim.log.length?sim.log.slice(-24).map(x=>'['+x.cycle+'] '+x.message).join('\n'):'No runtime faults.');
    const result=$('board-result');result.hidden=!s.result;

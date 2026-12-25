@@ -26,7 +26,7 @@
     <button id="step" title="Advance exactly one global cycle">Step</button>
     <button id="restart">Restart</button>
   </div>
-  <button id="editor-toggle" aria-expanded="true" aria-controls="menu-body">Hide editor</button>
+  <button id="editor-toggle" aria-expanded="true" aria-controls="menu-body" aria-label="Collapse editor" title="Collapse editor">&lt;</button>
 </header>
 <main id="workspace" class="workspace">
   <aside id="menu" class="menu" aria-label="Game editor">
@@ -49,7 +49,7 @@
         </div>
         <div class="menu-section">
           <h2>Map legend</h2>
-          <div class="legend"><span><i class="legend-block obstacle"></i>Rock</span><span><i class="legend-block sand"></i>Sand</span><span><i class="legend-block resource"></i>Energy</span><span><i class="legend-block sleeping"></i>Comatose</span><span><i class="legend-block builder"></i>Builder</span><label><input type="checkbox" id="marks"> Marks</label></div>
+          <div class="legend"><span><i class="legend-block obstacle"></i>Rock</span><span><i class="legend-block sand"></i>Sand</span><span><i class="legend-block resource"></i>Energy</span><span><i class="legend-block sleeping"></i>Comatose</span><span><i class="legend-block ant-size"></i>Ant size</span><label><input type="checkbox" id="marks"> Marks</label></div>
           <p id="map-info" class="muted"></p>
         </div>
         <div class="utility-actions"><button id="open-settings">Settings</button><button id="reference">Language reference</button></div>
@@ -130,6 +130,15 @@
           <div><span>Stolen energy</span><strong id="stat-stolen">0</strong></div>
           <div><span>Sand moved</span><strong id="stat-builds">0</strong></div>
         </div>
+        <section class="instruction-stats">
+          <h2>Instruction energy spent <strong id="instruction-fee-total">0</strong></h2>
+          <p class="muted">Cumulative opcode fees paid, including failed attempts and mark duration. Energy transfers and additional spawn costs are excluded.</p>
+          <p class="muted">Additional spawn overhead: <strong id="spawn-overhead">0</strong> (excludes child energy).</p>
+          <table class="instruction-table">
+            <thead><tr><th scope="col">Opcode</th><th scope="col" class="team-a-label">Colony A</th><th scope="col" class="team-b-label">Colony B</th><th scope="col">Total</th></tr></thead>
+            <tbody id="instruction-fees"></tbody>
+          </table>
+        </section>
         <details class="diagnostics"><summary>Runtime diagnostics <span id="fault-count">0</span></summary><pre id="runtime-log">No runtime faults.</pre></details>
       </div>
 

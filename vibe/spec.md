@@ -495,3 +495,20 @@ The precise heuristic and message format are documented in tournament/engineers/
 | D48 | Use a 58/42 editor/preview split, 50–1600% zoom relative to fit, pointer-anchored wheel zoom, and read-only match-source snapshots. Keep the selected ant by stable ID; show the next and last attempted instruction, changed state, coma and removal. Preserve pending edits and prevent implicit cycle-zero restarts while inspecting. | Local presentation/interaction choices |
 
 The replacement patch targets the original pre-UI commit, not the earlier patch. The scope is limited to browser presentation, camera, inspection and editor behavior. Engine semantics, colony strategies, archives and defaults are unchanged.
+
+
+## Stage 13 — free arithmetic, map glyphs and opcode energy statistics
+
+These authorized changes supersede the positive-cost requirement in §3.2 for the specified modern opcodes, and extend the presentation changes in Stage 12.
+
+| ID | Decision | State |
+|---|---|---|
+| D49 | Default `mov` and numerical arithmetic/scalar math (`add`, `sub`, `mul`, `div`, `mod`, `floor`, `ceil`, `abs`, `sqrt`, `sin`, `cos`, `atan2`) to zero energy. Allow nonnegative integer fees for those modern opcodes. Other instructions, including comparisons, branches and private memory accesses, retain their previous positive default fees. One instruction per active ant per cycle, coma, spawn economics and all other semantics are unchanged. | User-authorized; opcode boundary interpreted literally |
+| D50 | Collapse/expand the left editor with < and >, preserving the active tab and pending source. Retain accessible action labels. | User-authorized |
+| D51 | Ant glyphs use a single class-independent shape, colony hue, and increasing radius and color intensity based on body size. Preserve coma, inspection and direction indicators independently of class. | User-authorized; logarithmic scaling chosen locally |
+| D52 | Stats shows match-cumulative actual opcode fees per colony and combined. Include zero-fee instructions, partial affordability charges, failed attempts, faults and duration charges. Show additional spawn overhead separately; exclude transfers of energy from fee totals. Reset statistics on restart. | User-authorized; fee accounting and per-colony layout chosen locally |
+| D53 | Keep legacy and stage 10–12 terrain benchmark configurations, archives and colony sources intact for replay. No retuning or new tournament. | Local compatibility choice |
+
+Acceptance: A05, A11 and A22 plus regression tests for zero-fee execution at one remaining energy, positive fee overrides, per-opcode fee reconciliation, restart resets, class-independent bounded glyph scaling, and preserved archived replays.
+
+**D54 (confirmed):** All configurable opcode base fees have minimum 0, including action and spawn-attempt fees. Defaults and archived profiles remain unchanged. Duration-priced marks and the separate body, memory, and code terms of spawning still apply. This supersedes the positive-fee validation restriction in D49 and §3.2.

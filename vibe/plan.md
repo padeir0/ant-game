@@ -52,3 +52,8 @@ Added the sixth built-in with the existing Empire role family, a Builder using s
 ## Revised split-editor interface (stage 12, replaces previous UI patch)
 
 User authorized a map camera, editor occupying at least half the desktop, click-to-inspect with global-cycle stepping, and syntax highlighting. See D44–D48 in spec and [briefing](12-editor-debug.md). Implement as one dependency-free browser UI patch on the original stage 11 commit. Keep all existing match and editor capabilities. Verify deterministic global-cycle stepping, camera inverse mapping, read-only debugging, source snapshot isolation, syntax escaping, and regression suite. Actual browser layout remains a separate acceptance check if unavailable.
+
+
+## Free computation and match statistics (stage 13)
+
+Current base: 4a97e541ea3fec6f7c65ed4f902f77f9d3949548 (main, stage 12 layout applied). User authorized free arithmetic and register moves, compact collapse/expand arrows, size-based ant glyphs, and opcode energy-spend statistics. See D49–D53 in spec and [briefing](13-free-computation.md). Preserve all existing colony policies, simulation timing, action fees and historical benchmark configurations. Test the new modern defaults, actual fee accounting, UI interactions, and replay suite. Deliver a patch against the base; application and acceptance remain the user's decision.
