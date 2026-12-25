@@ -1,0 +1,19 @@
+{
+  "id": "champion-1",
+  "name": "Predator Longstride (S4-01) [Tuned]",
+  "description": "Mobile queen, long-stride hunters and all-direction opportunistic foraging.",
+  "queen": "queen",
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ],
+  "parameters": {
+    "candidate": "h",
+    "navigation": "grouped",
+    "fast": 40,
+    "hungry": 20,
+    "group": 5,
+    "queenReserve": 3500,
+    "subReserve": 800
+  }
+}

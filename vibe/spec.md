@@ -514,3 +514,24 @@ Acceptance: A05, A11 and A22 plus regression tests for zero-fee execution at one
 **D54 (confirmed):** All configurable opcode base fees have minimum 0, including action and spawn-attempt fees. Defaults and archived profiles remain unchanged. Duration-priced marks and the separate body, memory, and code terms of spawning still apply. This supersedes the positive-fee validation restriction in D49 and §3.2.
 
 **D55 (confirmed):** Additionally default `set-g` and `goto` to zero energy in new matches. Other comparisons and archived configurations retain their prior defaults.
+
+## Stage 14 — solo resource acquisition and all-sand Maze
+
+| ID | Decision | State |
+|---|---|---|
+| D56 | Retune all six default colony programs for resource acquisition in isolation under the current free-computation fees, seeking fewer self-extinctions and better competitive viability. | User-authorized |
+| D57 | Default Maze walls to movable sand (100%); leave Rich Cave, Desert, terrain geometry, food generation, build mechanics and per-map configurability unchanged. | User-authorized; preserve explicit historical replay configuration |
+| D58 | Use paired, deterministic solo trajectories with the real engine and one starting queen, ending on genuine extinction or the unchanged 24,000 cycle cap. Measure net ground-energy depletion alongside survival, live population, gross harvest, fees and spawn overhead. Compare both starting sites and all three presets; use equal-weight map fractions for tuning. | Delegated benchmark design |
+| D59 | Retain colony IDs, class names, body sizes, archived sources and prior replay data. Allow local program, memory, brood and navigation policy changes; preserve the Engineers' builder and priority-refuel protocol. | Delegated scope/implementation |
+
+Acceptance: six default policy sources compile and execute without faults in the sampled runs; compare original and tuned sources on identical seeded maps with the modern fees and all-sand Maze; measure real construction and verify archived replays; patch applies and tests pass on the original base. A finite sample does not establish a global maximum or guarantee stronger performance against every opponent.
+
+## Stage 15 — free comparisons, random draws and self queries
+
+| ID | Decision | State |
+|---|---|---|
+| D60 | Default all six comparisons, `rand`, `position` and `energy` to zero energy. Retain every other fee, positive overrides, one instruction per cycle and spawn/action/terrain semantics. | User-authorized, supersedes D55's paid-comparison clause |
+| D61 | Retune all six defaults under this exact economy, preserving identities, class/body sizes and Engineers' construction and priority aid. Use paired solo measurements against both the original and stage-14 policies. | User-authorized; benchmark design delegated |
+| D62 | Deliver one cumulative patch against the original stage-13 base, including all-sand Maze, and freeze the stage-14 configuration and policy sources for exact archived replay. | User-authorized cumulative delivery; archival compatibility choice |
+
+Acceptance: fee and positive-override tests, no benchmark VM faults, exact energy conservation, editable and embedded assembly equality, stage-14 replay, and fresh paired solo comparison. No guarantee of optimality or superiority in every map or duel.

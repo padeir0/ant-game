@@ -1,0 +1,2634 @@
+{
+  "seedPrefix": "solo-engineer-confirm-v1",
+  "maps": 1,
+  "seats": [
+    0,
+    1
+  ],
+  "types": [
+    "rich-cave",
+    "desert",
+    "maze"
+  ],
+  "cycles": 24000,
+  "variants": [
+    "before",
+    "after"
+  ],
+  "results": [
+    {
+      "variant": "before",
+      "id": "engineers",
+      "type": "rich-cave",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 0,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": -0.02,
+          "resourceMin": 120,
+          "resourceMax": 1400,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "rich-cave",
+          "sandFraction": 0.18
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 1061212,
+      "end": 511250,
+      "net": 549962,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 32,
+      "population": 54,
+      "energy": 38983,
+      "queenAliveCycles": 24000,
+      "peakAwake": 40,
+      "visited": 1997,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 2498
+        },
+        "worker": {
+          "total": 19,
+          "awake": 12,
+          "energy": 11971
+        },
+        "scout": {
+          "total": 26,
+          "awake": 12,
+          "energy": 8336
+        },
+        "builder": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        "legionary": {
+          "total": 7,
+          "awake": 7,
+          "energy": 16178
+        }
+      },
+      "metrics": {
+        "spawns": 53,
+        "kills": 0,
+        "moves": 28544,
+        "harvested": 555482,
+        "transferred": 17155,
+        "stolen": 0,
+        "fees": 510739,
+        "spawnOverhead": 8240,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 9033,
+        "store": 9411,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 10987,
+        "set-ge": 10945,
+        "set-le": 0,
+        "set-e": 29226,
+        "set-ne": 10024,
+        "goto": 0,
+        "energy": 12496,
+        "position": 6328,
+        "sense": 0,
+        "send": 6464,
+        "recv": 4643,
+        "mark": 207672,
+        "read": 1135,
+        "move": 39235,
+        "harvest": 146765,
+        "deposit": 884,
+        "attack": 0,
+        "spawn": 1980,
+        "rand": 3511,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 44935,
+          "awake": 18,
+          "population": 18,
+          "energy": 22161
+        },
+        {
+          "cycle": 8000,
+          "net": 114313,
+          "awake": 25,
+          "population": 27,
+          "energy": 27233
+        },
+        {
+          "cycle": 12000,
+          "net": 231285,
+          "awake": 36,
+          "population": 41,
+          "energy": 40008
+        },
+        {
+          "cycle": 16000,
+          "net": 332953,
+          "awake": 33,
+          "population": 48,
+          "energy": 40615
+        },
+        {
+          "cycle": 20000,
+          "net": 446178,
+          "awake": 35,
+          "population": 54,
+          "energy": 36878
+        },
+        {
+          "cycle": 24000,
+          "net": 549962,
+          "awake": 32,
+          "population": 54,
+          "energy": 38983
+        }
+      ]
+    },
+    {
+      "variant": "before",
+      "id": "engineers",
+      "type": "rich-cave",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 1,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": -0.02,
+          "resourceMin": 120,
+          "resourceMax": 1400,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "rich-cave",
+          "sandFraction": 0.18
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 1061212,
+      "end": 254428,
+      "net": 806784,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 42,
+      "population": 69,
+      "energy": 45175,
+      "queenAliveCycles": 24000,
+      "peakAwake": 59,
+      "visited": 2537,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 1277
+        },
+        "worker": {
+          "total": 27,
+          "awake": 10,
+          "energy": 7253
+        },
+        "scout": {
+          "total": 31,
+          "awake": 21,
+          "energy": 14310
+        },
+        "builder": {
+          "total": 1,
+          "awake": 1,
+          "energy": 2491
+        },
+        "legionary": {
+          "total": 9,
+          "awake": 9,
+          "energy": 19844
+        }
+      },
+      "metrics": {
+        "spawns": 68,
+        "kills": 0,
+        "moves": 43509,
+        "harvested": 813734,
+        "transferred": 30032,
+        "stolen": 0,
+        "fees": 758870,
+        "spawnOverhead": 10739,
+        "buildAttempts": 3,
+        "builds": 3
+      },
+      "fees": {
+        "mov": 0,
+        "load": 13201,
+        "store": 13007,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 15941,
+        "set-ge": 15149,
+        "set-le": 0,
+        "set-e": 41315,
+        "set-ne": 12841,
+        "goto": 0,
+        "energy": 17687,
+        "position": 8733,
+        "sense": 0,
+        "send": 5552,
+        "recv": 6800,
+        "mark": 320580,
+        "read": 1730,
+        "move": 59320,
+        "harvest": 218275,
+        "deposit": 1210,
+        "attack": 0,
+        "spawn": 2556,
+        "rand": 4673,
+        "build": 300
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 70739,
+          "awake": 22,
+          "population": 22,
+          "energy": 29685
+        },
+        {
+          "cycle": 8000,
+          "net": 177403,
+          "awake": 35,
+          "population": 35,
+          "energy": 41774
+        },
+        {
+          "cycle": 12000,
+          "net": 337151,
+          "awake": 50,
+          "population": 50,
+          "energy": 56419
+        },
+        {
+          "cycle": 16000,
+          "net": 513498,
+          "awake": 57,
+          "population": 65,
+          "energy": 59753
+        },
+        {
+          "cycle": 20000,
+          "net": 671318,
+          "awake": 47,
+          "population": 66,
+          "energy": 53872
+        },
+        {
+          "cycle": 24000,
+          "net": 806784,
+          "awake": 42,
+          "population": 69,
+          "energy": 45175
+        }
+      ]
+    },
+    {
+      "variant": "before",
+      "id": "engineers",
+      "type": "desert",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 0,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.43,
+          "resourceThreshold": 0.33,
+          "resourceMin": 45,
+          "resourceMax": 350,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "desert",
+          "sandFraction": 0.65
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 29050,
+      "end": 15860,
+      "net": 13190,
+      "cycles": 11938,
+      "survived": false,
+      "reason": "extinct",
+      "awake": 0,
+      "population": 5,
+      "energy": 0,
+      "queenAliveCycles": 11937,
+      "peakAwake": 5,
+      "visited": 1255,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        "worker": {
+          "total": 2,
+          "awake": 0,
+          "energy": 0
+        },
+        "scout": {
+          "total": 2,
+          "awake": 0,
+          "energy": 0
+        }
+      },
+      "metrics": {
+        "spawns": 4,
+        "kills": 0,
+        "moves": 1865,
+        "harvested": 13190,
+        "transferred": 350,
+        "stolen": 0,
+        "fees": 20610,
+        "spawnOverhead": 580,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 1123,
+        "store": 727,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 821,
+        "set-ge": 532,
+        "set-le": 0,
+        "set-e": 1647,
+        "set-ne": 112,
+        "goto": 0,
+        "energy": 767,
+        "position": 738,
+        "sense": 0,
+        "send": 2544,
+        "recv": 222,
+        "mark": 1284,
+        "read": 157,
+        "move": 2568,
+        "harvest": 7075,
+        "deposit": 2,
+        "attack": 0,
+        "spawn": 144,
+        "rand": 147,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 8156,
+          "awake": 4,
+          "population": 5,
+          "energy": 4784
+        },
+        {
+          "cycle": 8000,
+          "net": 12026,
+          "awake": 3,
+          "population": 5,
+          "energy": 1910
+        },
+        {
+          "cycle": 11938,
+          "net": 13190,
+          "awake": 0,
+          "population": 5,
+          "energy": 0
+        }
+      ]
+    },
+    {
+      "variant": "before",
+      "id": "engineers",
+      "type": "desert",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 1,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.43,
+          "resourceThreshold": 0.33,
+          "resourceMin": 45,
+          "resourceMax": 350,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "desert",
+          "sandFraction": 0.65
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 29050,
+      "end": 11225,
+      "net": 17825,
+      "cycles": 14433,
+      "survived": false,
+      "reason": "extinct",
+      "awake": 0,
+      "population": 5,
+      "energy": 0,
+      "queenAliveCycles": 14432,
+      "peakAwake": 5,
+      "visited": 1668,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        "worker": {
+          "total": 2,
+          "awake": 0,
+          "energy": 0
+        },
+        "scout": {
+          "total": 2,
+          "awake": 0,
+          "energy": 0
+        }
+      },
+      "metrics": {
+        "spawns": 4,
+        "kills": 0,
+        "moves": 2606,
+        "harvested": 17825,
+        "transferred": 0,
+        "stolen": 0,
+        "fees": 25245,
+        "spawnOverhead": 580,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 1405,
+        "store": 874,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 739,
+        "set-ge": 536,
+        "set-le": 0,
+        "set-e": 1765,
+        "set-ne": 113,
+        "goto": 0,
+        "energy": 773,
+        "position": 928,
+        "sense": 0,
+        "send": 3241,
+        "recv": 181,
+        "mark": 1980,
+        "read": 119,
+        "move": 3333,
+        "harvest": 8965,
+        "deposit": 0,
+        "attack": 0,
+        "spawn": 144,
+        "rand": 149,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 9278,
+          "awake": 5,
+          "population": 5,
+          "energy": 5201
+        },
+        {
+          "cycle": 8000,
+          "net": 15639,
+          "awake": 3,
+          "population": 5,
+          "energy": 2556
+        },
+        {
+          "cycle": 12000,
+          "net": 17600,
+          "awake": 1,
+          "population": 5,
+          "energy": 1179
+        },
+        {
+          "cycle": 14433,
+          "net": 17825,
+          "awake": 0,
+          "population": 5,
+          "energy": 0
+        }
+      ]
+    },
+    {
+      "variant": "before",
+      "id": "engineers",
+      "type": "maze",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 0,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": 0.08,
+          "resourceMin": 100,
+          "resourceMax": 850,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "maze",
+          "sandFraction": 1
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 275769,
+      "end": 174135,
+      "net": 101634,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 4,
+      "population": 13,
+      "energy": 3748,
+      "queenAliveCycles": 15825,
+      "peakAwake": 11,
+      "visited": 849,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        "worker": {
+          "total": 5,
+          "awake": 2,
+          "energy": 1136
+        },
+        "scout": {
+          "total": 5,
+          "awake": 1,
+          "energy": 123
+        },
+        "builder": {
+          "total": 1,
+          "awake": 1,
+          "energy": 2489
+        },
+        "legionary": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      },
+      "metrics": {
+        "spawns": 12,
+        "kills": 0,
+        "moves": 4869,
+        "harvested": 102104,
+        "transferred": 1544,
+        "stolen": 0,
+        "fees": 103155,
+        "spawnOverhead": 2731,
+        "buildAttempts": 23,
+        "builds": 23
+      },
+      "fees": {
+        "mov": 0,
+        "load": 2703,
+        "store": 3223,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 4064,
+        "set-ge": 3813,
+        "set-le": 0,
+        "set-e": 9612,
+        "set-ne": 2094,
+        "goto": 0,
+        "energy": 4497,
+        "position": 2233,
+        "sense": 0,
+        "send": 4336,
+        "recv": 1704,
+        "mark": 20040,
+        "read": 339,
+        "move": 9531,
+        "harvest": 30932,
+        "deposit": 26,
+        "attack": 0,
+        "spawn": 432,
+        "rand": 1276,
+        "build": 2300
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 16336,
+          "awake": 6,
+          "population": 7,
+          "energy": 7914
+        },
+        {
+          "cycle": 8000,
+          "net": 40272,
+          "awake": 10,
+          "population": 13,
+          "energy": 11588
+        },
+        {
+          "cycle": 12000,
+          "net": 65804,
+          "awake": 10,
+          "population": 13,
+          "energy": 9825
+        },
+        {
+          "cycle": 16000,
+          "net": 81131,
+          "awake": 6,
+          "population": 13,
+          "energy": 4604
+        },
+        {
+          "cycle": 20000,
+          "net": 94959,
+          "awake": 4,
+          "population": 13,
+          "energy": 5325
+        },
+        {
+          "cycle": 24000,
+          "net": 101634,
+          "awake": 4,
+          "population": 13,
+          "energy": 3748
+        }
+      ]
+    },
+    {
+      "variant": "before",
+      "id": "engineers",
+      "type": "maze",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 1,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": 0.08,
+          "resourceMin": 100,
+          "resourceMax": 850,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "maze",
+          "sandFraction": 1
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 275769,
+      "end": 226526,
+      "net": 49243,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 4,
+      "population": 12,
+      "energy": 3926,
+      "queenAliveCycles": 24000,
+      "peakAwake": 6,
+      "visited": 532,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 1986
+        },
+        "worker": {
+          "total": 4,
+          "awake": 1,
+          "energy": 552
+        },
+        "scout": {
+          "total": 5,
+          "awake": 2,
+          "energy": 1388
+        },
+        "builder": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        "legionary": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      },
+      "metrics": {
+        "spawns": 11,
+        "kills": 0,
+        "moves": 2251,
+        "harvested": 49243,
+        "transferred": 801,
+        "stolen": 0,
+        "fees": 50819,
+        "spawnOverhead": 2498,
+        "buildAttempts": 6,
+        "builds": 6
+      },
+      "fees": {
+        "mov": 0,
+        "load": 1795,
+        "store": 1818,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 1907,
+        "set-ge": 1914,
+        "set-le": 0,
+        "set-e": 4776,
+        "set-ne": 1006,
+        "goto": 0,
+        "energy": 2194,
+        "position": 1458,
+        "sense": 0,
+        "send": 5565,
+        "recv": 639,
+        "mark": 6612,
+        "read": 122,
+        "move": 4594,
+        "harvest": 14658,
+        "deposit": 18,
+        "attack": 0,
+        "spawn": 432,
+        "rand": 711,
+        "build": 600
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 11818,
+          "awake": 4,
+          "population": 5,
+          "energy": 6528
+        },
+        {
+          "cycle": 8000,
+          "net": 14316,
+          "awake": 2,
+          "population": 5,
+          "energy": 3245
+        },
+        {
+          "cycle": 12000,
+          "net": 20653,
+          "awake": 2,
+          "population": 5,
+          "energy": 5396
+        },
+        {
+          "cycle": 16000,
+          "net": 30814,
+          "awake": 4,
+          "population": 9,
+          "energy": 5864
+        },
+        {
+          "cycle": 20000,
+          "net": 40048,
+          "awake": 5,
+          "population": 12,
+          "energy": 6781
+        },
+        {
+          "cycle": 24000,
+          "net": 49243,
+          "awake": 4,
+          "population": 12,
+          "energy": 3926
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "id": "engineers",
+      "type": "rich-cave",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 0,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": -0.02,
+          "resourceMin": 120,
+          "resourceMax": 1400,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "rich-cave",
+          "sandFraction": 0.18
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 1061212,
+      "end": 211394,
+      "net": 849818,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 67,
+      "population": 256,
+      "energy": 40576,
+      "queenAliveCycles": 24000,
+      "peakAwake": 209,
+      "visited": 3257,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 7961
+        },
+        "scout": {
+          "total": 250,
+          "awake": 65,
+          "energy": 31465
+        },
+        "worker": {
+          "total": 5,
+          "awake": 1,
+          "energy": 1150
+        }
+      },
+      "metrics": {
+        "spawns": 255,
+        "kills": 0,
+        "moves": 141267,
+        "harvested": 849938,
+        "transferred": 1106,
+        "stolen": 0,
+        "fees": 755362,
+        "spawnOverhead": 61880,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 31868,
+        "store": 35754,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 0,
+        "set-ge": 0,
+        "set-le": 0,
+        "set-e": 0,
+        "set-ne": 0,
+        "goto": 0,
+        "energy": 106403,
+        "position": 22586,
+        "sense": 0,
+        "send": 222,
+        "recv": 675,
+        "mark": 15545,
+        "read": 404,
+        "move": 474468,
+        "harvest": 17498,
+        "deposit": 36,
+        "attack": 0,
+        "spawn": 15120,
+        "rand": 34783,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 96917,
+          "awake": 62,
+          "population": 62,
+          "energy": 44053
+        },
+        {
+          "cycle": 8000,
+          "net": 269243,
+          "awake": 124,
+          "population": 124,
+          "energy": 81630
+        },
+        {
+          "cycle": 12000,
+          "net": 461632,
+          "awake": 169,
+          "population": 177,
+          "energy": 98630
+        },
+        {
+          "cycle": 16000,
+          "net": 676236,
+          "awake": 204,
+          "population": 253,
+          "energy": 102533
+        },
+        {
+          "cycle": 20000,
+          "net": 790020,
+          "awake": 120,
+          "population": 256,
+          "energy": 66190
+        },
+        {
+          "cycle": 24000,
+          "net": 849818,
+          "awake": 67,
+          "population": 256,
+          "energy": 40576
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "id": "engineers",
+      "type": "rich-cave",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 1,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": -0.02,
+          "resourceMin": 120,
+          "resourceMax": 1400,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "rich-cave",
+          "sandFraction": 0.18
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 1061212,
+      "end": 95870,
+      "net": 965342,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 59,
+      "population": 256,
+      "energy": 31364,
+      "queenAliveCycles": 24000,
+      "peakAwake": 252,
+      "visited": 3257,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 7998
+        },
+        "scout": {
+          "total": 251,
+          "awake": 55,
+          "energy": 21307
+        },
+        "worker": {
+          "total": 4,
+          "awake": 3,
+          "energy": 2059
+        }
+      },
+      "metrics": {
+        "spawns": 255,
+        "kills": 0,
+        "moves": 163232,
+        "harvested": 965342,
+        "transferred": 1063,
+        "stolen": 0,
+        "fees": 880591,
+        "spawnOverhead": 61387,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 37290,
+        "store": 41760,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 0,
+        "set-ge": 0,
+        "set-le": 0,
+        "set-e": 0,
+        "set-ne": 0,
+        "goto": 0,
+        "energy": 124095,
+        "position": 26384,
+        "sense": 0,
+        "send": 166,
+        "recv": 753,
+        "mark": 18645,
+        "read": 404,
+        "move": 553030,
+        "harvest": 20439,
+        "deposit": 40,
+        "attack": 0,
+        "spawn": 17100,
+        "rand": 40485,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 126917,
+          "awake": 78,
+          "population": 78,
+          "energy": 55793
+        },
+        {
+          "cycle": 8000,
+          "net": 337441,
+          "awake": 152,
+          "population": 152,
+          "energy": 101627
+        },
+        {
+          "cycle": 12000,
+          "net": 594549,
+          "awake": 218,
+          "population": 220,
+          "energy": 132650
+        },
+        {
+          "cycle": 16000,
+          "net": 827566,
+          "awake": 234,
+          "population": 256,
+          "energy": 121296
+        },
+        {
+          "cycle": 20000,
+          "net": 920839,
+          "awake": 114,
+          "population": 256,
+          "energy": 59101
+        },
+        {
+          "cycle": 24000,
+          "net": 965342,
+          "awake": 59,
+          "population": 256,
+          "energy": 31364
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "id": "engineers",
+      "type": "desert",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 0,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.43,
+          "resourceThreshold": 0.33,
+          "resourceMin": 45,
+          "resourceMax": 350,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "desert",
+          "sandFraction": 0.65
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 29050,
+      "end": 3185,
+      "net": 25865,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 2,
+      "population": 10,
+      "energy": 1654,
+      "queenAliveCycles": 24000,
+      "peakAwake": 9,
+      "visited": 3198,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 1533
+        },
+        "scout": {
+          "total": 8,
+          "awake": 0,
+          "energy": 0
+        },
+        "worker": {
+          "total": 1,
+          "awake": 1,
+          "energy": 121
+        }
+      },
+      "metrics": {
+        "spawns": 9,
+        "kills": 0,
+        "moves": 9378,
+        "harvested": 25865,
+        "transferred": 470,
+        "stolen": 0,
+        "fees": 29621,
+        "spawnOverhead": 2590,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 2264,
+        "store": 1908,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 0,
+        "set-ge": 0,
+        "set-le": 0,
+        "set-e": 0,
+        "set-ne": 0,
+        "goto": 0,
+        "energy": 5287,
+        "position": 1576,
+        "sense": 0,
+        "send": 74,
+        "recv": 266,
+        "mark": 685,
+        "read": 194,
+        "move": 15491,
+        "harvest": 706,
+        "deposit": 4,
+        "attack": 0,
+        "spawn": 324,
+        "rand": 842,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 5928,
+          "awake": 6,
+          "population": 6,
+          "energy": 6870
+        },
+        {
+          "cycle": 8000,
+          "net": 12925,
+          "awake": 8,
+          "population": 8,
+          "energy": 7225
+        },
+        {
+          "cycle": 12000,
+          "net": 18998,
+          "awake": 8,
+          "population": 9,
+          "energy": 6145
+        },
+        {
+          "cycle": 16000,
+          "net": 24318,
+          "awake": 8,
+          "population": 10,
+          "energy": 5199
+        },
+        {
+          "cycle": 20000,
+          "net": 25541,
+          "awake": 3,
+          "population": 10,
+          "energy": 3002
+        },
+        {
+          "cycle": 24000,
+          "net": 25865,
+          "awake": 2,
+          "population": 10,
+          "energy": 1654
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "id": "engineers",
+      "type": "desert",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 1,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.43,
+          "resourceThreshold": 0.33,
+          "resourceMin": 45,
+          "resourceMax": 350,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "desert",
+          "sandFraction": 0.65
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 29050,
+      "end": 3146,
+      "net": 25904,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 1,
+      "population": 10,
+      "energy": 1173,
+      "queenAliveCycles": 24000,
+      "peakAwake": 10,
+      "visited": 3313,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 1173
+        },
+        "scout": {
+          "total": 8,
+          "awake": 0,
+          "energy": 0
+        },
+        "worker": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      },
+      "metrics": {
+        "spawns": 9,
+        "kills": 0,
+        "moves": 10498,
+        "harvested": 25904,
+        "transferred": 120,
+        "stolen": 0,
+        "fees": 30141,
+        "spawnOverhead": 2590,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 2330,
+        "store": 1812,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 0,
+        "set-ge": 0,
+        "set-le": 0,
+        "set-e": 0,
+        "set-ne": 0,
+        "goto": 0,
+        "energy": 5243,
+        "position": 1581,
+        "sense": 0,
+        "send": 34,
+        "recv": 198,
+        "mark": 730,
+        "read": 142,
+        "move": 16203,
+        "harvest": 726,
+        "deposit": 2,
+        "attack": 0,
+        "spawn": 324,
+        "rand": 816,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 9240,
+          "awake": 9,
+          "population": 9,
+          "energy": 8229
+        },
+        {
+          "cycle": 8000,
+          "net": 17935,
+          "awake": 10,
+          "population": 10,
+          "energy": 8180
+        },
+        {
+          "cycle": 12000,
+          "net": 22754,
+          "awake": 9,
+          "population": 10,
+          "energy": 5567
+        },
+        {
+          "cycle": 16000,
+          "net": 25331,
+          "awake": 5,
+          "population": 10,
+          "energy": 3056
+        },
+        {
+          "cycle": 20000,
+          "net": 25904,
+          "awake": 1,
+          "population": 10,
+          "energy": 1810
+        },
+        {
+          "cycle": 24000,
+          "net": 25904,
+          "awake": 1,
+          "population": 10,
+          "energy": 1173
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "id": "engineers",
+      "type": "maze",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 0,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": 0.08,
+          "resourceMin": 100,
+          "resourceMax": 850,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "maze",
+          "sandFraction": 1
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 275769,
+      "end": 214487,
+      "net": 61282,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 5,
+      "population": 21,
+      "energy": 4257,
+      "queenAliveCycles": 21466,
+      "peakAwake": 14,
+      "visited": 642,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        "builder": {
+          "total": 1,
+          "awake": 1,
+          "energy": 2500
+        },
+        "worker": {
+          "total": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        "scout": {
+          "total": 18,
+          "awake": 4,
+          "energy": 1757
+        }
+      },
+      "metrics": {
+        "spawns": 20,
+        "kills": 0,
+        "moves": 6368,
+        "harvested": 61282,
+        "transferred": 365,
+        "stolen": 0,
+        "fees": 58913,
+        "spawnOverhead": 6112,
+        "buildAttempts": 13,
+        "builds": 13
+      },
+      "fees": {
+        "mov": 0,
+        "load": 2139,
+        "store": 2773,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 0,
+        "set-ge": 1044,
+        "set-le": 0,
+        "set-e": 4339,
+        "set-ne": 0,
+        "goto": 0,
+        "energy": 8749,
+        "position": 1810,
+        "sense": 0,
+        "send": 200,
+        "recv": 659,
+        "mark": 920,
+        "read": 96,
+        "move": 28935,
+        "harvest": 2898,
+        "deposit": 14,
+        "attack": 0,
+        "spawn": 756,
+        "rand": 2281,
+        "build": 1300
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 19504,
+          "awake": 12,
+          "population": 12,
+          "energy": 11279
+        },
+        {
+          "cycle": 8000,
+          "net": 28851,
+          "awake": 8,
+          "population": 14,
+          "energy": 8291
+        },
+        {
+          "cycle": 12000,
+          "net": 42315,
+          "awake": 13,
+          "population": 21,
+          "energy": 10184
+        },
+        {
+          "cycle": 16000,
+          "net": 50196,
+          "awake": 8,
+          "population": 21,
+          "energy": 6279
+        },
+        {
+          "cycle": 20000,
+          "net": 56752,
+          "awake": 6,
+          "population": 21,
+          "energy": 5373
+        },
+        {
+          "cycle": 24000,
+          "net": 61282,
+          "awake": 5,
+          "population": 21,
+          "energy": 4257
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "id": "engineers",
+      "type": "maze",
+      "seed": "solo-engineer-confirm-v1-0",
+      "seat": 1,
+      "config": {
+        "world": {
+          "width": 64,
+          "height": 64,
+          "obstacleScale": 5.5,
+          "resourceScale": 4,
+          "obstacleThreshold": 0.18,
+          "resourceThreshold": 0.08,
+          "resourceMin": 100,
+          "resourceMax": 850,
+          "resourceDistance": 4,
+          "queenDistance": 10,
+          "retries": 24,
+          "type": "maze",
+          "sandFraction": 1
+        },
+        "spawn": {
+          "alpha": 1,
+          "memoryCoeff": 0.03,
+          "codeCoeff": 0.005
+        },
+        "transfer": {
+          "harvest": 0.3,
+          "attack": 0.65,
+          "deposit": 0.7
+        },
+        "sensing": {
+          "radius": 2,
+          "capacity": 64,
+          "inboxCapacity": 16
+        },
+        "limits": {
+          "maxCycles": 24000,
+          "maxAnts": 256,
+          "maxSize": 20000,
+          "maxMemory": 1024,
+          "maxInstructions": 512,
+          "maxClasses": 24
+        },
+        "costs": {
+          "mov": 0,
+          "load": 1,
+          "store": 1,
+          "add": 0,
+          "sub": 0,
+          "mul": 0,
+          "div": 0,
+          "mod": 0,
+          "floor": 0,
+          "ceil": 0,
+          "abs": 0,
+          "sqrt": 0,
+          "sin": 0,
+          "cos": 0,
+          "atan2": 0,
+          "set-g": 0,
+          "set-l": 1,
+          "set-ge": 1,
+          "set-le": 1,
+          "set-e": 1,
+          "set-ne": 1,
+          "goto": 0,
+          "energy": 1,
+          "position": 1,
+          "sense": 3,
+          "send": 2,
+          "recv": 1,
+          "mark": 2,
+          "read": 1,
+          "move": 1,
+          "harvest": 2,
+          "deposit": 2,
+          "attack": 3,
+          "spawn": 36,
+          "rand": 1,
+          "build": 100
+        },
+        "build": {
+          "minSize": 2200
+        },
+        "marking": {
+          "maxTtl": 1200,
+          "costPerCycle": 0.04
+        }
+      },
+      "initial": 275769,
+      "end": 199391,
+      "net": 76378,
+      "cycles": 24000,
+      "survived": true,
+      "reason": "cycle limit",
+      "awake": 4,
+      "population": 27,
+      "energy": 4132,
+      "queenAliveCycles": 24000,
+      "peakAwake": 20,
+      "visited": 1440,
+      "roles": {
+        "queen": {
+          "total": 1,
+          "awake": 1,
+          "energy": 2199
+        },
+        "scout": {
+          "total": 24,
+          "awake": 3,
+          "energy": 1933
+        },
+        "worker": {
+          "total": 2,
+          "awake": 0,
+          "energy": 0
+        }
+      },
+      "metrics": {
+        "spawns": 26,
+        "kills": 0,
+        "moves": 9581,
+        "harvested": 76378,
+        "transferred": 485,
+        "stolen": 0,
+        "fees": 73202,
+        "spawnOverhead": 7044,
+        "buildAttempts": 0,
+        "builds": 0
+      },
+      "fees": {
+        "mov": 0,
+        "load": 3000,
+        "store": 3617,
+        "add": 0,
+        "sub": 0,
+        "mul": 0,
+        "div": 0,
+        "mod": 0,
+        "floor": 0,
+        "ceil": 0,
+        "abs": 0,
+        "sqrt": 0,
+        "sin": 0,
+        "cos": 0,
+        "atan2": 0,
+        "set-g": 0,
+        "set-l": 0,
+        "set-ge": 0,
+        "set-le": 0,
+        "set-e": 0,
+        "set-ne": 0,
+        "goto": 0,
+        "energy": 11336,
+        "position": 2385,
+        "sense": 0,
+        "send": 180,
+        "recv": 420,
+        "mark": 1515,
+        "read": 287,
+        "move": 44453,
+        "harvest": 1684,
+        "deposit": 18,
+        "attack": 0,
+        "spawn": 936,
+        "rand": 3371,
+        "build": 0
+      },
+      "faults": 0,
+      "log": [],
+      "timeline": [
+        {
+          "cycle": 4000,
+          "net": 21273,
+          "awake": 16,
+          "population": 16,
+          "energy": 12526
+        },
+        {
+          "cycle": 8000,
+          "net": 36435,
+          "awake": 16,
+          "population": 20,
+          "energy": 10737
+        },
+        {
+          "cycle": 12000,
+          "net": 56164,
+          "awake": 20,
+          "population": 24,
+          "energy": 10613
+        },
+        {
+          "cycle": 16000,
+          "net": 65493,
+          "awake": 11,
+          "population": 25,
+          "energy": 6543
+        },
+        {
+          "cycle": 20000,
+          "net": 72448,
+          "awake": 5,
+          "population": 27,
+          "energy": 4899
+        },
+        {
+          "cycle": 24000,
+          "net": 76378,
+          "awake": 4,
+          "population": 27,
+          "energy": 4132
+        }
+      ]
+    }
+  ]
+}

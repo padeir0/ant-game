@@ -41,18 +41,25 @@
   const HISTORICAL=freeze({...LEGACY,spawn:{alpha:1,memoryCoeff:0.6,codeCoeff:0.018}});
   const MAP_TYPES=freeze({'rich-cave':{name:'Rich Cave',world:{obstacleThreshold:.18,resourceThreshold:-.02,resourceMin:120,resourceMax:1400,sandFraction:.18}},
     desert:{name:'Desert',world:{obstacleThreshold:.43,resourceThreshold:.33,resourceMin:45,resourceMax:350,sandFraction:.65}},
-    maze:{name:'Maze',world:{obstacleThreshold:.18,resourceThreshold:.08,resourceMin:100,resourceMax:850,sandFraction:.12}}});
+    maze:{name:'Maze',world:{obstacleThreshold:.18,resourceThreshold:.08,resourceMin:100,resourceMax:850,sandFraction:1}}});
   // Stage 10–12 terrain benchmark profile; retain original paid arithmetic.
   const TERRAIN_HISTORICAL=freeze({...LEGACY,world:{...LEGACY.world,type:'rich-cave',sandFraction:.18},
     limits:{...LEGACY.limits,maxCycles:24000},costs:{...LEGACY.costs,build:100},
     build:{minSize:2200},marking:{maxTtl:1200,costPerCycle:.04}});
-  const FREE_OPS=Object.freeze(['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2','set-g','goto']);
-  const DEFAULT=freeze({...TERRAIN_HISTORICAL,costs:{...TERRAIN_HISTORICAL.costs,...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
+  const STAGE14_FREE_OPS=Object.freeze(['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2','set-g','goto']);
+  const SOLO_HISTORICAL=freeze({...TERRAIN_HISTORICAL,costs:{...TERRAIN_HISTORICAL.costs,...Object.fromEntries(STAGE14_FREE_OPS.map(op=>[op,0]))}});
+  const FREE_OPS=Object.freeze([...STAGE14_FREE_OPS,'set-l','set-ge','set-le','set-e','set-ne','rand','position','energy']);
+  const DEFAULT=freeze({...SOLO_HISTORICAL,costs:{...SOLO_HISTORICAL.costs,...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
   const isLegacy=c=>!!c&&Object.keys(LEGACY).every(k=>Object.hasOwn(c,k))&&!Object.hasOwn(c,'build')&&!Object.hasOwn(c,'marking')&&!Object.hasOwn(c.world||{},'type')&&!Object.hasOwn(c.costs||{},'build');
   function withMap(config,type){
     if(!Object.hasOwn(MAP_TYPES,type))throw Error('Unknown map type '+type);
     if(isLegacy(config))throw Error('Map presets require current rules');
-    return validate({...config,world:{...config.world,type,...MAP_TYPES[type].world}});
+    return validate({...config,world:{...config.world,type,...MAP_TYPES[type].world,
+      ...(config===TERRAIN_HISTORICAL&&type==='maze'?{sandFraction:.12}:{})}});
+  }
+  // Replay stages 10–13 with their original mixed rock/sand Maze.
+  function withHistoricalMap(type){
+    return withMap(TERRAIN_HISTORICAL,type);
   }
   function merge(base, input, path='config') {
     if (input === undefined) return structuredClone(base);
@@ -110,5 +117,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,withMap,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
 });

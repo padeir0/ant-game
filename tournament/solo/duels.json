@@ -1,0 +1,1553 @@
+{
+  "seed": "solo-duel-v1-0",
+  "results": [
+    {
+      "type": "rich-cave",
+      "colony": "champion-1",
+      "seat": 0,
+      "a": "champion-1-solo",
+      "b": "champion-1",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-1-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 17422,
+      "teams": [
+        {
+          "count": 83,
+          "awake": 78,
+          "energy": 74265
+        },
+        {
+          "count": 2,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        1025865733,
+        290046443
+      ],
+      "meanEnergy": [
+        58883.35053380783,
+        16648.28624727356
+      ],
+      "metrics": {
+        "spawns": 142,
+        "kills": 59,
+        "moves": 68650,
+        "harvested": 620876,
+        "transferred": 83353,
+        "stolen": 88190,
+        "fees": 457780,
+        "spawnOverhead": 21478,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "champion-1",
+      "seat": 1,
+      "a": "champion-1",
+      "b": "champion-1-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-1-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 20483,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 89,
+          "awake": 87,
+          "energy": 85425
+        }
+      ],
+      "energyIntegral": [
+        286195731,
+        1138123033
+      ],
+      "meanEnergy": [
+        13972.35419616267,
+        55564.27442269199
+      ],
+      "metrics": {
+        "spawns": 236,
+        "kills": 148,
+        "moves": 73369,
+        "harvested": 868919,
+        "transferred": 294081,
+        "stolen": 280478,
+        "fees": 473266,
+        "spawnOverhead": 32147,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "champion-2",
+      "seat": 0,
+      "a": "champion-2-solo",
+      "b": "champion-2",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 52,
+          "awake": 52,
+          "energy": 114277
+        },
+        {
+          "count": 2,
+          "awake": 2,
+          "energy": 6853
+        }
+      ],
+      "energyIntegral": [
+        2286866922,
+        520311523
+      ],
+      "meanEnergy": [
+        95286.12175,
+        21679.646791666666
+      ],
+      "metrics": {
+        "spawns": 111,
+        "kills": 59,
+        "moves": 69448,
+        "harvested": 751128,
+        "transferred": 202316,
+        "stolen": 221057,
+        "fees": 426617,
+        "spawnOverhead": 17065,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "champion-2",
+      "seat": 1,
+      "a": "champion-2",
+      "b": "champion-2-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-2-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 15535,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 38,
+          "awake": 38,
+          "energy": 91305
+        }
+      ],
+      "energyIntegral": [
+        167287163,
+        853781418
+      ],
+      "meanEnergy": [
+        10768.404441583521,
+        54958.572127454136
+      ],
+      "metrics": {
+        "spawns": 73,
+        "kills": 36,
+        "moves": 26344,
+        "harvested": 395340,
+        "transferred": 146388,
+        "stolen": 169739,
+        "fees": 162126,
+        "spawnOverhead": 11521,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "champion-3",
+      "seat": 0,
+      "a": "champion-3-solo",
+      "b": "champion-3",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-3-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 15594,
+      "teams": [
+        {
+          "count": 96,
+          "awake": 81,
+          "energy": 56778
+        },
+        {
+          "count": 15,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        612020730,
+        238819543
+      ],
+      "meanEnergy": [
+        39247.193151212006,
+        15314.835385404644
+      ],
+      "metrics": {
+        "spawns": 149,
+        "kills": 40,
+        "moves": 62289,
+        "harvested": 530361,
+        "transferred": 55526,
+        "stolen": 46027,
+        "fees": 413410,
+        "spawnOverhead": 20647,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "champion-3",
+      "seat": 1,
+      "a": "champion-3",
+      "b": "champion-3-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-3-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 8296,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 74,
+          "awake": 74,
+          "energy": 62042
+        }
+      ],
+      "energyIntegral": [
+        91766184,
+        301673306
+      ],
+      "meanEnergy": [
+        11061.497589199615,
+        36363.70612343298
+      ],
+      "metrics": {
+        "spawns": 121,
+        "kills": 48,
+        "moves": 28950,
+        "harvested": 328223,
+        "transferred": 80131,
+        "stolen": 70346,
+        "fees": 184351,
+        "spawnOverhead": 17699,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "federation",
+      "seat": 0,
+      "a": "federation-solo",
+      "b": "federation",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 255,
+          "awake": 31,
+          "energy": 23221
+        },
+        {
+          "count": 1,
+          "awake": 1,
+          "energy": 637
+        }
+      ],
+      "energyIntegral": [
+        1570772282,
+        366039919
+      ],
+      "meanEnergy": [
+        65448.84508333333,
+        15251.663291666666
+      ],
+      "metrics": {
+        "spawns": 420,
+        "kills": 166,
+        "moves": 150724,
+        "harvested": 1379477,
+        "transferred": 384949,
+        "stolen": 451885,
+        "fees": 913779,
+        "spawnOverhead": 76918,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "federation",
+      "seat": 1,
+      "a": "federation",
+      "b": "federation-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 1,
+          "energy": 163
+        },
+        {
+          "count": 242,
+          "awake": 3,
+          "energy": 1710
+        }
+      ],
+      "energyIntegral": [
+        313612064,
+        1836485361
+      ],
+      "meanEnergy": [
+        13067.169333333333,
+        76520.223375
+      ],
+      "metrics": {
+        "spawns": 552,
+        "kills": 311,
+        "moves": 174302,
+        "harvested": 1617293,
+        "transferred": 571007,
+        "stolen": 574873,
+        "fees": 965257,
+        "spawnOverhead": 102195,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "empire",
+      "seat": 0,
+      "a": "empire-solo",
+      "b": "empire",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 198,
+          "awake": 77,
+          "energy": 70599
+        },
+        {
+          "count": 4,
+          "awake": 3,
+          "energy": 6825
+        }
+      ],
+      "energyIntegral": [
+        2728232919,
+        683361267
+      ],
+      "meanEnergy": [
+        113676.371625,
+        28473.386125
+      ],
+      "metrics": {
+        "spawns": 327,
+        "kills": 127,
+        "moves": 106796,
+        "harvested": 1360330,
+        "transferred": 429046,
+        "stolen": 445304,
+        "fees": 844927,
+        "spawnOverhead": 76880,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "empire",
+      "seat": 1,
+      "a": "empire",
+      "b": "empire-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "empire-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 8629,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 140,
+          "awake": 140,
+          "energy": 184455
+        }
+      ],
+      "energyIntegral": [
+        183041087,
+        853823045
+      ],
+      "meanEnergy": [
+        21212.31741800904,
+        98948.08726387762
+      ],
+      "metrics": {
+        "spawns": 227,
+        "kills": 88,
+        "moves": 37936,
+        "harvested": 714898,
+        "transferred": 273547,
+        "stolen": 345948,
+        "fees": 248211,
+        "spawnOverhead": 55465,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "engineers",
+      "seat": 0,
+      "a": "engineers-solo",
+      "b": "engineers",
+      "seed": "solo-duel-v1-0",
+      "winner": "engineers-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 17907,
+      "teams": [
+        {
+          "count": 255,
+          "awake": 157,
+          "energy": 81049
+        },
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        1261895259,
+        175778234
+      ],
+      "meanEnergy": [
+        70469.38398391691,
+        9816.174345228123
+      ],
+      "metrics": {
+        "spawns": 308,
+        "kills": 54,
+        "moves": 106959,
+        "harvested": 976982,
+        "transferred": 157318,
+        "stolen": 197104,
+        "fees": 682039,
+        "spawnOverhead": 75598,
+        "buildAttempts": 1,
+        "builds": 0
+      }
+    },
+    {
+      "type": "rich-cave",
+      "colony": "engineers",
+      "seat": 1,
+      "a": "engineers",
+      "b": "engineers-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "engineers-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 10145,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 230,
+          "awake": 228,
+          "energy": 129993
+        }
+      ],
+      "energyIntegral": [
+        96433473,
+        822967526
+      ],
+      "meanEnergy": [
+        9505.51729916215,
+        81120.50527353377
+      ],
+      "metrics": {
+        "spawns": 271,
+        "kills": 42,
+        "moves": 74222,
+        "harvested": 747820,
+        "transferred": 139787,
+        "stolen": 191957,
+        "fees": 430418,
+        "spawnOverhead": 66119,
+        "buildAttempts": 1,
+        "builds": 1
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "champion-1",
+      "seat": 0,
+      "a": "champion-1-solo",
+      "b": "champion-1",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-1-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 19490,
+      "teams": [
+        {
+          "count": 6,
+          "awake": 3,
+          "energy": 4503
+        },
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        161223665,
+        71045215
+      ],
+      "meanEnergy": [
+        8272.122370446383,
+        3645.2136993329914
+      ],
+      "metrics": {
+        "spawns": 9,
+        "kills": 4,
+        "moves": 11975,
+        "harvested": 30586,
+        "transferred": 3220,
+        "stolen": 1878,
+        "fees": 37603,
+        "spawnOverhead": 1260,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "champion-1",
+      "seat": 1,
+      "a": "champion-1",
+      "b": "champion-1-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-1-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 14811,
+      "teams": [
+        {
+          "count": 2,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 8,
+          "awake": 8,
+          "energy": 11011
+        }
+      ],
+      "energyIntegral": [
+        47998826,
+        128423391
+      ],
+      "meanEnergy": [
+        3240.75524947674,
+        8670.811626493822
+      ],
+      "metrics": {
+        "spawns": 10,
+        "kills": 2,
+        "moves": 8517,
+        "harvested": 25765,
+        "transferred": 920,
+        "stolen": 0,
+        "fees": 28387,
+        "spawnOverhead": 1447,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "champion-2",
+      "seat": 0,
+      "a": "champion-2-solo",
+      "b": "champion-2",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-2-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 19742,
+      "teams": [
+        {
+          "count": 4,
+          "awake": 4,
+          "energy": 9247
+        },
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        207826398,
+        64848453
+      ],
+      "meanEnergy": [
+        10527.119744706717,
+        3284.796525174754
+      ],
+      "metrics": {
+        "spawns": 4,
+        "kills": 1,
+        "moves": 7727,
+        "harvested": 25459,
+        "transferred": 6720,
+        "stolen": 1067,
+        "fees": 24886,
+        "spawnOverhead": 606,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "champion-2",
+      "seat": 1,
+      "a": "champion-2",
+      "b": "champion-2-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-2-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 19731,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 4,
+          "awake": 4,
+          "energy": 9789
+        }
+      ],
+      "energyIntegral": [
+        83676464,
+        197190520
+      ],
+      "meanEnergy": [
+        4240.862804723532,
+        9993.944554254726
+      ],
+      "metrics": {
+        "spawns": 4,
+        "kills": 1,
+        "moves": 7561,
+        "harvested": 26229,
+        "transferred": 2880,
+        "stolen": 518,
+        "fees": 28954,
+        "spawnOverhead": 606,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "champion-3",
+      "seat": 0,
+      "a": "champion-3-solo",
+      "b": "champion-3",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-3-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 11794,
+      "teams": [
+        {
+          "count": 10,
+          "awake": 10,
+          "energy": 7496
+        },
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        110034778,
+        37963421
+      ],
+      "meanEnergy": [
+        9329.725114464982,
+        3218.8757842971004
+      ],
+      "metrics": {
+        "spawns": 12,
+        "kills": 3,
+        "moves": 11108,
+        "harvested": 26640,
+        "transferred": 1360,
+        "stolen": 363,
+        "fees": 32068,
+        "spawnOverhead": 1716,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "champion-3",
+      "seat": 1,
+      "a": "champion-3",
+      "b": "champion-3-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-3-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 15067,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 9,
+          "awake": 3,
+          "energy": 4841
+        }
+      ],
+      "energyIntegral": [
+        53797302,
+        119533731
+      ],
+      "meanEnergy": [
+        3570.5383951682484,
+        7933.479192938209
+      ],
+      "metrics": {
+        "spawns": 13,
+        "kills": 5,
+        "moves": 12430,
+        "harvested": 28559,
+        "transferred": 1700,
+        "stolen": 1173,
+        "fees": 36291,
+        "spawnOverhead": 1727,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "federation",
+      "seat": 0,
+      "a": "federation-solo",
+      "b": "federation",
+      "seed": "solo-duel-v1-0",
+      "winner": "federation-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 11357,
+      "teams": [
+        {
+          "count": 8,
+          "awake": 8,
+          "energy": 5014
+        },
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        72625735,
+        37673883
+      ],
+      "meanEnergy": [
+        6394.79924275777,
+        3317.238971559391
+      ],
+      "metrics": {
+        "spawns": 11,
+        "kills": 4,
+        "moves": 8029,
+        "harvested": 22975,
+        "transferred": 2180,
+        "stolen": 1669,
+        "fees": 29922,
+        "spawnOverhead": 1959,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "federation",
+      "seat": 1,
+      "a": "federation",
+      "b": "federation-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "federation-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 9646,
+      "teams": [
+        {
+          "count": 5,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 8,
+          "awake": 8,
+          "energy": 5559
+        }
+      ],
+      "energyIntegral": [
+        42246528,
+        63057748
+      ],
+      "meanEnergy": [
+        4379.693966410948,
+        6537.191374663073
+      ],
+      "metrics": {
+        "spawns": 15,
+        "kills": 4,
+        "moves": 7864,
+        "harvested": 25030,
+        "transferred": 1220,
+        "stolen": 5327,
+        "fees": 31649,
+        "spawnOverhead": 2602,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "empire",
+      "seat": 0,
+      "a": "empire-solo",
+      "b": "empire",
+      "seed": "solo-duel-v1-0",
+      "winner": "empire-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 19528,
+      "teams": [
+        {
+          "count": 5,
+          "awake": 2,
+          "energy": 5414
+        },
+        {
+          "count": 3,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        144444140,
+        72753587
+      ],
+      "meanEnergy": [
+        7396.770790659566,
+        3725.603594838181
+      ],
+      "metrics": {
+        "spawns": 13,
+        "kills": 7,
+        "moves": 7206,
+        "harvested": 35295,
+        "transferred": 8839,
+        "stolen": 22835,
+        "fees": 34625,
+        "spawnOverhead": 2816,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "empire",
+      "seat": 1,
+      "a": "empire",
+      "b": "empire-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "empire-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 13304,
+      "teams": [
+        {
+          "count": 2,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 7,
+          "awake": 5,
+          "energy": 8512
+        }
+      ],
+      "energyIntegral": [
+        59503556,
+        126073234
+      ],
+      "meanEnergy": [
+        4472.606434155141,
+        9476.340499098016
+      ],
+      "metrics": {
+        "spawns": 10,
+        "kills": 3,
+        "moves": 7295,
+        "harvested": 31795,
+        "transferred": 5441,
+        "stolen": 6159,
+        "fees": 31748,
+        "spawnOverhead": 2095,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "engineers",
+      "seat": 0,
+      "a": "engineers-solo",
+      "b": "engineers",
+      "seed": "solo-duel-v1-0",
+      "winner": "engineers-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 9312,
+      "teams": [
+        {
+          "count": 7,
+          "awake": 7,
+          "energy": 4669
+        },
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        55263144,
+        31841113
+      ],
+      "meanEnergy": [
+        5934.615979381443,
+        3419.363509450172
+      ],
+      "metrics": {
+        "spawns": 12,
+        "kills": 6,
+        "moves": 5355,
+        "harvested": 21508,
+        "transferred": 3710,
+        "stolen": 28321,
+        "fees": 26192,
+        "spawnOverhead": 2937,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "desert",
+      "colony": "engineers",
+      "seat": 1,
+      "a": "engineers",
+      "b": "engineers-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "engineers-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 11789,
+      "teams": [
+        {
+          "count": 1,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 7,
+          "awake": 6,
+          "energy": 5191
+        }
+      ],
+      "energyIntegral": [
+        41425255,
+        73003455
+      ],
+      "meanEnergy": [
+        3513.8904911358045,
+        6192.506149800662
+      ],
+      "metrics": {
+        "spawns": 11,
+        "kills": 5,
+        "moves": 6738,
+        "harvested": 26882,
+        "transferred": 4530,
+        "stolen": 3044,
+        "fees": 30807,
+        "spawnOverhead": 2704,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "champion-1",
+      "seat": 0,
+      "a": "champion-1-solo",
+      "b": "champion-1",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-1-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 11804,
+      "teams": [
+        {
+          "count": 20,
+          "awake": 20,
+          "energy": 18319
+        },
+        {
+          "count": 10,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        220915036,
+        66831551
+      ],
+      "meanEnergy": [
+        18715.26906133514,
+        5661.771518129448
+      ],
+      "metrics": {
+        "spawns": 28,
+        "kills": 0,
+        "moves": 9099,
+        "harvested": 88011,
+        "transferred": 0,
+        "stolen": 0,
+        "fees": 81725,
+        "spawnOverhead": 3967,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "champion-1",
+      "seat": 1,
+      "a": "champion-1",
+      "b": "champion-1-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-1-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 23664,
+      "teams": [
+        {
+          "count": 6,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 10,
+          "awake": 3,
+          "energy": 5571
+        }
+      ],
+      "energyIntegral": [
+        103508981,
+        217345246
+      ],
+      "meanEnergy": [
+        4374.111773157539,
+        9184.636832319135
+      ],
+      "metrics": {
+        "spawns": 14,
+        "kills": 0,
+        "moves": 7500,
+        "harvested": 67658,
+        "transferred": 0,
+        "stolen": 0,
+        "fees": 76174,
+        "spawnOverhead": 1913,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "champion-2",
+      "seat": 0,
+      "a": "champion-2-solo",
+      "b": "champion-2",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-2-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 13027,
+      "teams": [
+        {
+          "count": 13,
+          "awake": 13,
+          "energy": 25451
+        },
+        {
+          "count": 3,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        284189379,
+        53652381
+      ],
+      "meanEnergy": [
+        21815.412527826822,
+        4118.552314423889
+      ],
+      "metrics": {
+        "spawns": 14,
+        "kills": 0,
+        "moves": 4907,
+        "harvested": 52543,
+        "transferred": 0,
+        "stolen": 0,
+        "fees": 40758,
+        "spawnOverhead": 2334,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "champion-2",
+      "seat": 1,
+      "a": "champion-2",
+      "b": "champion-2-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 4,
+          "awake": 1,
+          "energy": 787
+        },
+        {
+          "count": 9,
+          "awake": 4,
+          "energy": 9075
+        }
+      ],
+      "energyIntegral": [
+        141898041,
+        379949932
+      ],
+      "meanEnergy": [
+        5912.418375,
+        15831.247166666666
+      ],
+      "metrics": {
+        "spawns": 11,
+        "kills": 0,
+        "moves": 8895,
+        "harvested": 79116,
+        "transferred": 0,
+        "stolen": 0,
+        "fees": 83623,
+        "spawnOverhead": 1631,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "champion-3",
+      "seat": 0,
+      "a": "champion-3-solo",
+      "b": "champion-3",
+      "seed": "solo-duel-v1-0",
+      "winner": "champion-3-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 14259,
+      "teams": [
+        {
+          "count": 24,
+          "awake": 10,
+          "energy": 9643
+        },
+        {
+          "count": 7,
+          "awake": 0,
+          "energy": 0
+        }
+      ],
+      "energyIntegral": [
+        204635481,
+        59395700
+      ],
+      "meanEnergy": [
+        14351.320639596044,
+        4165.488463426608
+      ],
+      "metrics": {
+        "spawns": 29,
+        "kills": 0,
+        "moves": 10404,
+        "harvested": 85247,
+        "transferred": 0,
+        "stolen": 0,
+        "fees": 87237,
+        "spawnOverhead": 4367,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "champion-3",
+      "seat": 1,
+      "a": "champion-3",
+      "b": "champion-3-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 12,
+          "awake": 1,
+          "energy": 2059
+        },
+        {
+          "count": 16,
+          "awake": 2,
+          "energy": 1021
+        }
+      ],
+      "energyIntegral": [
+        119757388,
+        168167407
+      ],
+      "meanEnergy": [
+        4989.891166666666,
+        7006.975291666667
+      ],
+      "metrics": {
+        "spawns": 26,
+        "kills": 0,
+        "moves": 9734,
+        "harvested": 80793,
+        "transferred": 0,
+        "stolen": 0,
+        "fees": 90787,
+        "spawnOverhead": 2926,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "federation",
+      "seat": 0,
+      "a": "federation-solo",
+      "b": "federation",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 40,
+          "awake": 6,
+          "energy": 4006
+        },
+        {
+          "count": 11,
+          "awake": 1,
+          "energy": 897
+        }
+      ],
+      "energyIntegral": [
+        233364334,
+        81603438
+      ],
+      "meanEnergy": [
+        9723.513916666667,
+        3400.14325
+      ],
+      "metrics": {
+        "spawns": 49,
+        "kills": 0,
+        "moves": 14641,
+        "harvested": 119538,
+        "transferred": 820,
+        "stolen": 0,
+        "fees": 122103,
+        "spawnOverhead": 8432,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "federation",
+      "seat": 1,
+      "a": "federation",
+      "b": "federation-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 16,
+          "awake": 1,
+          "energy": 1021
+        },
+        {
+          "count": 39,
+          "awake": 5,
+          "energy": 2483
+        }
+      ],
+      "energyIntegral": [
+        128842006,
+        167595516
+      ],
+      "meanEnergy": [
+        5368.416916666667,
+        6983.1465
+      ],
+      "metrics": {
+        "spawns": 53,
+        "kills": 0,
+        "moves": 14433,
+        "harvested": 131267,
+        "transferred": 1254,
+        "stolen": 0,
+        "fees": 135129,
+        "spawnOverhead": 8214,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "empire",
+      "seat": 0,
+      "a": "empire-solo",
+      "b": "empire",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 33,
+          "awake": 8,
+          "energy": 8990
+        },
+        {
+          "count": 12,
+          "awake": 4,
+          "energy": 3450
+        }
+      ],
+      "energyIntegral": [
+        484603097,
+        119436174
+      ],
+      "meanEnergy": [
+        20191.795708333335,
+        4976.50725
+      ],
+      "metrics": {
+        "spawns": 43,
+        "kills": 0,
+        "moves": 14152,
+        "harvested": 152570,
+        "transferred": 4461,
+        "stolen": 0,
+        "fees": 145739,
+        "spawnOverhead": 10031,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "empire",
+      "seat": 1,
+      "a": "empire",
+      "b": "empire-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 15,
+          "awake": 1,
+          "energy": 529
+        },
+        {
+          "count": 19,
+          "awake": 1,
+          "energy": 808
+        }
+      ],
+      "energyIntegral": [
+        178188601,
+        218299960
+      ],
+      "meanEnergy": [
+        7424.525041666667,
+        9095.831666666667
+      ],
+      "metrics": {
+        "spawns": 32,
+        "kills": 0,
+        "moves": 9319,
+        "harvested": 115164,
+        "transferred": 4173,
+        "stolen": 0,
+        "fees": 122470,
+        "spawnOverhead": 6397,
+        "buildAttempts": 0,
+        "builds": 0
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "engineers",
+      "seat": 0,
+      "a": "engineers-solo",
+      "b": "engineers",
+      "seed": "solo-duel-v1-0",
+      "winner": null,
+      "reason": "Cycle limit reached",
+      "cycles": 24000,
+      "teams": [
+        {
+          "count": 23,
+          "awake": 15,
+          "energy": 13275
+        },
+        {
+          "count": 5,
+          "awake": 1,
+          "energy": 760
+        }
+      ],
+      "energyIntegral": [
+        237433562,
+        110178863
+      ],
+      "meanEnergy": [
+        9893.065083333333,
+        4590.785958333333
+      ],
+      "metrics": {
+        "spawns": 26,
+        "kills": 0,
+        "moves": 11781,
+        "harvested": 128927,
+        "transferred": 3081,
+        "stolen": 1566,
+        "fees": 120658,
+        "spawnOverhead": 7714,
+        "buildAttempts": 48,
+        "builds": 48
+      }
+    },
+    {
+      "type": "maze",
+      "colony": "engineers",
+      "seat": 1,
+      "a": "engineers",
+      "b": "engineers-solo",
+      "seed": "solo-duel-v1-0",
+      "winner": "engineers-solo",
+      "reason": "Opponent has no active ants",
+      "cycles": 17595,
+      "teams": [
+        {
+          "count": 16,
+          "awake": 0,
+          "energy": 0
+        },
+        {
+          "count": 16,
+          "awake": 6,
+          "energy": 6482
+        }
+      ],
+      "energyIntegral": [
+        132228880,
+        153385582
+      ],
+      "meanEnergy": [
+        7515.139528275078,
+        8717.56646774652
+      ],
+      "metrics": {
+        "spawns": 30,
+        "kills": 0,
+        "moves": 7483,
+        "harvested": 109520,
+        "transferred": 4742,
+        "stolen": 0,
+        "fees": 110788,
+        "spawnOverhead": 7650,
+        "buildAttempts": 19,
+        "builds": 19
+      }
+    }
+  ]
+}

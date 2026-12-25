@@ -113,7 +113,7 @@ test('terrain benchmark covers all ten pairings per map, preserves exact sources
  const T=require('../tools/tournament'),archive=require('../tournament/terrain/benchmark.json'),entrants=B.terrainBuiltins(),lookup=Object.fromEntries(entrants.map(x=>[x.id,x]));
  assert.deepEqual(archive.entrants,entrants);assert.equal(archive.mapsPerType,1);
  for(const [type,r] of Object.entries(archive.arenas)){
-  assert.deepEqual(r.config,C.withMap(C.TERRAIN_HISTORICAL,type));assert.equal(r.matches.length,20);
+  assert.deepEqual(r.config,C.withHistoricalMap(type));assert.equal(r.matches.length,20);
   assert.equal(new Set(r.matches.map(m=>m.a+':'+m.b)).size,20);
   assert.deepEqual(r.standings,JSON.parse(JSON.stringify(T.rank(entrants,r.matches))));
   for(const m of r.matches){

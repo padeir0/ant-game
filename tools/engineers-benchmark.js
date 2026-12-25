@@ -83,10 +83,10 @@ function main(){
  const opt=(k,d)=>process.argv.slice(2).find(x=>x.startsWith('--'+k+'='))?.slice(k.length+3)??d;
  const count=Number(opt('maps',1)),prefix=opt('seed','engineers-v1'),out=path.resolve(opt('out','tournament/engineers/benchmark.json'));
  if(!Number.isSafeInteger(count)||count<1||count>32)throw Error('--maps must be 1–32');
- const entrants=B.builtins(),engineer=entrants.find(x=>x.id==='engineers'),opponents=entrants.filter(x=>x.id!=='engineers');
+ const entrants=B.preSoloBuiltins(),engineer=entrants.find(x=>x.id==='engineers'),opponents=entrants.filter(x=>x.id!=='engineers');
  const result={mapsPerType:count,seedPrefix:prefix,entrants,arenas:{}};
  for(const type of Object.keys(C.MAP_TYPES)){
-  const config=C.withMap(C.TERRAIN_HISTORICAL,type),matches=[];
+  const config=C.withHistoricalMap(type),matches=[];
   for(let k=0;k<count;k++)for(const o of opponents)for(const [a,b] of [[engineer,o],[o,engineer]]){
    const m=run(a,b,prefix+'-'+k,config);matches.push(m);
    console.log(type,matches.length+'/'+(10*count),a.id,b.id,'winner='+m.winner,'cycles='+m.cycles,'builders='+m.engineers.births.builder,'builds='+JSON.stringify(m.engineers.successes),'aid='+JSON.stringify(m.engineers.priorityAid));

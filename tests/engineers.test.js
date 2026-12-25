@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const C=require('../src/config'),A=require('../src/assembler'),B=require('../src/colonies'),W=require('../src/world'),{Simulation}=require('../src/engine'),G=require('../tools/engineers-colony');
-const engineers=B.builtins().find(c=>c.id==='engineers'),P=G.PARAMS;
+const engineers=B.preSoloBuiltins().find(c=>c.id==='engineers'),P=G.PARAMS;
 const enemy={id:'passive',name:'Passive',queen:'queen',classes:[{file:'queen.ant',source:'.class queen\n.size 10000\n.memory 0\nmove here\n'}]};
 const payload=(role,x,y)=>(role==='builder'?P.builderMessage:P.broodMessage)+x+128*y;
 function fixture(){
@@ -9,7 +9,7 @@ function fixture(){
  const at=(x,y)=>W.index(w,x,y),add=(role,x,y,team=0)=>s.addAnt(team,role,at(x,y));return {s,w,at,add};
 }
 function until(s,p,n=400){for(let i=0;i<n&&!p()&&!s.result;i++)s.tick();assert.ok(p(),'Expected policy event within '+n+' cycles');assert.equal(s.log.length,0);}
-test('sixth playable colony exactly matches generated and exported six-class policies',()=>{
+test('archived sixth colony exactly matches generated and exported six-class policies',()=>{
  assert.equal(B.builtins().length,6);assert.equal(B.terrainBuiltins().length,5);assert.equal(B.archivedBuiltins().length,5);
  assert.deepEqual(engineers,G.create());const {classes}=A.compileColony(engineers);
  assert.deepEqual(Object.keys(classes),['queen','worker','scout','legionary','builder','governor']);
@@ -77,12 +77,12 @@ test('brood buys an affordable builder near sand, otherwise chooses a cheaper sc
 });
 test('pilot and final archives cover all five mirrored opponents and attribute construction and aid',()=>{
  const R=require('../tools/engineers-benchmark'),pilot=require('../tournament/engineers/pilot.json'),final=require('../tournament/engineers/benchmark.json');
- assert.deepEqual(final.entrants,B.builtins());assert.equal(final.mapsPerType,2);assert.equal(pilot.mapsPerType,1);
+ assert.deepEqual(final.entrants,B.preSoloBuiltins());assert.equal(final.mapsPerType,2);assert.equal(pilot.mapsPerType,1);
  for(const archive of [pilot,final]){
   const lookup=Object.fromEntries(archive.entrants.map(c=>[c.id,c]));
   assert.deepEqual(archive.entrants.slice(0,5),B.terrainBuiltins());
   for(const [type,r] of Object.entries(archive.arenas)){
-   assert.deepEqual(r.config,C.withMap(C.TERRAIN_HISTORICAL,type));assert.equal(r.matches.length,10*archive.mapsPerType);
+   assert.deepEqual(r.config,C.withHistoricalMap(type));assert.equal(r.matches.length,10*archive.mapsPerType);
    assert.equal(new Set(r.matches.map(m=>[m.seed,m.a,m.b].join(':'))).size,r.matches.length);
    assert.deepEqual(r.summary,R.summarize(r.matches));
    for(const m of r.matches){

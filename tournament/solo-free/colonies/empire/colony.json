@@ -1,0 +1,22 @@
+{
+  "id": "empire",
+  "name": "Empire",
+  "description": "Five memory-enabled roles: adaptive brood, persistent workers and scouts, local donations and legionaries.",
+  "queen": "queen",
+  "files": [
+    "queen.ant",
+    "worker.ant",
+    "scout.ant",
+    "legionary.ant",
+    "governor.ant"
+  ],
+  "parameters": {
+    "candidate": "j",
+    "navigation": "grouped",
+    "fast": 32,
+    "hungry": 24,
+    "group": 4,
+    "queenReserve": 2000,
+    "subReserve": 650
+  }
+}

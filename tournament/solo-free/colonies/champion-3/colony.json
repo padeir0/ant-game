@@ -1,0 +1,19 @@
+{
+  "id": "champion-3",
+  "name": "Predator Vanguard (S4-02) [Tuned]",
+  "description": "Light vanguard workers, rapid dispersal and opportunistic combat.",
+  "queen": "queen",
+  "files": [
+    "queen.ant",
+    "worker.ant"
+  ],
+  "parameters": {
+    "candidate": "j",
+    "navigation": "grouped",
+    "fast": 32,
+    "hungry": 24,
+    "group": 4,
+    "queenReserve": 2000,
+    "subReserve": 650
+  }
+}

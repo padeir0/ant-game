@@ -1,0 +1,24 @@
+{
+  "id": "engineers",
+  "name": "Engineers",
+  "description": "Six roles: mobile brood, scout recruitment, priority refuelling and sand-moving protective builders.",
+  "queen": "queen",
+  "files": [
+    "queen.ant",
+    "worker.ant",
+    "scout.ant",
+    "legionary.ant",
+    "builder.ant",
+    "governor.ant"
+  ],
+  "parameters": {
+    "candidate": "g",
+    "navigation": "grouped",
+    "fast": 28,
+    "hungry": 16,
+    "group": 4,
+    "queenReserve": 2900,
+    "subReserve": 650,
+    "share": true
+  }
+}

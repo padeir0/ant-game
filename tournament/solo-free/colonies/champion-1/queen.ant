@@ -1,0 +1,275 @@
+.class queen
+.size 8000
+.memory 0
+; Generated policy: zero-fee tests and bounded local exploration.
+    mov 1 -> r7
+    mov 7960 -> r4
+    mov 0 -> r3
+    mov ENEMY -> r2
+loop:
+    energy -> r1
+    set-g r4, r1 -> r0
+    goto hungry if r0
+    goto combat if r7
+hungry:
+    goto eat if here-energy
+    goto combat if r7
+eat:
+    harvest
+    energy -> r1
+    set-g r4, r1 -> r0
+    goto more if r0
+    goto combat if r7
+more:
+    goto eat if here-energy
+combat:
+    set-e bottom-right-tags, r2 -> r0
+    goto fight if r0
+    set-e bottom-tags, r2 -> r0
+    goto fight if r0
+    set-e bottom-left-tags, r2 -> r0
+    goto fight if r0
+    set-e right-tags, r2 -> r0
+    goto fight if r0
+    set-e left-tags, r2 -> r0
+    goto fight if r0
+    set-e top-right-tags, r2 -> r0
+    goto fight if r0
+    set-e top-tags, r2 -> r0
+    goto fight if r0
+    set-e top-left-tags, r2 -> r0
+    goto fight if r0
+    energy -> r1
+    mov 4831 -> r0
+    set-g r1, r0 -> r0
+    goto birth if r0
+    goto aid_or_seek if r7
+birth:
+    goto site_next0 if bottom-right-tags
+    mov 8 -> r5
+    goto role if r7
+site_next0:
+    goto site_next1 if bottom-tags
+    mov 7 -> r5
+    goto role if r7
+site_next1:
+    goto site_next2 if bottom-left-tags
+    mov 6 -> r5
+    goto role if r7
+site_next2:
+    goto site_next3 if right-tags
+    mov 5 -> r5
+    goto role if r7
+site_next3:
+    goto site_next4 if left-tags
+    mov 3 -> r5
+    goto role if r7
+site_next4:
+    goto site_next5 if top-right-tags
+    mov 2 -> r5
+    goto role if r7
+site_next5:
+    goto site_next6 if top-tags
+    mov 1 -> r5
+    goto role if r7
+site_next6:
+    goto site_next7 if top-left-tags
+    mov 0 -> r5
+    goto role if r7
+site_next7:
+    goto aid_or_seek if r7
+role:
+    mov 0 -> r0
+    sub r6, r0 -> r0
+    goto role_next0 if r0
+    mov 4831 -> r0
+    set-g r1, r0 -> r0
+    goto hatch0 if r0
+    goto aid_or_seek if r7
+hatch0:
+    spawn worker, r5
+    mov 0 -> r6
+    goto loop if here-energy
+    goto aid_or_seek if r7
+role_next0:
+    mov 0 -> r6
+aid_or_seek:
+seek:
+    energy -> r1
+    set-g r4, r1 -> r0
+    goto food_scan if r0
+    goto fast_roam if r7
+food_scan:
+    goto food_next0 if bottom-right-tags
+    goto food0 if bottom-right-energy
+food_next0:
+    goto food_next1 if bottom-tags
+    goto food1 if bottom-energy
+food_next1:
+    goto food_next2 if bottom-left-tags
+    goto food2 if bottom-left-energy
+food_next2:
+    goto food_next3 if right-tags
+    goto food3 if right-energy
+food_next3:
+    goto food_next4 if left-tags
+    goto food4 if left-energy
+food_next4:
+    goto food_next5 if top-right-tags
+    goto food5 if top-right-energy
+food_next5:
+    goto food_next6 if top-tags
+    goto food6 if top-energy
+food_next6:
+    goto food_next7 if top-left-tags
+    goto food7 if top-left-energy
+food_next7:
+    goto roam if r7
+food0:
+    move bottom-right
+    goto loop if r7
+food1:
+    move bottom
+    goto loop if r7
+food2:
+    move bottom-left
+    goto loop if r7
+food3:
+    move right
+    goto loop if r7
+food4:
+    move left
+    goto loop if r7
+food5:
+    move top-right
+    goto loop if r7
+food6:
+    move top
+    goto loop if r7
+food7:
+    move top-left
+    goto loop if r7
+fast_roam:
+    mov 8 -> r0
+    rand r0 -> r5
+    mov 4 -> r0
+    set-ge r5, r0 -> r0
+    add r5, r0 -> r5
+fast_stride:
+    mov 8 -> r4
+fast_group:
+    position -> r0, r1
+    move r5
+    move r5
+    move r5
+    move r5
+    move r5
+    position -> r2, r3
+    set-e r0, r2 -> r0
+    set-e r1, r3 -> r1
+    mul r0, r1 -> r0
+    goto fast_group_turn if r0
+fast_group_continue:
+    sub r4, r7 -> r4
+    goto fast_group if r4
+    goto grouped_done if r7
+fast_group_turn:
+    mov 8 -> r0
+    rand r0 -> r5
+    mov 4 -> r0
+    set-ge r5, r0 -> r0
+    add r5, r0 -> r5
+    goto fast_group_continue if r7
+roam:
+    mov 8 -> r0
+    rand r0 -> r5
+    mov 4 -> r0
+    set-ge r5, r0 -> r0
+    add r5, r0 -> r5
+heading:
+stride:
+    mov 4 -> r4
+hungry_group:
+    position -> r0, r1
+    move r5
+    goto grouped_done if here-energy
+    move r5
+    goto grouped_done if here-energy
+    move r5
+    goto grouped_done if here-energy
+    move r5
+    goto grouped_done if here-energy
+    move r5
+    goto grouped_done if here-energy
+    position -> r2, r3
+    set-e r0, r2 -> r0
+    set-e r1, r3 -> r1
+    mul r0, r1 -> r0
+    goto hungry_group_turn if r0
+hungry_group_continue:
+    sub r4, r7 -> r4
+    goto hungry_group if r4
+    goto grouped_done if r7
+hungry_group_turn:
+    mov 8 -> r0
+    rand r0 -> r5
+    mov 4 -> r0
+    set-ge r5, r0 -> r0
+    add r5, r0 -> r5
+    goto hungry_group_continue if r7
+grouped_done:
+    mov ENEMY -> r2
+    mov 0 -> r3
+    mov 7960 -> r4
+    goto loop if r7
+fight:
+    energy -> r1
+    mov 6400 -> r0
+    set-g r1, r0 -> r0
+    goto strike_room if r0
+    goto strike if r7
+strike_room:
+    mov 3200 -> r1
+    deposit here, r1
+strike:
+    set-ne bottom-right-tags, r2 -> r0
+    goto strike_next0 if r0
+    attack bottom-right
+    goto loop if r7
+strike_next0:
+    set-ne bottom-tags, r2 -> r0
+    goto strike_next1 if r0
+    attack bottom
+    goto loop if r7
+strike_next1:
+    set-ne bottom-left-tags, r2 -> r0
+    goto strike_next2 if r0
+    attack bottom-left
+    goto loop if r7
+strike_next2:
+    set-ne right-tags, r2 -> r0
+    goto strike_next3 if r0
+    attack right
+    goto loop if r7
+strike_next3:
+    set-ne left-tags, r2 -> r0
+    goto strike_next4 if r0
+    attack left
+    goto loop if r7
+strike_next4:
+    set-ne top-right-tags, r2 -> r0
+    goto strike_next5 if r0
+    attack top-right
+    goto loop if r7
+strike_next5:
+    set-ne top-tags, r2 -> r0
+    goto strike_next6 if r0
+    attack top
+    goto loop if r7
+strike_next6:
+    set-ne top-left-tags, r2 -> r0
+    goto strike_next7 if r0
+    attack top-left
+    goto loop if r7
+strike_next7:
+    goto loop if r7

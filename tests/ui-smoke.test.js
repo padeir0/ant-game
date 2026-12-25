@@ -221,9 +221,9 @@ test('Stats shows every opcode with actual fees by colony and resets on restart'
   }
   assert.equal($('instruction-fee-total').textContent,h.sim().metrics.fees.toLocaleString('en-US'));
  };
- check();for(let i=0;i<12;i++)$('step').click();check();
+ check();for(let i=0;i<100&&h.sim().metrics.fees===0;i++)$('step').click();check();
  assert.ok(h.sim().metrics.fees>0);
- assert.equal(expected()[0].mov,0);
+ for(const op of box.AntGame.Config.FREE_OPS)assert.equal(expected()[0][op],0);
  $('editor-toggle').click();$('step').click();$('editor-toggle').click();check();
  $('restart').click();check();assert.equal($('instruction-fee-total').textContent,'0');
 });

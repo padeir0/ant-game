@@ -57,3 +57,11 @@ User authorized a map camera, editor occupying at least half the desktop, click-
 ## Free computation and match statistics (stage 13)
 
 Current base: 4a97e541ea3fec6f7c65ed4f902f77f9d3949548 (main, stage 12 layout applied). User authorized free arithmetic and register moves, compact collapse/expand arrows, size-based ant glyphs, and opcode energy-spend statistics. See D49–D53 in spec and [briefing](13-free-computation.md). Preserve all existing colony policies, simulation timing, action fees and historical benchmark configurations. Test the new modern defaults, actual fee accounting, UI interactions, and replay suite. Deliver a patch against the base; application and acceptance remain the user's decision.
+
+## Solo resource-acquisition tuning (stage 14)
+
+Base: `defcac6b4c23ae491deba5016c68ec314407ff07` (main). User authorized retuning all six default colony policies to improve single-colony resource acquisition and survival under the current fee schedule, plus all-sand Maze walls (D56–D59). Scope: assembly programs, map preset, a solo benchmark and archival replay compatibility; unchanged engine, VM, physics, transfer rates, reproduction formula, costs and rules. See [briefing](14-solo-tuning.md), [benchmark data and reproduction](../tournament/solo/README.md). Historical source exports remain accessible by `preSoloBuiltins()`. Delivery is a patch for the author to apply and review, not an applied change to their repository.
+
+## Free comparisons and self queries (stage 15)
+
+Base remains `defcac6b4c23ae491deba5016c68ec314407ff07`; this stage replaces the separate stage-14 delivery with a cumulative patch. D60–D62: add the eight zero-fee opcodes, preserve historical configurations, tune six policies using free comparisons, random draws and coordinates, and benchmark original, stage-14 and current policies on the same new-economy worlds. See [current benchmark](../tournament/solo-free/README.md). No engine physics or timing changes.
