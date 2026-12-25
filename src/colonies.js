@@ -87,7 +87,21 @@ loop:
  function preSoloBuiltins(){return [...terrainBuiltins(),copy(engineers)];}
  function stage14Builtins(){return copy(tuned);}
  function stage15Builtins(){return copy(free);}
- function builtins(){return copy([...free.filter(c=>c.id!=='engineers'),...visual]);}
+ function stage16Builtins(){return copy([...free.filter(c=>c.id!=='engineers'),...visual]);}
+ // The modern economy changes the seven default policies mechanically only:
+ // preserve the old absolute brood reserve and match queen capacity-dependent
+ // combat/harvest thresholds to the new size. No historical source is mutated.
+ function economySource(source,queen){
+   let s=source.replace(/(^    mov )(\d+)( -> r0\n    set-g r1, r0 -> r0\n    goto (?:birth|hatch[\w-]+|fallback_birth|recruit_scan) if r0$)/gm,
+     (_,a,n,b)=>a+(Number(n)+14)+b);
+   if(queen)s=s.replace(/^\.size 8000$/m,'.size 16000')
+     .replaceAll('mov 7960 -> r4','mov 15960 -> r4')
+     .replace('fight:\n    energy -> r1\n    mov 6400 -> r0','fight:\n    energy -> r1\n    mov 12800 -> r0')
+     .replace('strike_room:\n    mov 3200 -> r1','strike_room:\n    mov 6400 -> r1');
+   return s;
+ }
+ function builtins(){return stage16Builtins().map(c=>({...c,classes:c.classes.map(f=>({...f,source:economySource(f.source,isQueenClass(c,f.source))}))}));}
+ function isQueenClass(c,source){return /^\s*\.class\s+([A-Za-z_][A-Za-z0-9_-]*)/m.exec(source)?.[1]===c.queen;}
  function legacyBuiltins(){return copy(builtin);}
  function starter(name='worker'){
    return `.class ${name}
@@ -104,5 +118,5 @@ loop:
     goto loop if r7
 `;
  }
- return Object.freeze({builtins,stage15Builtins,stage14Builtins,terrainBuiltins,preSoloBuiltins,archivedBuiltins,legacyBuiltins,starter,migrateSource});
+ return Object.freeze({builtins,stage16Builtins,stage15Builtins,stage14Builtins,terrainBuiltins,preSoloBuiltins,archivedBuiltins,legacyBuiltins,starter,migrateSource});
 });

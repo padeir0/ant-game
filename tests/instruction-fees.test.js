@@ -6,11 +6,10 @@ function fixture(a,b,config={}){
  const w=W.createGrid(8,8),s=new Simulation({colonies:[a,b],config,world:w,spawnQueens:false});
  return {s,w,a:s.addAnt(0,'queen',W.index(w,1,1)),b:s.addAnt(1,'queen',W.index(w,6,6))};
 }
-const free=['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2','set-g','goto','set-l','set-ge','set-le','set-e','set-ne','rand','position','energy'];
-test('free computation and self queries are independently tunable; other and archived fees are unchanged',()=>{
+const changes={move:10,harvest:5,deposit:5,attack:15,spawn:50,build:30,sense:1,send:1,recv:1,mark:1,load:0,store:0,dist:0,scale:0,inner:0,vecsum:0,colinear:0};
+test('new action fees and free instructions are independently tunable; other and archived fees are unchanged',()=>{
  for(const op of C.OP_NAMES){
-  assert.equal(C.DEFAULT.costs[op],free.includes(op)?0:C.TERRAIN_HISTORICAL.costs[op]);
-  if(free.includes(op))assert.ok(C.TERRAIN_HISTORICAL.costs[op]>0);
+  assert.equal(C.DEFAULT.costs[op],changes[op]??C.STAGE16_HISTORICAL.costs[op]);
   assert.equal(C.validate({costs:{[op]:0}}).costs[op],0);
   assert.equal(C.validate({costs:{[op]:7}}).costs[op],7);
   assert.throws(()=>C.validate({costs:{[op]:-1}}),/costs\./);
@@ -30,17 +29,17 @@ test('one-energy ant executes each free instruction, one per cycle, without losi
  s.setEnergy(a,0);s.tick();assert.equal(a.ip,0);assert.equal(a.energy,0);assert.equal(s.result.winner,1);
 });
 test('per-colony instruction fees include full, faulted, failed and partial charges; do not count transfers',()=>{
- const {s,a,b,w}=fixture(colony('A',100,'mov 10 -> r0\nmark r0, 5\nmove left\ndiv r0, r1 -> r1\ndeposit here, r0'),colony('B',8,'mov 1 -> r0\nmove here\nattack top\nmark r0, 100'),{costs:{move:2},marking:{costPerCycle:1}});
+ const {s,a,b,w}=fixture(colony('A',100,'mov 10 -> r0\nmark r0, 5\nmove left\ndiv r0, r1 -> r1\ndeposit here, r0'),colony('B',8,'mov 1 -> r0\nmove here\nattack top\nmark r0, 100'),{costs:{move:2,attack:3},marking:{costPerCycle:1}});
  w.blocked[W.index(w,0,1)]=1;
- s.advance(4);assert.equal(a.energy,91);assert.equal(b.energy,0);assert.equal(b.ip,0);
+ s.advance(4);assert.equal(a.energy,92);assert.equal(b.energy,0);assert.equal(b.ip,0);
  assert.equal(s.result.winner,0);assert.equal(s.log.length,1);
  const stats=s.stats(),[left,right]=stats.instructionFees;
- assert.equal(left.mov,0);assert.equal(left.mark,7);assert.equal(left.move,2);assert.equal(left.div,0);
+ assert.equal(left.mov,0);assert.equal(left.mark,6);assert.equal(left.move,2);assert.equal(left.div,0);
  assert.equal(right.move,2);assert.equal(right.attack,3);assert.equal(right.mark,3);
  assert.equal(Object.values(left).reduce((x,y)=>x+y,0)+Object.values(right).reduce((x,y)=>x+y,0),stats.metrics.fees);
- left.mark=0;assert.equal(s.stats().instructionFees[0].mark,7);
+ left.mark=0;assert.equal(s.stats().instructionFees[0].mark,6);
  const d=fixture(colony('A',100,'deposit here, r0'),colony('B',100,'mov 1 -> r0'));d.a.registers[0]=10;d.s.tick();
- assert.equal(d.a.energy,88);assert.equal(d.s.stats().instructionFees[0].deposit,2);assert.equal(d.s.metrics.transferred,10);
+ assert.equal(d.a.energy,85);assert.equal(d.s.stats().instructionFees[0].deposit,5);assert.equal(d.s.metrics.transferred,10);
 });
 test('custom positive arithmetic fees still charge the actual attempted opcode',()=>{
  const {s,a}=fixture(colony('A',2,'add r0, r0 -> r0'),colony('B',2,'mov 1 -> r0'),{costs:{add:3}});

@@ -78,7 +78,7 @@ test('contests favor smaller ant before age; equal sizes favor younger then stab
    // Reverse iteration order: logical priority must remain identical.
    f.s.ants=new Map([[b.id,b],[a.id,a]]);
    f.s.tick();assert.equal(f.w.occupied[f.at(3,2)],winner===0?a.id:b.id);
-   assert.equal(a.energy,leftSize-C.DEFAULT.costs.move);assert.equal(b.energy,rightSize-C.DEFAULT.costs.move);
+   assert.equal(a.energy,leftSize-C.LEGACY.costs.move);assert.equal(b.energy,rightSize-C.LEGACY.costs.move);
  }
 });
 test('same-cycle deposits and sends are invisible to evaluated energy and recv instructions',()=>{
@@ -134,8 +134,8 @@ test('spawn cost includes quadratic code and memory; successful child starts ful
 });
 test('unaffordable spawn and invalid obstacles pay only opcode fee',()=>{
  const f=fixture(colony('A',[code('queen',100,0,'spawn worker,right\nmove right'),code('worker',100,0,'move here')]),cl('B',100,'move here'));
- const a=f.add(0,1,1);f.add(1,7,7);f.s.tick();assert.equal(f.s.ants.size,2);assert.equal(a.energy,100-C.DEFAULT.costs.spawn);
- f.w.blocked[f.at(2,1)]=1;f.s.tick();assert.equal(a.tile,f.at(1,1));assert.equal(a.energy,100-C.DEFAULT.costs.spawn-C.DEFAULT.costs.move);
+ const a=f.add(0,1,1);f.add(1,7,7);f.s.tick();assert.equal(f.s.ants.size,2);assert.equal(a.energy,100-C.LEGACY.costs.spawn);
+ f.w.blocked[f.at(2,1)]=1;f.s.tick();assert.equal(a.tile,f.at(1,1));assert.equal(a.energy,100-C.LEGACY.costs.spawn-C.LEGACY.costs.move);
 });
 test('fractional addresses and action quantities produce deterministic faults',()=>{
  const f=fixture(cl('A',100,'mov 0.5 -> r0\nload [r0] -> r1\ndeposit here, r0',1),cl('B',100,'move here'));
@@ -179,7 +179,7 @@ test('contested simultaneous combat can kill a target and cancel its pending act
 test('new default tuning matches the approved 64x64 arena and combat economics',()=>{
  const w=C.DEFAULT.world,t=C.DEFAULT.transfer,c=C.DEFAULT.costs;
  assert.deepEqual([w.width,w.height,w.obstacleScale,w.obstacleThreshold,w.resourceScale,w.resourceThreshold,w.resourceMin,w.resourceMax,w.queenDistance],[64,64,5.5,.18,4,-.02,120,1400,10]);
- assert.equal(t.attack,.65);assert.equal(t.harvest,.30);assert.equal(c.move,1);
+ assert.equal(t.attack,.65);assert.equal(t.harvest,.30);assert.equal(c.move,10);
 });
 test('an all-comatose colony loses while its living ants remain on the grid',()=>{
  const f=fixture(cl('A',100,'move here'),cl('B',100,'move here'));

@@ -30,7 +30,7 @@ function create(){
  })};
  // Retain the stage-15 target reserves while respecting actual changed child
  // instruction counts and eyesight overhead. All constants are class-local.
- const classes=A.compileColony(colony,C.DEFAULT).classes,cost=n=>C.spawnCost(classes[n],C.DEFAULT);
+ const classes=A.compileColony(colony,C.STAGE16_HISTORICAL).classes,cost=n=>C.spawnCost(classes[n],C.STAGE16_HISTORICAL);
  for(const f of colony.classes){
   let s=f.source;const cls=classes[A.className(s)];
   if(s.includes('goto birth if r0')){
@@ -46,7 +46,7 @@ function create(){
   }
   f.source=s;
  }
- A.compileColony(colony,C.DEFAULT);return colony;
+ A.compileColony(colony,C.STAGE16_HISTORICAL);return colony;
 }
 function write(c=create()){
  const dir=path.join(__dirname,'../tournament/watchers/colonies',c.id);fs.mkdirSync(dir,{recursive:true});

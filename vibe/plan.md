@@ -69,3 +69,7 @@ Base remains `defcac6b4c23ae491deba5016c68ec314407ff07`; this stage replaces the
 ## Visual movement sensing, broadcasts and Watchers (stage 16)
 
 D63–D68: replace tile events with successful movement sightings; add class-specific cubic eyesight fees, receiver-range visual broadcasts, Engineer migration, and a seventh policy with long-range coordination. Keep legacy profiles and exact stage-15 archives. Base is the stage-15 cumulative patch applied to `defcac6b4c23ae491deba5016c68ec314407ff07`; new delivery is incremental. Implementation and benchmark details: [briefing](16-visual-watchers.md), [Watchers report](../tournament/watchers/README.md). Author acceptance pending.
+
+## Action economy and vector operations (stage 17)
+
+D69–D73: update action base fees, free memory access, double built-in queen size, implement five free one-cycle vector opcodes; mechanically update reproductive price checks, keep archive profiles and sources exact. Incremental patch after stage 16. See [briefing](17-economy-vectors.md) and [diagnostic](../tournament/economy/README.md). The diagnostic is not a tuning campaign; policy optimization and variable instruction latency remain separate work. Author acceptance pending.

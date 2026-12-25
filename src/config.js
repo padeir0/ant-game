@@ -4,11 +4,13 @@
   else (root.AntGame ??= {}).Config = api;
 })(globalThis, function () {
   'use strict';
-  const OP_NAMES = Object.freeze([
+  const STAGE16_OP_NAMES = Object.freeze([
     'mov','load','store','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2',
     'set-g','set-l','set-ge','set-le','set-e','set-ne','goto','energy','position','sense','send','recv',
     'mark','read','move','harvest','deposit','attack','spawn','rand','build'
   ]);
+  const VECTOR_OPS=Object.freeze(['dist','scale','inner','vecsum','colinear']);
+  const OP_NAMES=Object.freeze([...STAGE16_OP_NAMES,...VECTOR_OPS]);
   const DIR_NAMES = Object.freeze(['top-left','top','top-right','left','here','right','bottom-left','bottom','bottom-right']);
   const DX = Object.freeze([-1,0,1,-1,0,1,-1,0,1]);
   const DY = Object.freeze([-1,-1,-1,0,0,0,1,1,1]);
@@ -30,7 +32,7 @@
     transfer: { harvest:0.30, attack:0.65, deposit:0.70 },
     sensing: { radius:2, capacity:64, inboxCapacity:16 },
     limits: { maxCycles:6000, maxAnts:256, maxSize:20000, maxMemory:1024, maxInstructions:512, maxClasses:24 },
-    costs: Object.assign(Object.fromEntries(OP_NAMES.filter(op=>op!=='build').map(op=>[op,1])), {
+    costs: Object.assign(Object.fromEntries(STAGE16_OP_NAMES.filter(op=>op!=='build').map(op=>[op,1])), {
       sense:3, send:2, recv:1, mark:2, read:1, move:1, harvest:2, deposit:2, attack:3, spawn:36,
       sqrt:2,sin:2,cos:2,atan2:2
     })
@@ -48,11 +50,20 @@
     build:{minSize:2200},marking:{maxTtl:1200,costPerCycle:.04}});
   const STAGE14_FREE_OPS=Object.freeze(['mov','add','sub','mul','div','mod','floor','ceil','abs','sqrt','sin','cos','atan2','set-g','goto']);
   const SOLO_HISTORICAL=freeze({...TERRAIN_HISTORICAL,costs:{...TERRAIN_HISTORICAL.costs,...Object.fromEntries(STAGE14_FREE_OPS.map(op=>[op,0]))}});
-  const FREE_OPS=Object.freeze([...STAGE14_FREE_OPS,'set-l','set-ge','set-le','set-e','set-ne','rand','position','energy']);
-  const STAGE15_HISTORICAL=freeze({...SOLO_HISTORICAL,costs:{...SOLO_HISTORICAL.costs,...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
+  const STAGE16_FREE_OPS=Object.freeze([...STAGE14_FREE_OPS,'set-l','set-ge','set-le','set-e','set-ne','rand','position','energy']);
+  const STAGE15_HISTORICAL=freeze({...SOLO_HISTORICAL,costs:{...SOLO_HISTORICAL.costs,...Object.fromEntries(STAGE16_FREE_OPS.map(op=>[op,0]))}});
   // Full archived modern profiles carry radius; new profiles carry per-class eyesight.
-  const DEFAULT=freeze({...STAGE15_HISTORICAL,spawn:{...STAGE15_HISTORICAL.spawn,eyesightCoeff:20},
+  const STAGE16_HISTORICAL=freeze({...STAGE15_HISTORICAL,spawn:{...STAGE15_HISTORICAL.spawn,eyesightCoeff:20},
     sensing:{capacity:64,inboxCapacity:16,maxRange:8}});
+  const FREE_OPS=Object.freeze([...STAGE16_FREE_OPS,'load','store',...VECTOR_OPS]);
+  const DEFAULT=freeze({...STAGE16_HISTORICAL,costs:{...STAGE16_HISTORICAL.costs,
+    move:10,harvest:5,deposit:5,attack:15,spawn:50,build:30,sense:1,send:1,recv:1,mark:1,
+    ...Object.fromEntries(FREE_OPS.map(op=>[op,0]))}});
+  const hasVectors=c=>VECTOR_OPS.every(op=>Object.hasOwn(c?.costs||{},op));
+  const opNames=c=>hasVectors(c)?OP_NAMES:STAGE16_OP_NAMES;
+  const isArchivedVisual=c=>!!c&&isVisual(c)&&Object.keys(STAGE16_HISTORICAL).every(k=>Object.hasOwn(c,k))
+    &&Object.hasOwn(c.sensing||{},'maxRange')&&STAGE16_OP_NAMES.every(op=>Object.hasOwn(c.costs||{},op))
+    &&!VECTOR_OPS.some(op=>Object.hasOwn(c.costs||{},op));
   const isVisual=c=>Object.hasOwn(c?.spawn||{},'eyesightCoeff');
   const isArchivedModern=c=>!!c&&!isVisual(c)&&Object.keys(STAGE15_HISTORICAL).every(k=>Object.hasOwn(c,k))
     &&Object.hasOwn(c.sensing||{},'radius')&&!Object.hasOwn(c.sensing||{},'maxRange');
@@ -84,7 +95,7 @@
   function validate(input={}) {
     const legacy=isLegacy(input), type=input?.world&&Object.hasOwn(input.world,'type')?input.world.type:'rich-cave';
     if(!legacy&&(typeof type!=='string'||!Object.hasOwn(MAP_TYPES,type)))throw Error('Unknown map type '+type);
-    const modern=isArchivedModern(input)?STAGE15_HISTORICAL:DEFAULT;
+    const modern=isArchivedModern(input)?STAGE15_HISTORICAL:isArchivedVisual(input)?STAGE16_HISTORICAL:DEFAULT;
     const base=legacy?LEGACY:{...modern,world:{...modern.world,type,...MAP_TYPES[type].world}};
     const c=merge(base,input);
     const w=c.world, l=c.limits, q=c.sensing;
@@ -106,7 +117,7 @@
     number(l.maxCycles,'limits.maxCycles',1,1000000,true); number(l.maxAnts,'limits.maxAnts',2,2048,true);
     number(l.maxSize,'limits.maxSize',1,10000000,true); number(l.maxMemory,'limits.maxMemory',0,8192,true);
     number(l.maxInstructions,'limits.maxInstructions',1,4096,true); number(l.maxClasses,'limits.maxClasses',1,64,true);
-    for (const op of (legacy?OP_NAMES.filter(op=>op!=='build'):OP_NAMES)) number(c.costs[op],'costs.'+op,0,10000000,true);
+    for (const op of (legacy?STAGE16_OP_NAMES.filter(op=>op!=='build'):opNames(c))) number(c.costs[op],'costs.'+op,0,10000000,true);
     if(!legacy){
       number(w.sandFraction,'world.sandFraction',0,1);
       number(c.build.minSize,'build.minSize',1,10000000,true);
@@ -127,5 +138,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,STAGE16_OP_NAMES,VECTOR_OPS,opNames,hasVectors,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE16_HISTORICAL,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
 });

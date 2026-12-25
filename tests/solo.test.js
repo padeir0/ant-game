@@ -2,14 +2,14 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const C=require('../src/config'),A=require('../src/assembler'),B=require('../src/colonies'),W=require('../src/world'),{Simulation}=require('../src/engine');
 const {SoloSimulation,runSolo}=require('../tools/solo-benchmark'),{load}=require('../tools/embed-solo');
-test('six tuned colonies match editable source, preserve IDs, sizes and class names, and compile',()=>{
+test('six tuned colonies match editable source, preserve IDs, worker sizes and class names, and compile',()=>{
  assert.deepEqual(B.stage14Builtins(),load());
  assert.deepEqual(B.stage15Builtins(),require('../tools/embed-free').load());
  assert.equal(B.builtins().length,7);
  for(const [i,c] of B.builtins().slice(0,6).entries()){
   const before=B.preSoloBuiltins()[i],shape=(x,profile=C.DEFAULT)=>Object.values(A.compileColony(x,profile).classes).map(a=>[a.name,a.size]);
   assert.equal(c.id,before.id);assert.equal(c.queen,before.queen);
-  assert.deepEqual(shape(c),shape(before,C.STAGE15_HISTORICAL));assert.notDeepEqual(c.classes,before.classes);
+  assert.deepEqual(shape(c),shape(before,C.STAGE15_HISTORICAL).map(([name,size])=>[name,name===c.queen?16000:size]));assert.notDeepEqual(c.classes,before.classes);
   assert.ok(A.compileColony(c).classes.queen.code.some(x=>x.op==='spawn'));
  }
 });
@@ -36,7 +36,7 @@ test('solo runner uses no dummy opponent, runs to cycle cap or real extinction, 
  const options={cycles:400};const a=runSolo(B.builtins()[0],'desert','solo-fixture',0,options);
  assert.deepEqual(a,runSolo(B.builtins()[0],'desert','solo-fixture',0,options));
  assert.equal(a.cycles,400);assert.equal(a.faults,0);assert.equal(a.net,a.initial-a.end);
- assert.equal(a.energy+a.metrics.fees+a.metrics.spawnOverhead,8000+a.net);
+ assert.equal(a.energy+a.metrics.fees+a.metrics.spawnOverhead,16000+a.net);
 });
 test('tuned recruiting workers can actually afford a scout on local rich food',()=>{
  for(const id of ['federation','engineers']){
@@ -93,7 +93,7 @@ test('new-economy archive pairs all three policy sets and replays the final Dese
   for(const g of Object.values(groups)){
    const b=g.get(k);assert.ok(b);assert.deepEqual(a.config,b.config);assert.equal(a.initial,b.initial);
    assert.equal(b.faults,0);assert.equal(b.net,b.initial-b.end);
-   assert.deepEqual(b.config.costs,C.DEFAULT.costs);
+   assert.deepEqual(b.config.costs,C.STAGE15_HISTORICAL.costs);
    assert.equal(b.energy+b.metrics.fees+b.metrics.spawnOverhead,8000+b.net);
   }
  }

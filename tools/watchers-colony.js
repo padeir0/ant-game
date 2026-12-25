@@ -42,7 +42,7 @@ function create(p={}){
  coordinator=coordinator.replace('aid_or_seek:\nseek:\n',asm('aid_or_seek:','recv -> r0, r1, r6','mov 70001 -> r5','set-e r6, r5 -> r5','goto coord_food if r5','mov '+p.reportFood+' -> r5','set-g here-energy, r5 -> r5','goto coord_own_food if r5','goto coord_sense if r7','coord_own_food:','position -> r0, r1','coord_food:','mov 128 -> r5','mul r1, r5 -> r1','add r0, r1 -> r1','mov 100000 -> r5','add r1, r5 -> r1','send r1','coord_sense:','mov 3 -> r5','coord_poll:','sense -> r0, r1, r6','set-e r6, r2 -> r6','goto coord_enemy if r6','sub r5, r7 -> r5','goto coord_poll if r5','goto seek if r7','coord_enemy:','mov 128 -> r5','mul r1, r5 -> r1','add r0, r1 -> r1','mov 200000 -> r5','add r1, r5 -> r1','send r1','seek:'));
  // Coordinators stay local longer, so that workers may see their relays.
  coordinator=coordinator.replace('mov 8 -> r4\nfast_group:','mov '+p.groupBudget+' -> r4\nfast_group:').replace('mov 6 -> r4\nhungry_group:','mov '+Math.max(2,p.groupBudget-2)+' -> r4\nhungry_group:');
- const wc=C.spawnCost(A.compileClass(worker),C.DEFAULT),cc=C.spawnCost(A.compileClass(coordinator),C.DEFAULT);
+ const wc=C.spawnCost(A.compileClass(worker,C.STAGE16_HISTORICAL),C.STAGE16_HISTORICAL),cc=C.spawnCost(A.compileClass(coordinator,C.STAGE16_HISTORICAL),C.STAGE16_HISTORICAL);
  if(cc+p.queenReserve>=8000)throw Error('Coordinator brood threshold exceeds queen capacity');
  let queen=vanguard.classes.find(f=>f.file==='queen.ant').source;
  queen=queen.replace('mov 3026 -> r0','mov '+(wc+p.queenReserve)+' -> r0');
@@ -51,7 +51,7 @@ function create(p={}){
  // because the loop returns to "loop" rather than repeating the entry.
  queen=queen.replace('mov 1 -> r7\n','mov 1 -> r7\n    mov '+(p.broodInterval-1)+' -> r6\n');
  const colony={id:'watchers',name:'Watchers',description:'Long-range coordinators relay worker food reports and enemy sightings to visual foragers.',queen:'queen',classes:[{file:'queen.ant',source:queen},{file:'worker.ant',source:worker},{file:'coordinator.ant',source:coordinator}]};
- A.compileColony(colony);return colony;
+ A.compileColony(colony,C.STAGE16_HISTORICAL);return colony;
 }
 function write(p=defaults){
  const c=create(p),{classes,...meta}=c,dir=path.join(__dirname,'../tournament/watchers/colonies/watchers');fs.mkdirSync(dir,{recursive:true});

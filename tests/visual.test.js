@@ -30,11 +30,11 @@ test('new op arities, empty sentinels, and existing fees are precise',()=>{
  const cls=A.compileClass(source('a','sense -> r0,r1,r2\nrecv -> r3,r4,r5\nsend 43',3).source);
  const a={cls,energy:500,...V.createState(cls)};
  for(const body of ['sense -> r0,r1,r2,r3','recv -> r0','send top, r0','sense -> r0,r0,r2'])assert.throws(()=>A.compileClass(source('a',body,1).source));
- for(const [i,fee] of [[0,3],[1,1]]){
+ for(const [i,fee] of [[0,1],[1,1]]){
   const d=V.evaluate(a,{x:1,y:1},C.DEFAULT,()=>0);assert.equal(d.fee,fee);V.apply(a,d);
  }
  assert.deepEqual([...a.registers].slice(0,6),[-1,-1,OUTSIDE,-1,-1,EMPTY]);
- assert.equal(V.evaluate(a,{x:1,y:1},C.DEFAULT,()=>0).fee,2);
+ assert.equal(V.evaluate(a,{x:1,y:1},C.DEFAULT,()=>0).fee,1);
 });
 test('eyesight overhead is deducted from parent, not child energy, and included in conservation',()=>{
  const {s,add}=fixture([source('queen','spawn scout,right',0,2000),source('scout','mov 1 -> r0',3,300)],[passive]);
@@ -83,7 +83,7 @@ test('bounded visual queues drop oldest movements and reject new messages on ful
  assert.equal(s.visualStats[0].senseDropped,1);assert.equal(s.visualStats[0].inboxDropped,5);
 });
 test('new builtins preserve stage 15 originals and only charge eyesight for actual users',()=>{
- const originals=B.stage15Builtins(),current=B.builtins(),[engineers,watchers]=require('../tools/embed-visual').load();
+ const originals=B.stage15Builtins(),current=B.stage16Builtins(),[engineers,watchers]=require('../tools/embed-visual').load();
  assert.deepEqual(current.slice(0,5),originals.slice(0,5));assert.deepEqual(current.slice(5),[engineers,watchers]);
  const e=A.compileColony(engineers).classes;assert.equal(e.worker.eyesight,1);assert.equal(e.builder.eyesight,1);
  for(const n of ['queen','governor','scout','legionary'])assert.equal(e[n].eyesight,0);
@@ -136,7 +136,7 @@ test('migrated Engineers consume real-coordinate visual requests and preserve pr
 });
 test('Watchers benchmark is paired and its final policy replays exactly',()=>{
  const archive=require('../tournament/watchers/benchmark.json'),T=require('../tools/watchers-benchmark');
- assert.equal(archive.results.length,72);assert.deepEqual(archive.entrants,B.builtins());assert.deepEqual(archive.profile,C.DEFAULT);
+ assert.equal(archive.results.length,72);assert.deepEqual(archive.entrants,B.stage16Builtins());assert.deepEqual(archive.profile,C.STAGE16_HISTORICAL);
  assert.deepEqual(archive.entrants.at(-1),require('../tools/watchers-colony').create());
  assert.deepEqual(archive.entrants.at(-2),require('../tools/migrate-visual-engineers').create());
  const schedules=new Map();

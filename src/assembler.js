@@ -58,7 +58,7 @@
         labels[label[1]]=pending.length;line=label[2].trim();if(!line)continue;
       }
       const m=line.match(/^(\S+)\s*(.*)$/), op=m[1].toLowerCase();
-      if(!C.OP_NAMES.includes(op)||(legacy&&op==='build'))fail(ln,'Unknown instruction '+op);
+      if(!C.opNames(config).includes(op)||(legacy&&op==='build'))fail(ln,'Unknown instruction '+op);
       pending.push({op,rest:m[2].trim(),line:ln});
     }
     for(const field of ['class','size','memory'])if(!Object.hasOwn(meta,field))fail(1,'Missing .'+field+' declaration');
@@ -71,6 +71,7 @@
     if(!pending.length||pending.length>config.limits.maxInstructions)fail(1,'Program must have 1–'+config.limits.maxInstructions+' instructions');
     const binary=new Set(['add','sub','mul','div','mod','atan2','set-g','set-l','set-ge','set-le','set-e','set-ne']);
     const unary=new Set(['floor','ceil','abs','sqrt','sin','cos','rand']);
+    const vectors={dist:[4,1],scale:[3,2],inner:[4,1],vecsum:[4,2],colinear:[5,1]};
     const outOnly={energy:1,position:2,sense:legacy||visual?3:4,recv:visual?3:1,read:1};
     const code=pending.map(({op,rest,line})=>{
       function src(t){const r=reg(t);if(!r)fail(line,'Expected a source register, got '+t);return r;}
@@ -101,6 +102,11 @@
       let args;
       if(binary.has(op)){const [a,b]=arrow(2,1);args=[src(a[0]),src(a[1]),dst(b[0])];}
       else if(unary.has(op)){const [a,b]=arrow(1,1);args=[src(a[0]),dst(b[0])];}
+      else if(Object.hasOwn(vectors,op)){
+        const [ni,no]=vectors[op],[a,b]=arrow(ni,no),out=b.map(dst);
+        if(new Set(out).size!==out.length)fail(line,'Output registers must be distinct');
+        args=[...a.map(src),...out];
+      }
       else if(Object.hasOwn(outOnly,op)){const [,b]=arrow(0,op==='read'&&!legacy&&rest.includes(',')?2:outOnly[op]);args=b.map(dst);if(new Set(args).size!==args.length)fail(line,'Output registers must be distinct');}
       else if(op==='mov'){const [a,b]=arrow(1,1);args=[value(a[0]),dst(b[0])];}
       else if(op==='load'){const [a,b]=arrow(1,1);args=[addr(a[0]),dst(b[0])];}

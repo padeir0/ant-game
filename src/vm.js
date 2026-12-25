@@ -31,6 +31,21 @@
      if(Object.hasOwn(binary,op))write(args[2],binary[op](get(args[0]),get(args[1])));
      else if(Object.hasOwn(unary,op))write(args[1],unary[op](get(args[0])));
      else switch(op){
+       // All inputs are from the same snapshot, including aliased input/output
+       // registers. Vectors write one atomic delta; nonfinite results fault.
+       case 'dist':write(args[4],Math.hypot(get(args[0])-get(args[2]),get(args[1])-get(args[3])));break;
+       case 'scale':{
+         const k=get(args[2]);write(args[3],get(args[0])*k);write(args[4],get(args[1])*k);break;
+       }
+       case 'inner':write(args[4],get(args[0])*get(args[2])+get(args[1])*get(args[3]));break;
+       case 'vecsum':write(args[4],get(args[0])+get(args[2]));write(args[5],get(args[1])+get(args[3]));break;
+       case 'colinear':{
+         const tolerance=get(args[4]);
+         if(!Number.isFinite(tolerance)||tolerance<0)throw Error('Colinearity tolerance must be finite and nonnegative');
+         const cross=get(args[0])*get(args[3])-get(args[1])*get(args[2]);
+         if(!Number.isFinite(cross))throw Error('Nonfinite numerical result');
+         write(args[5],+(Math.abs(cross)<=tolerance));break;
+       }
        case 'mov':write(args[1],get(args[0]));break;
        case 'load':write(args[1],ant.memory[addr(args[0])]);break;
        case 'store':next.memoryWrite=[addr(args[1]),get(args[0])];break;

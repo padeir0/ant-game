@@ -14,7 +14,7 @@
      this.seed=String(seed);this.world=world||W.generate(this.config,this.seed);
      this.ants=new Map();this.nextId=1;this.cycle=0;this.result=null;this.log=[];
      this.metrics={spawns:0,kills:0,moves:0,harvested:0,transferred:0,stolen:0,fees:0,spawnOverhead:0};
-     this.instructionFees=[0,1].map(()=>Object.fromEntries(C.OP_NAMES.map(op=>[op,0])));
+     this.instructionFees=[0,1].map(()=>Object.fromEntries(C.opNames(this.config).map(op=>[op,0])));
      this.activeMarks=new Set();
      if(this.visual)this.visualStats=[0,1].map(()=>({movesSeen:0,broadcasts:0,messagesReceived:0,senseReads:0,messageReads:0,senseDropped:0,inboxDropped:0}));
      if(!this.legacy){

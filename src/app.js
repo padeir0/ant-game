@@ -188,7 +188,7 @@
      }
    }
    for(const [op,cells] of feeRows){
-     const a=s.instructionFees[0][op],b=s.instructionFees[1][op];
+     const a=s.instructionFees[0][op]??0,b=s.instructionFees[1][op]??0;
      for(const [i,value] of [a,b,a+b].entries())cells[i].textContent=fmt(value);
    }
    text('instruction-fee-total',fmt(s.metrics.fees));
@@ -473,17 +473,20 @@
  });
  const formats={
    mov:'mov VALUE -> rD',load:'load [rA] -> rD',store:'store rV -> [rA]',goto:'goto LABEL if rA',energy:'energy -> rD',position:'position -> rX, rY',
-   sense:'sense -> rX, rY, rEnergy, rTags',send:'send dir, rV',recv:'recv -> rD',mark:'mark rV, TTL',read:'read -> rD [, rTTL]',move:'move dir',harvest:'harvest',deposit:'deposit dir, rV',attack:'attack dir',spawn:'spawn CLASS, dir',rand:'rand rA -> rD',build:'build FROM, TO'
+   sense:'sense -> rX, rY, rTag',send:'send tag',recv:'recv -> rX, rY, rTag',
+   dist:'dist rX1, rY1, rX2, rY2 -> rD',scale:'scale rX, rY, rVal -> rDX, rDY',inner:'inner rX1, rY1, rX2, rY2 -> rD',vecsum:'vecSum rX1, rY1, rX2, rY2 -> rDX, rDY',colinear:'colinear rX1, rY1, rX2, rY2, rTol -> rD',mark:'mark rV, TTL',read:'read -> rD [, rTTL]',move:'move dir',harvest:'harvest',deposit:'deposit dir, rV',attack:'attack dir',spawn:'spawn CLASS, dir',rand:'rand rA -> rD',build:'build FROM, TO'
  };
  const details={mov:'Copy value',load:'Read private memory',store:'Write private memory',goto:'Conditional branch',energy:'Current energy',position:'Current coordinates',
-   sense:'Pop observation',send:'Send message',recv:'Pop message',mark:'Write expiring ground mark',read:'Read ground mark',move:'Attempt move',harvest:'Replenish energy',deposit:'Transfer energy',attack:'Steal energy or kill',spawn:'Create ant',rand:'Seeded integer below bound',build:'Move adjacent sand; larger ants win contests',
+   sense:'Pop movement sighting',send:'Broadcast visual message',recv:'Pop sender coordinates and message',dist:'Euclidean distance',scale:'Vector scalar multiplication',inner:'Dot product',vecsum:'Vector addition',colinear:'Absolute determinant ≤ nonnegative tolerance',mark:'Write expiring ground mark',read:'Read ground mark',move:'Attempt move',harvest:'Replenish energy',deposit:'Transfer energy',attack:'Steal energy or kill',spawn:'Create ant',rand:'Seeded integer below bound',build:'Move adjacent sand; larger ants win contests',
    add:'Addition',sub:'Subtraction',mul:'Multiplication',div:'Floating-point division',mod:'Remainder',floor:'Round down',ceil:'Round up',abs:'Absolute value',sqrt:'Square root',sin:'Sine (radians)',cos:'Cosine (radians)',atan2:'Angle atan2(y, x)','set-g':'Greater than','set-l':'Less than','set-ge':'Greater or equal','set-le':'Less or equal','set-e':'Equal','set-ne':'Not equal'};
  $('reference').addEventListener('click',()=>{
    const ref=$('opcode-reference');ref.replaceChildren();
    for(const op of C.OP_NAMES){
      const row=document.createElement('div');row.className='opcode-row';
-     const code=document.createElement('code');code.textContent=formats[op]||(['floor','ceil','abs','sqrt','sin','cos'].includes(op)?op+' rA -> rD':op==='atan2'?'atan2 rY, rX -> rD':op+' rA, rB -> rD');
-     const cost=document.createElement('span');cost.textContent=state.cfg.costs[op]+' energy'+(op==='mark'?' + duration':op==='spawn'?' + body/code/memory':'');cost.className='muted';
+     if(!Object.hasOwn(state.cfg.costs,op))continue;
+     const archived=C.isVisual(state.cfg)?{}:{sense:C.isLegacy(state.cfg)?'sense -> rX, rY, rInfo':'sense -> rX, rY, rEnergy, rTags',send:'send dir, rV',recv:'recv -> rD'};
+     const code=document.createElement('code');code.textContent=archived[op]||formats[op]||(['floor','ceil','abs','sqrt','sin','cos'].includes(op)?op+' rA -> rD':op==='atan2'?'atan2 rY, rX -> rD':op+' rA, rB -> rD');
+     const cost=document.createElement('span');cost.textContent=state.cfg.costs[op]+' energy'+(op==='mark'?' + duration':op==='spawn'?' + body/code/memory'+(C.isVisual(state.cfg)?'/eyesight':''):'');cost.className='muted';
      const desc=document.createElement('span');desc.textContent=details[op]||'';row.append(code,cost,desc);ref.append(row);
    }
    $('reference-dialog').showModal();

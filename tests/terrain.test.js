@@ -43,7 +43,7 @@ test('modern direct tile observation and sensing return raw energy and structura
 test('mark expiry is exact, duration-priced, and readable before expiry',()=>{
  const f=fixture(colony('A',300,'mark r0, 3\nread -> r1, r2\nread -> r3, r4\nread -> r5, r6\nread -> r7'),colony('B',300,'move here'),{marking:{costPerCycle:1}});
  const a=f.add(0,2,2);f.add(1,7,7);a.registers[0]=42;
- f.s.tick();assert.equal(a.energy,295);assert.equal(f.w.markExpiry[a.tile],4);
+ f.s.tick();assert.equal(a.energy,296);assert.equal(f.w.markExpiry[a.tile],4);
  f.s.tick();assert.deepEqual([...a.registers].slice(1,3),[42,3]);
  f.s.tick();assert.deepEqual([...a.registers].slice(3,5),[42,2]);
  f.s.tick();assert.deepEqual([...a.registers].slice(5,7),[42,1]);assert.equal(f.w.marks[a.tile],C.EMPTY);
@@ -65,7 +65,7 @@ test('build source contests favor larger and then younger ants; all attempts pay
   // Different destinations, shared source.
   f.s.ants=new Map([[b.id,b],[a.id,a]]);
   f.s.tick();assert.equal(f.w.blocked[f.at(3,2)],0);assert.equal(f.w.blocked[f.at(2,3)],winner===0?2:0);assert.equal(f.w.blocked[f.at(4,3)],winner===1?2:0);
-  assert.equal(a.energy,sa-100);assert.equal(b.energy,sb-100);assert.equal(f.s.metrics.buildAttempts,2);assert.equal(f.s.metrics.builds,1);
+  assert.equal(a.energy,sa-30);assert.equal(b.energy,sb-30);assert.equal(f.s.metrics.buildAttempts,2);assert.equal(f.s.metrics.builds,1);
  }
 });
 test('build destination contests favor larger/younger; losing sand remains; energy and marks stay on tiles',()=>{
@@ -74,7 +74,7 @@ test('build destination contests favor larger/younger; losing sand remains; ener
   const a=f.add(0,2,2,ba),b=f.add(1,4,2,bb);const saTile=f.at(2,1),sbTile=f.at(4,1),dest=f.at(3,2);
   f.w.blocked[saTile]=f.w.blocked[sbTile]=2;f.w.energy[dest]=90;f.w.marks[dest]=99;f.w.markExpiry[dest]=100;f.s.activeMarks.add(dest);
   f.s.tick();assert.equal(f.w.blocked[dest],2);assert.equal(f.w.blocked[saTile],winner===0?0:2);assert.equal(f.w.blocked[sbTile],winner===1?0:2);
-  assert.equal(f.w.energy[dest],90);assert.equal(f.w.marks[dest],99);assert.equal(f.w.markExpiry[dest],100);assert.equal(a.energy,sa-100);assert.equal(b.energy,sb-100);assert.equal(f.s.metrics.builds,1);
+  assert.equal(f.w.energy[dest],90);assert.equal(f.w.marks[dest],99);assert.equal(f.w.markExpiry[dest],100);assert.equal(a.energy,sa-30);assert.equal(b.energy,sb-30);assert.equal(f.s.metrics.builds,1);
  }
 });
 test('build rejects rock, nonadjacent/center, occupied/different sand target and undersized ants',()=>{
@@ -87,7 +87,7 @@ test('build rejects rock, nonadjacent/center, occupied/different sand target and
   const f=fixture(colony('A',size,body),colony('B',3000,'move here'));
   const a=f.add(0,2,2);f.add(1,...(occupied?[2,3]:[7,7]));f.w.blocked[f.at(3,2)]=source;
   if(!occupied)f.w.blocked[f.at(2,3)]=destination;
-  const before=[...f.w.blocked];f.s.tick();assert.deepEqual([...f.w.blocked],before);assert.equal(a.energy,size-100);assert.equal(f.s.metrics.builds,0);
+  const before=[...f.w.blocked];f.s.tick();assert.deepEqual([...f.w.blocked],before);assert.equal(a.energy,size-30);assert.equal(f.s.metrics.builds,0);
  }
 });
 test('build commits before ordinary movement, with no chaining or new sand as a source',()=>{
@@ -103,11 +103,11 @@ test('all playable classes migrate to modern syntax without changing instruction
   const modern=A.compileColony(c),old=A.compileColony(B.archivedBuiltins()[i],C.LEGACY);
   for(const [name,cls] of Object.entries(modern.classes)){
    assert.equal(cls.code.length,old.classes[name].code.length);
-   assert.equal(C.spawnCost(cls,C.DEFAULT),C.spawnCost(old.classes[name],C.LEGACY));
+   assert.equal(C.spawnCost(cls,C.STAGE16_HISTORICAL),C.spawnCost(old.classes[name],C.LEGACY));
    assert.ok(cls.code.every(x=>x.args.every(a=>a?.type!=='neighbor')));
   }
  }
- assert.equal(C.DEFAULT.costs.build,Math.max(...Object.values(C.DEFAULT.costs)));
+ assert.equal(C.DEFAULT.costs.build,30);assert.equal(C.DEFAULT.costs.spawn,Math.max(...Object.values(C.DEFAULT.costs)));
 });
 test('terrain benchmark covers all ten pairings per map, preserves exact sources and replays actual results',()=>{
  const T=require('../tools/tournament'),archive=require('../tournament/terrain/benchmark.json'),entrants=B.terrainBuiltins(),lookup=Object.fromEntries(entrants.map(x=>[x.id,x]));

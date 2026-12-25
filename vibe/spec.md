@@ -548,3 +548,15 @@ Acceptance: fee and positive-override tests, no benchmark VM faults, exact energ
 | D68 | Add Watchers as seventh colony with long-range coordinators that sense enemies and relay food reports; foragers buy eyesight and pursue valid relays when appropriate. Evaluate against the previous six, mirrored seats on all map presets. | User-authorized; policy/search/benchmark decisions delegated |
 
 Acceptance: compiler arity and bounds, cubic parent-paid cost and conserved energy, movement-only events/through walls/next-cycle delivery/no self, broadcast receiver range/hostile listeners, independent queue overflow, working coordinator count and realized relay behavior, exact historical replay, and 72 matched games (six opponents × three maps × two independent seeds × both seats). No guarantee of superiority or proof of optimal policy. Stage-16 patch is incremental on the applied stage-15 tree.
+
+## Stage 17 — action economy and native vector instructions
+
+| ID | Decision | State |
+|---|---|---|
+| D69 | All seven default queens start with 16,000 energy. Default base fees: move 10, harvest/deposit 5, attack 15, spawn 50, build 30, sense/send/recv/mark 1, load/store 0. Other defaults unchanged. | User-authorized |
+| D70 | Add free, single-cycle `dist`, `scale`, `inner`, `vecSum`, `colinear` with the specified register signatures; preserve independent configurable fees. Computation uses the existing numeric representation and atomic snapshot writes. | User-authorized; free fee and numerical semantics delegated |
+| D71 | Euclidean distance, componentwise scale/sum, dot product, and inclusive absolute determinant residual for colinearity. Tolerance is finite and nonnegative; zero vectors qualify. Distinct outputs required; input/output aliasing is allowed. Invalid tolerance or nonfinite result faults atomically. | Local numerical interpretation |
+| D72 | Implement full starting energy via built-in queen size 16,000, consistent with body size = maximum/initial energy. Thus queen-derived transfer limits and combat size priority also increase. Keep other class sizes, existing transfer coefficients, spawn overhead and mark duration surcharge. Mechanically adjust brood fee thresholds and queen capacity-related constants; no policy search. | Local scope and compatibility choice |
+| D73 | Preserve complete stage-16 replay profile and sources; stage-17 energy fees do not alter global instruction timing. Run a small paired solo diagnostic, not a full retune or competition study. | Local verification and archive design |
+
+Acceptance: exact fee schedule, all seven queen starting energies, native vector assembly and atomic execution, runtime error cases, per-opcode fee accounting, archive replay, deterministic paired energy-conserving diagnostics. New vector opcodes speed up compound arithmetic, not world actions; any action cooldown/variable-duration scheduling is a separate design change.
