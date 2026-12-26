@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const {Config:C,Assembler:A,World:W,Engine:E,Colonies:B,UI:U}=globalThis.AntGame;
+ const {Config:C,Assembler:A,World:W,Engine:E,Colonies:B,UI:U,Campaign:P}=globalThis.AntGame;
  const $=id=>document.getElementById(id), text=(id,value)=>{$(id).textContent=String(value);};
  const fmt=n=>new Intl.NumberFormat('en-US').format(n);
  const builtins=B.builtins(), builtinIds=new Set(builtins.map(x=>x.id));
@@ -9,19 +9,34 @@
    const loaded=JSON.parse(localStorage.getItem('ant-game-colonies-v1')||'[]');
    if(Array.isArray(loaded))custom=loaded.filter(x=>x&&typeof x.id==='string'&&!builtinIds.has(x.id)&&typeof x.name==='string'&&typeof x.queen==='string'&&Array.isArray(x.classes)&&x.classes.length&&x.classes.every(f=>f&&typeof f.source==='string'&&typeof f.file==='string')).slice(0,60);
  }catch{}
- const state={selected:[builtins[0].id,builtins[1].id],editSide:0,fileIndex:0,cfg:C.validate(),sim:null,running:false,
+ const campaignKey='ant-game-campaign-v1';
+ let progress=P.freshProgress(),progressWarning='';
+ try{const saved=localStorage.getItem(campaignKey);if(saved)progress=P.validateProgress(JSON.parse(saved));}
+ catch{progressWarning='Saved campaign data could not be read; starting a new session.';}
+ const state={mode:'campaign',sandboxCfg:C.validate(),sandboxEditSide:0,sandboxFileIndex:0,selected:[builtins[0].id,builtins[1].id],editSide:0,fileIndex:0,cfg:C.validate(),sim:null,running:false,
    dirty:false,blocked:false,lastTime:0,accum:0,showMenu:true,menuTab:'code',camera:null,inspection:null,matchSources:[]};
  const all=()=>[...builtins,...custom], colony=id=>all().find(c=>c.id===id);
- const editing=()=>colony(state.selected[state.editSide]);
- const readOnly=()=>builtinIds.has(editing().id);
+ const inCampaign=()=>state.mode==='campaign';
+ const editing=()=>inCampaign()?progress.colony:colony(state.selected[state.editSide]);
+ const readOnly=()=>!inCampaign()&&builtinIds.has(editing().id);
  const file=()=>editing().classes[state.fileIndex];
  function option(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
+ function saveCampaign(){
+   try{localStorage.setItem(campaignKey,JSON.stringify(progress));progressWarning='';text('campaign-save','');return true;}
+   catch{progressWarning='Progress could not be saved locally.';text('campaign-save',progressWarning);return false;}
+ }
  function save(){
+   if(inCampaign())return saveCampaign();
    try{localStorage.setItem('ant-game-colonies-v1',JSON.stringify(custom));return true;}catch{return false;}
  }
  function setStatus(message,error=false){const e=$('match-status');e.textContent=message;e.classList.toggle('error',error);}
  function resultTitle(sim){
-   const r=sim.result;return r.winner===null?'Draw':sim.colonies[r.winner].name+' wins'+(r.victoryType?' — '+(r.victoryType==='military'?'Military victory':'Resource victory'):'');
+   const r=sim.result;
+   if(sim instanceof P.CampaignSimulation){
+     if(r.passed&&sim.level===P.TOTAL&&progress.completed===P.TOTAL)return 'Campaign complete — 13/13';
+     return r.passed?'Level cleared'+(r.victoryType?' — '+r.victoryType+' victory':''):'Level failed';
+   }
+   return r.winner===null?'Draw':sim.colonies[r.winner].name+' wins'+(r.victoryType?' — '+(r.victoryType==='military'?'Military victory':'Resource victory'):'');
  }
  function status(){
    if(state.blocked)return;
@@ -35,8 +50,13 @@
  function renderPickers(){
    for(const [i,id] of ['colony-a','colony-b'].entries()){
      const el=$(id);el.replaceChildren();
-     for(const c of all())el.append(option(c.id,c.name+(builtinIds.has(c.id)?'':' (custom)')));
-     el.value=state.selected[i];
+     if(inCampaign()){
+       const l=P.summary(progress.level),label=i===0?progress.colony.name:l.opponentName||'No opponent';
+       el.append(option(i===0?progress.colony.id:l.opponent||'absent',label));el.value=el.children[0].value;
+     }else{
+       for(const c of all())el.append(option(c.id,c.name+(builtinIds.has(c.id)?'':' (custom)')));
+       el.value=state.selected[i];
+     }
    }
  }
  function renderTabs(){
@@ -56,7 +76,7 @@
  function validateEditor(){
    const e=$('compile-message'),summary=$('code-summary');
    try{
-     const c=A.compileColony(editing(),state.cfg), current=c.classes[A.className(file().source)];
+     const c=(inCampaign()?P.compilePlayer(editing(),state.cfg):A.compileColony(editing(),state.cfg)), current=c.classes[A.className(file().source)];
      e.textContent='All '+Object.keys(c.classes).length+' classes valid.';e.classList.remove('error');
      summary.textContent=current?current.code.length+' instructions · eyesight '+(current.eyesight??0)+' · '+fmt(C.spawnCost(current,state.cfg))+' spawn energy':'';
      return true;
@@ -67,8 +87,8 @@
    state.fileIndex=Math.max(0,Math.min(state.fileIndex,c.classes.length-1));
    $('edit-side').value=String(state.editSide);
    $('colony-name').value=c.name;$('colony-name').readOnly=ro;
-   text('editor-description',ro?c.description||'Built-in colony. Duplicate to edit.':'Custom source files. Edits take effect on restart.');
-   $('delete-colony').disabled=ro;$('add-class').disabled=ro||c.classes.length>=state.cfg.limits.maxClasses;
+   text('editor-description',inCampaign()?'Your campaign source. The starting queen must have size 16000.':ro?c.description||'Built-in colony. Duplicate to edit.':'Custom source files. Edits take effect on restart.');
+   $('delete-colony').disabled=ro||inCampaign();$('add-class').disabled=ro||c.classes.length>=state.cfg.limits.maxClasses;
    $('rename-class').disabled=ro;$('delete-class').disabled=ro||c.classes.length===1||A.className(file().source)===c.queen;
    $('source').value=file().source;$('source').readOnly=ro;
    $('source').scrollTop=0;$('source').scrollLeft=0;highlightEditor();
@@ -108,19 +128,63 @@
    $('play').disabled=!has||finished||state.blocked;$('step').disabled=!has||finished||state.blocked;
    text('play',state.running?'Pause':has&&state.sim.cycle?'Resume':'Start');
  }
- function stop(){state.running=false;state.accum=0;updatePlay();status();}
+ function stop(){state.running=false;state.accum=0;if(inCampaign())$('campaign-next').disabled=progress.level>progress.completed||progress.level===P.TOTAL;updatePlay();status();}
+ function renderCampaign(){
+   const active=inCampaign();
+   $('campaign-bar').hidden=!active;
+   text('mode-toggle',active?'Sandbox':'Campaign');
+   text('restart',active?'Retry':'Restart');
+   for(const id of ['colony-a','colony-b','seed','map-type','open-settings','edit-side','duplicate','new-colony'])$(id).disabled=active;
+   if(!active){$('hud-team-b').hidden=false;$('team-b-card').hidden=false;return;}
+   const l=P.summary(progress.level),picker=$('campaign-level');picker.replaceChildren();
+   for(let n=1;n<=P.TOTAL;n++){const o=option(String(n),n+'. '+P.summary(n).name+(n<=progress.completed?' ✓':''));o.disabled=!P.isUnlocked(progress,n);picker.append(o);}
+   picker.value=String(progress.level);
+   text('campaign-name','Level '+l.level+' · '+l.name);
+   text('campaign-task',l.task);
+   text('campaign-cleared',progress.completed===P.TOTAL?'Campaign complete — 13/13':progress.completed+'/13 cleared');
+   text('campaign-live','');
+   text('campaign-save',progressWarning);
+   $('campaign-next').disabled=progress.level>progress.completed||progress.level===P.TOTAL;
+   $('hud-team-b').hidden=l.goal.kind==='solo';$('team-b-card').hidden=l.goal.kind==='solo';
+   // Match selectors are sandbox-only; campaign terrain, opponents and fees are fixed.
+   $('map-type').value=l.worldType;$('seed').value=l.seed;
+ }
+ function setMode(mode){
+   stop();
+   if(mode==='campaign'){
+     state.sandboxCfg=state.cfg;state.sandboxSeed=$('seed').value;state.sandboxEditSide=state.editSide;state.sandboxFileIndex=state.fileIndex;
+     state.mode=mode;state.editSide=0;state.fileIndex=0;state.cfg=P.config(progress.level);
+   }else{
+     state.mode=mode;state.cfg=state.sandboxCfg;state.editSide=state.sandboxEditSide;state.fileIndex=state.sandboxFileIndex;
+     $('seed').value=state.sandboxSeed||'ant-game';$('map-type').value=state.cfg.world.type;
+   }
+   renderCampaign();renderPickers();renderEditor();restart();
+ }
+ function selectLevel(n){
+   if(!inCampaign()||!P.isUnlocked(progress,n))return;
+   P.select(progress,n);saveCampaign();state.cfg=P.config(n);
+   renderCampaign();renderPickers();renderEditor();restart();
+ }
  function restart(){
    stop();
    try{
-     const definitions=state.selected.map(colony);
-     const sim=new E.Simulation({colonies:definitions,config:state.cfg,seed:$('seed').value.trim()||'ant-game'});
+     let sim,definitions;
+     if(inCampaign()){
+       state.cfg=P.config(progress.level);
+       sim=new P.CampaignSimulation(progress.level,progress.colony);definitions=sim.definitions;
+     }else{
+       definitions=state.selected.map(colony);
+       sim=new E.Simulation({colonies:definitions,config:state.cfg,seed:$('seed').value.trim()||'ant-game'});
+     }
      state.sim=sim;
      state.matchSources=definitions.map(c=>new Map(c.classes.map(f=>[A.className(f.source),f.source])));
      state.camera=U.fitCamera(sim.world);clearInspection();
      state.dirty=false;state.blocked=false;state.lastTime=0;state.accum=0;
      draw();updateStats();updatePlay();status();
    }catch(err){
-     state.blocked=true;setStatus('Match not started: '+err.message,true);updatePlay();
+     state.blocked=true;
+     if(inCampaign()){state.sim=null;clearInspection();$('board-result').hidden=true;text('campaign-live','Attempt not started — correct the source and retry.');}
+     setStatus('Match not started: '+err.message,true);updatePlay();
      if(!state.sim)draw();
    }
  }
@@ -200,6 +264,17 @@
  function updateStats(){
    if(!state.sim)return;
    const s=state.sim.stats(),sim=state.sim;
+   if(inCampaign()){
+     if(s.result?.passed){
+       const before=progress.completed;P.record(progress,sim.report());
+       if(before!==progress.completed){saveCampaign();renderCampaign();}
+     }
+     const a=s.teams[0],b=s.teams[1],d=sim.progress();
+     const detail=sim.goal.kind==='solo'?fmt(a.awake)+' active · '+fmt(d.net)+' / '+fmt(d.target)+' net energy depleted ('+(d.fraction*100).toFixed(1)+'%)':
+       fmt(a.awake)+' active · '+fmt(a.energy)+' player energy / '+fmt(b.energy)+' opponent energy';
+     text('campaign-live','Cycle '+fmt(s.cycle)+' / '+fmt(sim.config.limits.maxCycles)+' · '+detail);
+     $('campaign-next').disabled=state.running||progress.level>progress.completed||progress.level===P.TOTAL;
+   }
    for(const [i,k] of ['a','b'].entries()){
      const t=s.teams[i];text('team-'+k+'-name',sim.colonies[i].name);text('team-'+k+'-count',fmt(t.count));
      text('team-'+k+'-awake',fmt(t.awake)+' active · '+fmt(t.count-t.awake)+' coma');text('team-'+k+'-energy',fmt(t.energy)+' energy');text('hud-'+k,fmt(t.count));
@@ -208,8 +283,8 @@
    text('cycle',fmt(s.cycle));text('hud-cycle',fmt(s.cycle));text('cycle-limit','/ '+fmt(sim.config.limits.maxCycles));$('cycle-meter').style.width=Math.min(100,s.cycle*100/sim.config.limits.maxCycles)+'%';
    for(const key of ['spawns','kills','harvested','stolen','builds'])text('stat-'+key,fmt(s.metrics[key]));
    if(state.showMenu&&state.menuTab==='stats')updateInstructionFees(s);
-   text('map-info',(C.MAP_TYPES[sim.config.world.type]?.name||'Archived cave')+' · '+sim.world.width+' × '+sim.world.height+' · seed '+sim.seed);
-   text('fault-count',sim.log.length);text('runtime-log',sim.log.length?sim.log.slice(-24).map(x=>'['+x.cycle+'] '+x.message).join('\n'):'No runtime faults.');
+   text('map-info',(inCampaign()?P.summary(progress.level).mapName:C.MAP_TYPES[sim.config.world.type]?.name||'Archived cave')+' · '+sim.world.width+' × '+sim.world.height+' · seed '+sim.seed);
+   text('fault-count',sim.faults??sim.log.length);text('runtime-log',sim.log.length?sim.log.slice(-24).map(x=>'['+x.cycle+'] '+x.message).join('\n'):'No runtime faults.');
    const result=$('board-result');result.hidden=!s.result;
    if(s.result){
      const inner=document.createElement('div');inner.className='result-inner';
@@ -396,11 +471,11 @@
    state.camera={x:x+.5,y:y+.5,zoom:Math.max(4,state.camera.zoom)};draw();
  });
  for(const [i,id] of ['colony-a','colony-b'].entries())$(id).addEventListener('change',()=>{
-   state.selected[i]=$(id).value;if(i===state.editSide){state.fileIndex=0;renderEditor();}markDirty();
+   if(inCampaign())return;state.selected[i]=$(id).value;if(i===state.editSide){state.fileIndex=0;renderEditor();}markDirty();
  });
  $('seed').addEventListener('input',markDirty);
- $('map-type').addEventListener('change',()=>{state.cfg=C.withMap(state.cfg,$('map-type').value);markDirty();validateEditor();});
- $('edit-side').addEventListener('change',()=>{state.editSide=Number($('edit-side').value);state.fileIndex=0;renderEditor();});
+ $('map-type').addEventListener('change',()=>{if(inCampaign())return;state.cfg=C.withMap(state.cfg,$('map-type').value);markDirty();validateEditor();});
+ $('edit-side').addEventListener('change',()=>{if(inCampaign())return;state.editSide=Number($('edit-side').value);state.fileIndex=0;renderEditor();});
  $('editor-toggle').addEventListener('click',()=>setMenu(!state.showMenu));
  for(const [i,tab] of menuTabs.entries()){
    const button=$('tab-'+tab);
@@ -415,10 +490,13 @@
      e.preventDefault();selectMenuTab(menuTabs[next],true);
    });
  }
+ $('mode-toggle').addEventListener('click',()=>setMode(inCampaign()?'sandbox':'campaign'));
+ $('campaign-level').addEventListener('change',()=>selectLevel(Number($('campaign-level').value)));
+ $('campaign-next').addEventListener('click',()=>selectLevel(progress.level+1));
  $('duplicate').addEventListener('click',()=>makeCustom(editing(),editing().name+' copy'));
  $('new-colony').addEventListener('click',()=>makeCustom(builtins[0],'New colony '+(custom.length+1)));
  $('delete-colony').addEventListener('click',()=>{
-   if(readOnly())return;
+   if(readOnly()||inCampaign())return;
    const c=editing();if(!confirm('Delete custom colony "'+c.name+'"?'))return;
    custom=custom.filter(x=>x.id!==c.id);state.selected=state.selected.map((id,i)=>id===c.id?builtins[i].id:id);
    state.fileIndex=0;save();renderPickers();renderEditor();markDirty();
@@ -462,15 +540,16 @@
  $('play').addEventListener('click',()=>{
    if(!state.sim||state.blocked||state.sim.result)return;
    if(!state.running&&state.dirty&&state.sim.cycle===0&&!state.inspection){restart();if(state.blocked)return;}
-   if(state.running)stop();else{state.running=true;state.accum=0;state.lastTime=performance.now();status();updatePlay();}
+   if(state.running)stop();else{state.running=true;state.accum=0;state.lastTime=performance.now();if(inCampaign())$('campaign-next').disabled=true;status();updatePlay();}
  });
  $('step').addEventListener('click',()=>{if(!state.sim||state.blocked)return;if(state.dirty&&state.sim.cycle===0&&!state.inspection){restart();if(state.blocked)return;}stop();tickWorld();draw();updateStats();updateDebug();updatePlay();status();});
  $('restart').addEventListener('click',restart);
  $('speed').addEventListener('input',()=>text('speed-label',$('speed').value+' cycles/s'));
  $('marks').addEventListener('change',draw);
- $('open-settings').addEventListener('click',()=>{$('config-json').value=JSON.stringify(state.cfg,null,2);text('settings-error','');$('settings-dialog').showModal();});
+ $('open-settings').addEventListener('click',()=>{if(inCampaign())return;$('config-json').value=JSON.stringify(state.cfg,null,2);text('settings-error','');$('settings-dialog').showModal();});
  $('defaults').addEventListener('click',()=>{$('config-json').value=JSON.stringify(C.DEFAULT,null,2);text('settings-error','');});
  $('apply-settings').addEventListener('click',()=>{
+   if(inCampaign())return;
    try{const raw=JSON.parse($('config-json').value);const cfg=C.validate(C.hasNavigation(raw)&&!Object.hasOwn(raw,'victoryMode')?{...raw,victoryMode:C.DEFAULT.victoryMode}:raw);if(C.isLegacy(cfg))throw Error('Archived rules are replayed from the CLI; use current settings in the editor.');state.cfg=cfg;$('map-type').value=cfg.world.type;$('settings-dialog').close();markDirty();validateEditor();}
    catch(e){text('settings-error',e.message);}
  });
@@ -496,5 +575,5 @@
  });
  if(typeof ResizeObserver==='function')new ResizeObserver(draw).observe($('board'));
  window.addEventListener('resize',draw);
- selectMenuTab('code');setMenu(true);$('map-type').value=state.cfg.world.type;renderPickers();renderEditor();restart();requestAnimationFrame(renderFrame);
+ state.cfg=P.config(progress.level);selectMenuTab('code');setMenu(true);renderCampaign();renderPickers();renderEditor();restart();requestAnimationFrame(renderFrame);
 })();

@@ -20,7 +20,7 @@ class Element {
  showModal(){this.open=true;}
  close(){this.open=false;}
 }
-function harness(){
+function harness(mode='sandbox',storage=new Map()){
  const html=fs.readFileSync(path.join(dir,'index.html'),'utf8'),elements=new Map();
  for(const m of html.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*\bid="([^"]+)"[^>]*)>/gi)){
    const el=new Element(m[1]);const value=/\bvalue="([^"]*)"/.exec(m[2]);if(value)el.value=value[1];
@@ -28,7 +28,7 @@ function harness(){
  }
  const $=id=>{assert.ok(elements.has(id),'Missing HTML element '+id);return elements.get(id);};
  $('board').parentElement=new Element();
- const raf=[],timers=new Map(),storage=new Map();let timer=0,now=1,simulation;
+ const raf=[],timers=new Map();let timer=0,now=1,simulation;
  const box=vm.createContext({
    document:{getElementById:$,createElement:tag=>new Element(tag)},window:{devicePixelRatio:1,addEventListener(){}},
    requestAnimationFrame:cb=>{raf.push(cb);return raf.length;},setTimeout:cb=>{timers.set(++timer,cb);return timer;},clearTimeout:id=>timers.delete(id),
@@ -39,7 +39,8 @@ function harness(){
    vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),box,{filename:m[1]});
    if(m[1]==='src/engine.js'){const api=box.AntGame.Engine;box.AntGame.Engine={...api,Simulation:class extends api.Simulation{constructor(...args){super(...args);simulation=this;}}};}
  }
- return {$,box,sim:()=>simulation,frame:ms=>{now+=ms;const callbacks=raf.splice(0);for(const cb of callbacks)cb(now);},flush:()=>{for(const cb of timers.values())cb();timers.clear();}};
+ if(mode==='sandbox')$('mode-toggle').click();
+ return {$,box,storage,sim:()=>simulation,frame:ms=>{now+=ms;const callbacks=raf.splice(0);for(const cb of callbacks)cb(now);},flush:()=>{for(const cb of timers.values())cb();timers.clear();}};
 }
 test('standalone scripts load in a browser-like context and wire match, editor, and config controls',()=>{
  const h=harness(),{$}=h;
@@ -248,4 +249,39 @@ test('match status and result overlay distinguish military and resource victory'
  $('restart').click();sim=h.sim();sim.setEnergy(sim.ants.get(2),0);$('step').click();
  assert.match($('match-status').textContent,/Military victory/);
  assert.match($('board-result').children[0].children[0].textContent,/Military victory/);
+});
+
+test('campaign is the default, uses a solo queen, validates size and persists source across unlock, retry and reload',()=>{
+ const h=harness('campaign'),{$,box}=h;
+ assert.equal($('campaign-bar').hidden,false);assert.match($('campaign-name').textContent,/First Harvest/);
+ assert.equal(h.sim().ants.size,1);assert.equal($('hud-team-b').hidden,true);
+ assert.equal($('source').readOnly,false);assert.equal($('open-settings').disabled,true);assert.equal($('campaign-next').disabled,true);
+ assert.equal($('campaign-level').children.length,13);assert.equal($('campaign-level').children[1].disabled,true);
+ $('source').value=$('source').value.replace('16000','17000');$('source').dispatchEvent({type:'input'});h.flush();
+ assert.match($('compile-message').textContent,/16000/);$('restart').click();assert.match($('match-status').textContent,/not started/);
+ const source=box.AntGame.Colonies.starter('queen').replace('.size 200','.size 16000');
+ $('source').value=source;$('source').dispatchEvent({type:'input'});h.flush();$('restart').click();
+ const s=h.sim();assert.equal(s.ants.size,1);s.advance(7999);$('step').click();
+ assert.equal(s.result.passed,true);assert.match($('match-status').textContent,/Level cleared/);
+ assert.equal($('campaign-next').disabled,false);assert.equal($('campaign-level').children[1].disabled,false);
+ assert.equal(JSON.parse(h.storage.get('ant-game-campaign-v1')).completed,1);
+ $('campaign-next').click();assert.match($('campaign-name').textContent,/Broken Paths/);
+ assert.equal($('source').value,source);assert.equal(h.sim().cycle,0);assert.equal(h.sim().ants.size,1);
+ $('step').click();$('restart').click();assert.equal(h.sim().cycle,0);
+ const reload=harness('campaign',h.storage);assert.match(reload.$('campaign-name').textContent,/Broken Paths/);assert.equal(reload.$('source').value,source);
+ reload.$('mode-toggle').click();assert.equal(reload.$('campaign-bar').hidden,true);assert.equal(reload.sim().ants.size,2);
+ reload.$('mode-toggle').click();assert.equal(reload.$('source').value,source);assert.equal(reload.sim().ants.size,1);
+ reload.$('campaign-level').value='1';reload.$('campaign-level').dispatchEvent({type:'change'});assert.match(reload.$('campaign-name').textContent,/First Harvest/);
+ assert.equal(JSON.parse(h.storage.get('ant-game-campaign-v1')).completed,1);
+});
+
+test('campaign runtime fault and final-completion UI match shared evaluator',()=>{
+ const h=harness('campaign'),{$}=h;
+ $('source').value='.class queen\n.size 16000\n.memory 0\nmov 0 -> r0\ndiv r0, r0 -> r1';$('source').dispatchEvent({type:'input'});h.flush();$('restart').click();$('step').click();$('step').click();
+ assert.match($('match-status').textContent,/Level failed.*Runtime fault/);assert.equal($('campaign-next').disabled,true);
+ const p=h.box.AntGame.Campaign.freshProgress();p.completed=12;p.level=13;
+ const end=harness('campaign',new Map([['ant-game-campaign-v1',JSON.stringify(p)]]));
+ const sim=end.sim();sim.setEnergy(sim.ants.get(2),0);end.$('step').click();
+ assert.equal(sim.result.passed,true);assert.match(end.$('match-status').textContent,/Campaign complete — 13\/13/);assert.equal(end.$('campaign-next').disabled,true);
+ assert.equal(JSON.parse(end.storage.get('ant-game-campaign-v1')).completed,13);
 });

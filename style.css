@@ -138,3 +138,12 @@ dialog{width:min(740px,calc(100vw - 32px));max-height:90vh;background:var(--pane
 @media(forced-colors:active){#source{color:CanvasText;-webkit-text-fill-color:CanvasText;background:Canvas}.source-highlight{display:none}}
 .debug-program{position:relative}
 .debug-values>*{flex:none}
+
+/* Campaign sits outside the editor/board split, so its goal stays visible while debugging. */
+.campaign-bar{display:flex;align-items:center;gap:18px;padding:9px 16px;background:#18251e;border-bottom:1px solid var(--line);flex:none}
+.campaign-select{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:270px}
+.campaign-select select{max-width:210px}
+.campaign-task{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;font-size:13px}
+.campaign-task strong{font-size:15px}
+.campaign-bar button{white-space:nowrap}
+@media(max-width:640px){.campaign-bar{gap:8px;padding:8px;flex-wrap:wrap}.campaign-select{max-width:none}.campaign-task{flex:1 0 100%;order:3}.campaign-task strong{font-size:13px}.campaign-task span{font-size:12px}}

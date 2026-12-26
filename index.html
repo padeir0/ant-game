@@ -20,6 +20,8 @@
 <script defer src="src/competitive-colonies.js"></script>
 <script defer src="src/colonies.js"></script>
 <script defer src="src/ui.js"></script>
+<script defer src="src/campaign-data.js"></script>
+<script defer src="src/campaign.js"></script>
 <script defer src="src/app.js"></script>
 </head>
 <body>
@@ -28,10 +30,16 @@
   <div class="match-actions">
     <button id="play" class="primary">Start</button>
     <button id="step" title="Advance exactly one global cycle">Step</button>
-    <button id="restart">Restart</button>
+    <button id="restart">Retry</button>
+    <button id="mode-toggle" title="Switch between campaign and sandbox">Sandbox</button>
   </div>
   <button id="editor-toggle" aria-expanded="true" aria-controls="menu-body" aria-label="Collapse editor" title="Collapse editor">&lt;</button>
 </header>
+<section id="campaign-bar" class="campaign-bar" aria-label="Campaign">
+  <div class="campaign-select"><label for="campaign-level">Level</label><select id="campaign-level"></select><span id="campaign-cleared" class="muted"></span></div>
+  <div class="campaign-task"><strong id="campaign-name"></strong><span id="campaign-task"></span><span id="campaign-live" class="muted"></span><span id="campaign-save" class="muted" role="status"></span></div>
+  <button id="campaign-next" class="primary" disabled>Next level</button>
+</section>
 <main id="workspace" class="workspace">
   <aside id="menu" class="menu" aria-label="Game editor">
     <div id="menu-body" class="menu-body">
@@ -120,7 +128,7 @@
             <div class="score-detail"><span id="team-a-awake">1 active</span><span id="team-a-energy">0 energy</span></div>
             <div class="meter"><i id="team-a-meter"></i></div>
           </div>
-          <div class="score team-b-card">
+          <div id="team-b-card" class="score team-b-card">
             <span class="score-name" id="team-b-name"></span>
             <div class="score-number" id="team-b-count">1</div>
             <div class="score-detail"><span id="team-b-awake">1 active</span><span id="team-b-energy">0 energy</span></div>
@@ -154,7 +162,7 @@
       <div class="live-hud" aria-label="Live match summary">
         <span class="team-a" title="Colony A population"><i class="dot"></i>A <strong id="hud-a">1</strong></span>
         <span class="hud-cycle">Cycle <strong id="hud-cycle">0</strong></span>
-        <span class="team-b" title="Colony B population"><i class="dot"></i>B <strong id="hud-b">1</strong></span>
+        <span id="hud-team-b" class="team-b" title="Colony B population"><i class="dot"></i>B <strong id="hud-b">1</strong></span>
       </div>
       <div class="camera-controls" aria-label="Map camera">
         <button id="zoom-out" class="small" aria-label="Zoom out">−</button><output id="zoom-level">100%</output><button id="zoom-in" class="small" aria-label="Zoom in">+</button><button id="zoom-fit" class="small">Fit</button>
@@ -194,9 +202,9 @@ start:
  <div class="direction-grid"><span>0 · top-left</span><span>1 · top</span><span>2 · top-right</span><span>3 · left</span><span>4 · here</span><span>5 · right</span><span>6 · bottom-left</span><span>7 · bottom</span><span>8 · bottom-right</span></div>
  <p>Direction names, numeric codes, named constants, and registers may be used for direction operands. Each direction has two read-only registers, e.g. <code>top-energy</code> and <code>top-tags</code>. Energy is the raw tile resource. Tags: <code>GROUND</code> (0), <code>FRIEND</code> (1), <code>ENEMY</code> (2), <code>ROCK</code> (3), <code>OUTSIDE</code> (4), <code>SAND</code> (5).</p>
  <h3>Instruction syntax</h3><div id="opcode-reference"></div>
- <h3>Communication and sensing</h3><p><code>sense</code> pops (x, y, energy, tags); an empty queue returns (-1, -1, 0, OUTSIDE). <code>recv</code> and <code>read</code> return <code>EMPTY</code> if no value is present. <code>mark rV, TTL</code> writes a message under the ant for TTL cycles, with increasing energy cost. <code>read -> rV, rT</code> also returns remaining lifetime. Marking EMPTY clears it. A send or deposit to a neighboring ant is resolved at commit, after all instructions are evaluated.</p>
+ <h3>Communication and sensing</h3><p><code>sense</code> pops a successful movement sighting (x, y, FRIEND/ENEMY); an empty queue returns (-1, -1, OUTSIDE). <code>send tag</code> broadcasts to observers in eyesight range; <code>recv</code> returns sender (x, y, tag), or (-1, -1, EMPTY). <code>read</code> returns EMPTY if there is no ground mark. <code>mark rV, TTL</code> writes a message under the ant for TTL cycles, with increasing energy cost. <code>read -> rV, rT</code> also returns remaining lifetime. Marking EMPTY clears it. Broadcasts and deposits resolve at commit, after all instructions are evaluated.</p>
  <h3>Terrain construction</h3><p><code>build FROM, TO</code> moves sand between two distinct adjacent tiles. Rock cannot move. Destination must be unoccupied walkable terrain. Larger ants win conflicts, then younger ants; every attempt costs energy. Minimum body size and fee are configurable.</p>
- <h3>Spawning</h3><p>Energy cost = base + α·size + k<sub>m</sub>·memory² + k<sub>n</sub>·instructions². Labels, comments, and constant definitions do not count as instructions. A queen is a large ant, not a separate entity. All costs are configurable in Settings.</p>
+ <h3>Spawning</h3><p>Energy cost = base + α·size + k<sub>m</sub>·memory² + k<sub>n</sub>·instructions². Labels, comments, and constant definitions do not count as instructions. A queen is a large ant, not a separate entity. Sandbox costs are configurable in Settings; campaign costs are fixed.</p>
  <h3>Victory</h3><p>Military victory: only one colony has active ants at the end of a committed cycle. Resource victory: at the cycle limit, if both are active, the colony with more total energy held by its ants wins. Simultaneous inactivity or equal energy at the limit is a draw. Unclaimed ground energy does not count.</p>
  </div>
 </dialog>

@@ -199,3 +199,72 @@ Run `node tools/engineers-colony.js` to regenerate the archived pre-solo program
 ## Stage 20 — victory conditions and diagnostic experiments
 
 The default cap remains 32,000 cycles. All seven policies and action costs are unchanged. The UI identifies military and resource victories separately. See [experiment report](tournament/victory-experiments/README.md). Reproduce with `node tools/victory-experiments.js --jobs=8` and `node tools/victory-report.js`. The controls change benchmark worlds/caps only, not the production defaults.
+
+## Campaign (stage 21)
+
+Open `index.html` directly: the campaign is now the default game mode. Its
+thirteen fixed levels use the exact arenas and starting positions from
+[vibe/21-campaign-design.md](vibe/21-campaign-design.md). Write a colony starting
+with an idle size-16,000 queen. Add/edit classes in the existing editor, run or
+step the attempt, and use the debugger and Stats to inspect behavior. **Retry**
+starts a fresh world with the current source. A successful attempt unlocks the
+next level; select any unlocked level to revisit it with the same source.
+The browser saves the current source, selected level and contiguous completion
+count locally, not the running simulation. **Sandbox** restores the existing
+two-colony editor, selectable map/seed, and configurable rules independently.
+
+Solo levels 1, 2, 3 and 6 require at least one active player ant at the full
+cycle cap and net ground-energy depletion of at least half of the initial
+stock (including enclosed food). A duel passes only on a player military or
+resource victory. A draw, extinction, insufficient depletion or runtime fault
+fails. Campaign costs, maps, opponents and starting conditions are fixed.
+The starting queen must have `.size 16000`; other classes use ordinary rules.
+
+### Play from the terminal (human or AI)
+
+No backend, API key, or external model is needed. Node runs the same campaign
+module as the browser:
+
+```sh
+node tools/campaign.js list --json
+node tools/campaign.js describe --level=3 --json
+node tools/campaign.js run --level=3 --colony=path/to/colony.json --json
+node tools/campaign.js submit --level=1 --colony=path/to/colony.json --json
+node tools/campaign.js progress --json
+```
+
+Use either a colony manifest with `id`, `name`, `queen` and `files` (relative
+paths to assembly files), as in `tournament/competitive/colonies/`, or an
+embedded definition with `classes: [{file, source}]`. A minimal initial
+manifest can point to `queen.ant` containing:
+
+```ant
+.class queen
+.size 16000
+.memory 0
+mov 1 -> r0
+```
+
+`describe` returns the exact row-major terrain and food arrays, starts, seed,
+objectives and cap. `run` is a read-only trial on any level, including locked
+ones. `submit` records an official attempt only on an unlocked level; a pass
+on the first uncleared level unlocks the next. Failed valid attempts retain
+the revised source but do not unlock anything. Invalid assembly or queen size
+does not overwrite progress. Omitting `--level` or `--colony` on run/submit
+uses the saved current level/source (initially level 1 and an idle queen).
+The terminal keeps progress in `.ant-game-campaign.json` in the current working
+directory; use `--progress=path/to/file.json` to keep separate campaigns.
+Browser and terminal progress are independent local saves, not synced accounts.
+
+JSON results include terminal outcome, cycles, current ant counts and energy,
+net depletion, action and opcode-fee counters, fault count and bounded logs.
+Add `--timeline` for 1,000-cycle samples or `--timeline=2000` for a custom
+positive interval. Exit codes: 0 pass/query, 1 completed failed attempt, 2
+invalid command/source or I/O error. In particular, a failed attempt is not
+a command failure in the JSON protocol; inspect `passed` and `outcome`.
+
+AI players should inspect the current level and the language reference above,
+edit only their own colony files, run read-only trials, diagnose movement,
+energy or combat failures, and submit the passing program. Carry it forward
+and iterate; do not change campaign fixtures, opponent programs or costs.
+The fixed coordinates are intentionally inspectable, not hidden test data.

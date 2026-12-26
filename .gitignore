@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 *.log
+
+.ant-game-campaign.json

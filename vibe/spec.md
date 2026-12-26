@@ -594,3 +594,36 @@ Acceptance: default cap 32,000 on all presets, archived profiles and source defi
 | D85 | Keep default map, cap, seven programs, instruction fees, action rates and one-instruction cycles unchanged. Rescore exact stage-19 archive and run mirrored controlled passive, 32×32, three-path-step initial separation, wall-free Maze, and 128,000-cycle experiments on the two matched holdout seeds. | User-authorized experiments; diagnostic parameters delegated |
 
 Acceptance: test military precedence, exact ties, extinction, post-commit resources and old-profile replay; show victory type in status and overlay. Run full schedules, record energy conservation and VM faults, compare exact 32k checkpoints for extended games, and distinguish military outcomes from confirmed combat kills. No automatic retuning or default geometry changes.
+
+## Stage 21 — linear programming campaign
+
+The author requested implementation of the calibrated design in
+[21-campaign-design.md](21-campaign-design.md), resolving its pending approval.
+That design is authoritative for the exact level sequence, fixtures, goals
+and non-goals; stage 20 remains authoritative for duel termination and engine
+rules. The original calibration archive is retained unchanged.
+
+| ID | Decision | State |
+|---|---|---|
+| D86 | Thirteen fixed levels, including four solo levels, two Grazer duels and seven tuned opponents. | DECIDIDO — implementation requested |
+| D87 | Solo: survive the full cap AND net-deplete at least half of initial ground energy; immediate failure if no active player ant remains. | DECIDIDO — design implemented |
+| D88 | Retry resets all world/VM state. A size-16,000 starting queen is mandatory; carry editable source, accept either type of duel victory, preserve clears on revisit. | DECIDIDO — design implemented |
+| D89 | Exact archived fixture grids, starts, caps, VM seeds and opponent assembly; unchanged stage-20 economics, action resolution and instruction timing. | DECIDIDO — design implemented |
+| D90 | Default campaign with existing editor/debugger/stats, separate sandbox and shared deterministic terminal evaluator, no external model service. | DECIDIDO — design implemented |
+
+Local implementation choices: browser uses a dedicated local-storage key;
+terminal stores a versioned JSON progress file and supports read-only trials
+of locked levels for development. Official attempts are restricted to
+unlocked levels, with a contiguous completed count; the terminal selects
+the next level after a new clear, while the browser offers Next. Any runtime
+VM fault ends the campaign attempt after that cycle's full commit. The
+existing two-slot engine statistics are preserved with an unused team-1
+slot in solo play; no opponent ant is spawned. No synchronization between
+browser and terminal saves, new dependencies, retuning, or changes to sandbox
+physics are part of this stage.
+
+Acceptance: exact thirteen fixtures and calibration references; deterministic
+reset, one/two queen starts, validation, exact half-depletion boundary,
+extinction, military/resource victories and ties, failure on faults, sequential
+progression, source carryover, browser/CLI evaluator parity, previous tests
+and historical replays. See stage-21 report for validation limits.

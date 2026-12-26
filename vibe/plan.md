@@ -86,3 +86,16 @@ D81–D82: 32,000-cycle default, exact stage-18 policies and fees, two matched h
 ## Military/resource victories and diagnostic experiments (stage 20)
 
 D83–D85: update match termination and UI, preserve old profiles and data; compare stage-19 rescoring and measured passive, extended, smaller, close-spawn and wall-removal controls. See [briefing](20-victory-experiments.md) and [report](../tournament/victory-experiments/README.md). Incremental after stage 19. No policy changes or permanent diagnostic world changes. Author application/acceptance pending.
+
+## Stage 21 — campaign implementation
+
+Base: `76f07b912e85fa4e7efb1f60296ae71805e6079b` (main, clean; stage 20
+and proposed campaign calibration included). Authorized by the author's
+request to implement [21-campaign-design.md](21-campaign-design.md).
+D86–D90: exact archived arenas and opponents, solo/duel goals, shared
+campaign evaluator and local progression, default browser campaign plus
+separate sandbox, deterministic CLI. Scope and acceptance: stage 21 in
+[spec.md](spec.md); non-goals unchanged from the design. No changes to the
+engine, VM, config defaults, built-in roster, or historical archives.
+Implementation and validation are recorded in the stage-21 report and
+checkpoint. Author acceptance and human/AI playtesting remain pending.
