@@ -41,7 +41,7 @@ async function main(){
   }
  }
  const journal='/tmp/competitive-versus-train.jsonl';fs.writeFileSync(journal,'');
- const results=await T.execute(tasks,8,(r,i)=>fs.appendFileSync(journal,JSON.stringify({index:i,candidate:tasks[i].candidate,...r})+'\n'));
+ const results=await T.execute(tasks.map(t=>({...t,profile:C.STAGE18_HISTORICAL})),8,(r,i)=>fs.appendFileSync(journal,JSON.stringify({index:i,candidate:tasks[i].candidate,...r})+'\n'));
  results.forEach((r,i)=>r.candidate=tasks[i].candidate);
  const final=selectVersus(results,selected),entrants=soloEntrants.map((c,i)=>P.combat(c,final[i].combat,final[i].mode));
  T.save('/tmp/competitive-versus-train.json',{results,selection:final});

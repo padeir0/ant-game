@@ -63,10 +63,14 @@
     ...Object.fromEntries(STAGE17_FREE_OPS.map(op=>[op,0]))}});
   const FREE_OPS=Object.freeze([...STAGE17_FREE_OPS,...NAV_OPS]);
   const STAGE18_HISTORICAL=freeze({...STAGE17_HISTORICAL,costs:{...STAGE17_HISTORICAL.costs,...Object.fromEntries(NAV_OPS.map(op=>[op,0]))}});
-  const DEFAULT=freeze({...STAGE18_HISTORICAL,limits:{...STAGE18_HISTORICAL.limits,maxCycles:32000}});
+  const STAGE19_HISTORICAL=freeze({...STAGE18_HISTORICAL,limits:{...STAGE18_HISTORICAL.limits,maxCycles:32000}});
+  const DEFAULT=freeze({...STAGE19_HISTORICAL,victoryMode:"military-or-resources"});
   const hasNavigation=c=>NAV_OPS.every(op=>Object.hasOwn(c?.costs||{},op));
   const hasVectors=c=>VECTOR_OPS.every(op=>Object.hasOwn(c?.costs||{},op));
   const opNames=c=>hasNavigation(c)?OP_NAMES:hasVectors(c)?STAGE17_OP_NAMES:STAGE16_OP_NAMES;
+  // Full pre-stage20 navigation profiles must retain their recorded elimination-only results.
+  const isArchivedNavigation=c=>!!c&&!Object.hasOwn(c,'victoryMode')&&Object.keys(STAGE19_HISTORICAL).every(k=>Object.hasOwn(c,k))
+    &&isVisual(c)&&OP_NAMES.every(op=>Object.hasOwn(c.costs||{},op));
   const isArchivedVector=c=>!!c&&isVisual(c)&&Object.keys(STAGE17_HISTORICAL).every(k=>Object.hasOwn(c,k))&&Object.hasOwn(c.sensing||{},'maxRange')&&STAGE17_OP_NAMES.every(op=>Object.hasOwn(c.costs||{},op))&&!NAV_OPS.some(op=>Object.hasOwn(c.costs||{},op));
   const isArchivedVisual=c=>!!c&&isVisual(c)&&Object.keys(STAGE16_HISTORICAL).every(k=>Object.hasOwn(c,k))
     &&Object.hasOwn(c.sensing||{},'maxRange')&&STAGE16_OP_NAMES.every(op=>Object.hasOwn(c.costs||{},op))
@@ -102,9 +106,10 @@
   function validate(input={}) {
     const legacy=isLegacy(input), type=input?.world&&Object.hasOwn(input.world,'type')?input.world.type:'rich-cave';
     if(!legacy&&(typeof type!=='string'||!Object.hasOwn(MAP_TYPES,type)))throw Error('Unknown map type '+type);
-    const modern=isArchivedModern(input)?STAGE15_HISTORICAL:isArchivedVisual(input)?STAGE16_HISTORICAL:isArchivedVector(input)?STAGE17_HISTORICAL:DEFAULT;
+    const modern=isArchivedModern(input)?STAGE15_HISTORICAL:isArchivedVisual(input)?STAGE16_HISTORICAL:isArchivedVector(input)?STAGE17_HISTORICAL:isArchivedNavigation(input)?STAGE19_HISTORICAL:DEFAULT;
     const base=legacy?LEGACY:{...modern,world:{...modern.world,type,...MAP_TYPES[type].world}};
     const c=merge(base,input);
+    if(Object.hasOwn(c,'victoryMode')&&c.victoryMode!=='military-or-resources')throw Error('Unknown victoryMode');
     const w=c.world, l=c.limits, q=c.sensing;
     number(w.width,'world.width',8,96,true); number(w.height,'world.height',8,96,true);
     number(w.obstacleScale,'world.obstacleScale',0.25,100); number(w.resourceScale,'world.resourceScale',0.25,100);
@@ -145,5 +150,5 @@
       return ((t^(t>>>14))>>>0)/4294967296;
     };
   }
-  return Object.freeze({OP_NAMES,STAGE16_OP_NAMES,STAGE17_OP_NAMES,VECTOR_OPS,NAV_OPS,opNames,hasVectors,hasNavigation,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE18_HISTORICAL,STAGE17_HISTORICAL,STAGE16_HISTORICAL,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
+  return Object.freeze({OP_NAMES,STAGE16_OP_NAMES,STAGE17_OP_NAMES,VECTOR_OPS,NAV_OPS,opNames,hasVectors,hasNavigation,DIR_NAMES,DX,DY,DIR,EMPTY,CONSTANTS,DEFAULT,FREE_OPS,STAGE19_HISTORICAL,STAGE18_HISTORICAL,STAGE17_HISTORICAL,STAGE16_HISTORICAL,STAGE15_HISTORICAL,SOLO_HISTORICAL,TERRAIN_HISTORICAL,LEGACY,SPECIALIZATION,HISTORICAL,MAP_TYPES,isLegacy,isVisual,withMap,withHistoricalMap,validate,spawnCost,hash,rng});
 });

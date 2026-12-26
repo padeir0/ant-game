@@ -34,7 +34,8 @@ function measured(Base){
  };
 }
 function run(t){
- const config=C.validate({...C.withMap(C.DEFAULT,t.type),limits:{...C.DEFAULT.limits,maxCycles:t.cycles}}),solo=!t.b;
+ const profile=t.profile??C.DEFAULT;
+ const config=C.validate({...C.withMap(profile,t.type),limits:{...profile.limits,maxCycles:t.cycles}}),solo=!t.b;
  const cls=measured(solo?SoloSimulation:Simulation),s=new cls({colonies:[t.a,t.b||t.a],config,seed:t.seed,spawnQueens:!solo});
  if(solo)s.addAnt(0,s.colonies[0].queen,s.world.queens[t.seat||0]);
  const initial=sum(s.world.energy),start=sum(s.stats().teams.map(t=>t.energy));
@@ -45,7 +46,7 @@ function run(t){
  for(let i=0;i<2;i++)if(sum(Object.values(s.usage[i]))!==s.antCycles[i])throw Error('Usage discrepancy');
  for(const k of Object.keys(s.actionTotals[0]))if(sum(s.actionTotals.map(x=>x[k]))!==s.metrics[k])throw Error('Action discrepancy '+k);
  if(s.log.length)throw Error('VM faults '+JSON.stringify(s.log.slice(0,2)));
- return {a:t.a.id,b:t.b?.id??null,mode:t.mode,type:t.type,seed:t.seed,seat:t.seat??null,cycles:s.cycle,winner:s.result.winner,reason:s.result.reason,initial,net,teams:stats.teams,metrics:stats.metrics,fees:stats.instructionFees,usage:s.usage,actions:s.actionTotals,peak:s.peak,antCycles:s.antCycles,energyIntegral:s.energyIntegral,visited:s.visited.map(x=>x.size),visual:stats.visual,faults:s.log.length};
+ return {a:t.a.id,b:t.b?.id??null,mode:t.mode,type:t.type,seed:t.seed,seat:t.seat??null,cycles:s.cycle,winner:s.result.winner,reason:s.result.reason,...(Object.hasOwn(s.result,'victoryType')?{victoryType:s.result.victoryType}:{}),initial,net,teams:stats.teams,metrics:stats.metrics,fees:stats.instructionFees,usage:s.usage,actions:s.actionTotals,peak:s.peak,antCycles:s.antCycles,energyIntegral:s.energyIntegral,visited:s.visited.map(x=>x.size),visual:stats.visual,faults:s.log.length};
 }
 async function execute(tasks,jobs,onRow=()=>{}){
  // Persistent worker pool; results order is the input order.
@@ -72,7 +73,7 @@ function roundRobin(entrants,types,seed,seats,cycles,mode){
  return tasks;
 }
 async function main(){
- const phase=arg('phase','solo'),jobs=+arg('jobs',Math.min(os.availableParallelism(),8)),cycles=+arg('cycles',24000),seed=arg('seed','competitive-train-v1'),types=arg('types',Object.keys(C.MAP_TYPES).join(',')).split(','),seats=arg('seats','0,1').split(',').map(Number),out=arg('out','/tmp/competitive-'+phase+'.json');
+ const phase=arg('phase','solo'),jobs=+arg('jobs',Math.min(os.availableParallelism(),8)),cycles=+arg('cycles',arg('profile','stage18')==='stage20'?C.DEFAULT.limits.maxCycles:C.STAGE18_HISTORICAL.limits.maxCycles),seed=arg('seed','competitive-train-v1'),types=arg('types',Object.keys(C.MAP_TYPES).join(',')).split(','),seats=arg('seats','0,1').split(',').map(Number),out=arg('out','/tmp/competitive-'+phase+'.json');
  const old=B.stage17Builtins();
  const tasks=phase==='solo'?soloTasks(old,arg('modes',Object.keys(P.presets).join(',')).split(','),types,seed,seats,cycles):
   phase==='baseline'?roundRobin(old,types,seed,seats,cycles,'baseline'):
@@ -80,7 +81,10 @@ async function main(){
   phase==='solo-final'?JSON.parse(fs.readFileSync(arg('entrants','/tmp/competitive-entrants.json'))).flatMap(a=>types.flatMap(type=>seats.map(seat=>({a,mode:'final',type,seed,seat,cycles})))):
   roundRobin(JSON.parse(fs.readFileSync(arg('entrants','/tmp/competitive-entrants.json'))),types,seed,seats,cycles,phase);
  const journal=out+'.jsonl';fs.writeFileSync(journal,'');
- const results=await execute(tasks,jobs,(r,index)=>fs.appendFileSync(journal,JSON.stringify({index,...r})+'\n'));
+ // These CLI phases reproduce the stage-18 archive by default; opt into modern results explicitly.
+ const profileName=arg('profile','stage18');if(!['stage18','stage20'].includes(profileName))throw Error('Unknown benchmark profile');
+ const profile=profileName==='stage20'?C.DEFAULT:C.STAGE18_HISTORICAL;
+ const results=await execute(tasks.map(t=>({...t,profile})),jobs,(r,index)=>fs.appendFileSync(journal,JSON.stringify({index,...r})+'\n'));
  save(out,{phase,seed,seats,types,cycles,results});
 }
 if(!isMainThread)parentPort.on('message',t=>{try{parentPort.postMessage(run(t))}catch(e){parentPort.postMessage({error:e.stack})}});

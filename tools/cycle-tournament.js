@@ -7,7 +7,7 @@ const seeds=['competitive-holdout-v1','competitive-holdout-v2'],types=Object.key
 const root=path.resolve(__dirname,'../tournament/cycle-32000');
 const key=r=>[r.a,r.b,r.type,r.seed,r.seat].join('|');
 function schedule(){
- return seeds.flatMap(seed=>T.roundRobin(B.builtins(),types,seed,seats,C.DEFAULT.limits.maxCycles,'final'));
+ return seeds.flatMap(seed=>T.roundRobin(B.builtins(),types,seed,seats,C.STAGE19_HISTORICAL.limits.maxCycles,'final')).map(t=>({...t,profile:C.STAGE19_HISTORICAL}));
 }
 function summarize(rows,oldRows=R.read().filter(r=>r.phase==='duel-holdout-after')){
  const baseline=new Map(oldRows.map(r=>[key(r),r]));
@@ -27,7 +27,7 @@ function writeArchive(rows,out=root){
  }
  fs.mkdirSync(out,{recursive:true});
  fs.writeFileSync(path.join(out,'runs.jsonl'),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
- fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({profile:C.DEFAULT,seeds,types,seats,colonies:B.builtins().map(c=>({id:c.id,name:c.name})),games:rows.length,comparison:'tournament/competitive/runs.jsonl (duel-holdout-after)'},null,2)+'\n');
+ fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({profile:C.STAGE19_HISTORICAL,seeds,types,seats,colonies:B.builtins().map(c=>({id:c.id,name:c.name})),games:rows.length,comparison:'tournament/competitive/runs.jsonl (duel-holdout-after)'},null,2)+'\n');
  fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(summarize(rows),null,2)+'\n');
 }
 if(require.main===module){

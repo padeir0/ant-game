@@ -1,0 +1,2398 @@
+{
+  "profile": {
+    "world": {
+      "width": 64,
+      "height": 64,
+      "obstacleScale": 5.5,
+      "resourceScale": 4,
+      "obstacleThreshold": 0.18,
+      "resourceThreshold": -0.02,
+      "resourceMin": 120,
+      "resourceMax": 1400,
+      "resourceDistance": 4,
+      "queenDistance": 10,
+      "retries": 24,
+      "type": "rich-cave",
+      "sandFraction": 0.18
+    },
+    "spawn": {
+      "alpha": 1,
+      "memoryCoeff": 0.03,
+      "codeCoeff": 0.005,
+      "eyesightCoeff": 20
+    },
+    "transfer": {
+      "harvest": 0.3,
+      "attack": 0.65,
+      "deposit": 0.7
+    },
+    "sensing": {
+      "capacity": 64,
+      "inboxCapacity": 16,
+      "maxRange": 8
+    },
+    "limits": {
+      "maxCycles": 32000,
+      "maxAnts": 256,
+      "maxSize": 20000,
+      "maxMemory": 1024,
+      "maxInstructions": 512,
+      "maxClasses": 24
+    },
+    "costs": {
+      "mov": 0,
+      "load": 0,
+      "store": 0,
+      "add": 0,
+      "sub": 0,
+      "mul": 0,
+      "div": 0,
+      "mod": 0,
+      "floor": 0,
+      "ceil": 0,
+      "abs": 0,
+      "sqrt": 0,
+      "sin": 0,
+      "cos": 0,
+      "atan2": 0,
+      "set-g": 0,
+      "set-l": 0,
+      "set-ge": 0,
+      "set-le": 0,
+      "set-e": 0,
+      "set-ne": 0,
+      "goto": 0,
+      "energy": 0,
+      "position": 0,
+      "sense": 1,
+      "send": 1,
+      "recv": 1,
+      "mark": 1,
+      "read": 1,
+      "move": 10,
+      "harvest": 5,
+      "deposit": 5,
+      "attack": 15,
+      "spawn": 50,
+      "rand": 0,
+      "build": 30,
+      "dist": 0,
+      "scale": 0,
+      "inner": 0,
+      "vecsum": 0,
+      "colinear": 0,
+      "dirto": 0,
+      "vecsub": 0,
+      "clamp": 0
+    },
+    "build": {
+      "minSize": 2200
+    },
+    "marking": {
+      "maxTtl": 1200,
+      "costPerCycle": 0.04
+    },
+    "victoryMode": "military-or-resources"
+  },
+  "seeds": [
+    "competitive-holdout-v1",
+    "competitive-holdout-v2"
+  ],
+  "measuredGames": 924,
+  "rescoredGames": 252,
+  "standard": {
+    "overall": {
+      "games": 252,
+      "military": 15,
+      "resource": 237,
+      "draws": 0,
+      "sameWinnerMirrors": 81,
+      "mirroredPairs": 126,
+      "meanCycles": 31284.54761904762,
+      "meanStartPath": 110.66666666666667,
+      "meanInitialGround": 455459,
+      "net": 87693293,
+      "depletionFraction": 0.7132050229587679,
+      "meanFinalEnergy": 23591.25396825397,
+      "meanFinalAwake": 42.03968253968254,
+      "meanDominantShare": 0.7279089509455823,
+      "noContact": 80,
+      "enemyAttackGames": 172,
+      "militaryWithoutVictorsTheft": 0,
+      "meanEnemyAttackIntents": 2323.1626984126983
+    },
+    "rankings": [
+      {
+        "id": "champion-2",
+        "name": "Shock Lancers",
+        "games": 72,
+        "military": 3,
+        "resource": 49,
+        "loss": 20,
+        "draw": 0,
+        "energyShare": 0.6387851789386549,
+        "points": 52
+      },
+      {
+        "id": "empire",
+        "name": "Empire",
+        "games": 72,
+        "military": 3,
+        "resource": 38,
+        "loss": 31,
+        "draw": 0,
+        "energyShare": 0.5586219870828866,
+        "points": 41
+      },
+      {
+        "id": "champion-1",
+        "name": "Predator Longstride",
+        "games": 72,
+        "military": 1,
+        "resource": 39,
+        "loss": 32,
+        "draw": 0,
+        "energyShare": 0.5022906216762648,
+        "points": 40
+      },
+      {
+        "id": "federation",
+        "name": "Federation",
+        "games": 72,
+        "military": 1,
+        "resource": 34,
+        "loss": 37,
+        "draw": 0,
+        "energyShare": 0.5163230883323906,
+        "points": 35
+      },
+      {
+        "id": "engineers",
+        "name": "Engineers",
+        "games": 72,
+        "military": 4,
+        "resource": 28,
+        "loss": 40,
+        "draw": 0,
+        "energyShare": 0.4647686721519022,
+        "points": 32
+      },
+      {
+        "id": "champion-3",
+        "name": "Predator Vanguard",
+        "games": 72,
+        "military": 2,
+        "resource": 26,
+        "loss": 44,
+        "draw": 0,
+        "energyShare": 0.4440164702905611,
+        "points": 28
+      },
+      {
+        "id": "watchers",
+        "name": "Watchers",
+        "games": 72,
+        "military": 1,
+        "resource": 23,
+        "loss": 48,
+        "draw": 0,
+        "energyShare": 0.37519398152733946,
+        "points": 24
+      }
+    ],
+    "maps": {
+      "rich-cave": {
+        "games": 84,
+        "military": 5,
+        "resource": 79,
+        "draws": 0,
+        "sameWinnerMirrors": 34,
+        "mirroredPairs": 42,
+        "meanCycles": 31685.630952380954,
+        "meanStartPath": 49.5,
+        "meanInitialGround": 1069288,
+        "net": 76580389,
+        "depletionFraction": 0.853238335849784,
+        "meanFinalEnergy": 53005.333333333336,
+        "meanFinalAwake": 84.08333333333333,
+        "meanDominantShare": 0.7896665997921336,
+        "noContact": 0,
+        "enemyAttackGames": 84,
+        "militaryWithoutVictorsTheft": 0,
+        "meanEnemyAttackIntents": 6896.988095238095,
+        "rankings": [
+          {
+            "id": "champion-2",
+            "name": "Shock Lancers",
+            "games": 24,
+            "military": 1,
+            "resource": 19,
+            "loss": 4,
+            "draw": 0,
+            "energyShare": 0.7348490957065765,
+            "points": 20
+          },
+          {
+            "id": "empire",
+            "name": "Empire",
+            "games": 24,
+            "military": 2,
+            "resource": 15,
+            "loss": 7,
+            "draw": 0,
+            "energyShare": 0.7412044602432956,
+            "points": 17
+          },
+          {
+            "id": "watchers",
+            "name": "Watchers",
+            "games": 24,
+            "military": 1,
+            "resource": 14,
+            "loss": 9,
+            "draw": 0,
+            "energyShare": 0.5093523392187196,
+            "points": 15
+          },
+          {
+            "id": "federation",
+            "name": "Federation",
+            "games": 24,
+            "military": 1,
+            "resource": 13,
+            "loss": 10,
+            "draw": 0,
+            "energyShare": 0.5290336976388509,
+            "points": 14
+          },
+          {
+            "id": "champion-1",
+            "name": "Predator Longstride",
+            "games": 24,
+            "military": 0,
+            "resource": 10,
+            "loss": 14,
+            "draw": 0,
+            "energyShare": 0.4114274667508435,
+            "points": 10
+          },
+          {
+            "id": "engineers",
+            "name": "Engineers",
+            "games": 24,
+            "military": 0,
+            "resource": 5,
+            "loss": 19,
+            "draw": 0,
+            "energyShare": 0.3156270254017128,
+            "points": 5
+          },
+          {
+            "id": "champion-3",
+            "name": "Predator Vanguard",
+            "games": 24,
+            "military": 0,
+            "resource": 3,
+            "loss": 21,
+            "draw": 0,
+            "energyShare": 0.25850591504000114,
+            "points": 3
+          }
+        ]
+      },
+      "desert": {
+        "games": 84,
+        "military": 10,
+        "resource": 74,
+        "draws": 0,
+        "sameWinnerMirrors": 25,
+        "mirroredPairs": 42,
+        "meanCycles": 30168.011904761905,
+        "meanStartPath": 37.5,
+        "meanInitialGround": 26424.5,
+        "net": 1961913,
+        "depletionFraction": 0.8839397687494858,
+        "meanFinalEnergy": 1406.0238095238096,
+        "meanFinalAwake": 6.869047619047619,
+        "meanDominantShare": 0.7479522696201318,
+        "noContact": 0,
+        "enemyAttackGames": 84,
+        "militaryWithoutVictorsTheft": 0,
+        "meanEnemyAttackIntents": 65.4047619047619,
+        "rankings": [
+          {
+            "id": "champion-2",
+            "name": "Shock Lancers",
+            "games": 24,
+            "military": 2,
+            "resource": 16,
+            "loss": 6,
+            "draw": 0,
+            "energyShare": 0.634427579562866,
+            "points": 18
+          },
+          {
+            "id": "champion-1",
+            "name": "Predator Longstride",
+            "games": 24,
+            "military": 1,
+            "resource": 14,
+            "loss": 9,
+            "draw": 0,
+            "energyShare": 0.5508035242587442,
+            "points": 15
+          },
+          {
+            "id": "champion-3",
+            "name": "Predator Vanguard",
+            "games": 24,
+            "military": 2,
+            "resource": 12,
+            "loss": 10,
+            "draw": 0,
+            "energyShare": 0.5616852138860663,
+            "points": 14
+          },
+          {
+            "id": "federation",
+            "name": "Federation",
+            "games": 24,
+            "military": 0,
+            "resource": 12,
+            "loss": 12,
+            "draw": 0,
+            "energyShare": 0.5385106936463291,
+            "points": 12
+          },
+          {
+            "id": "engineers",
+            "name": "Engineers",
+            "games": 24,
+            "military": 4,
+            "resource": 8,
+            "loss": 12,
+            "draw": 0,
+            "energyShare": 0.5236074432124772,
+            "points": 12
+          },
+          {
+            "id": "empire",
+            "name": "Empire",
+            "games": 24,
+            "military": 1,
+            "resource": 9,
+            "loss": 14,
+            "draw": 0,
+            "energyShare": 0.4438940209434101,
+            "points": 10
+          },
+          {
+            "id": "watchers",
+            "name": "Watchers",
+            "games": 24,
+            "military": 0,
+            "resource": 3,
+            "loss": 21,
+            "draw": 0,
+            "energyShare": 0.24707152449010697,
+            "points": 3
+          }
+        ]
+      },
+      "maze": {
+        "games": 84,
+        "military": 0,
+        "resource": 84,
+        "draws": 0,
+        "sameWinnerMirrors": 22,
+        "mirroredPairs": 42,
+        "meanCycles": 32000,
+        "meanStartPath": 245,
+        "meanInitialGround": 270664.5,
+        "net": 9150991,
+        "depletionFraction": 0.40243696427703507,
+        "meanFinalEnergy": 16362.404761904761,
+        "meanFinalAwake": 35.166666666666664,
+        "meanDominantShare": 0.6461079834244821,
+        "noContact": 80,
+        "enemyAttackGames": 4,
+        "militaryWithoutVictorsTheft": 0,
+        "meanEnemyAttackIntents": 7.095238095238095,
+        "rankings": [
+          {
+            "id": "engineers",
+            "name": "Engineers",
+            "games": 24,
+            "military": 0,
+            "resource": 15,
+            "loss": 9,
+            "draw": 0,
+            "energyShare": 0.5550715478415166,
+            "points": 15
+          },
+          {
+            "id": "champion-1",
+            "name": "Predator Longstride",
+            "games": 24,
+            "military": 0,
+            "resource": 15,
+            "loss": 9,
+            "draw": 0,
+            "energyShare": 0.5446408740192067,
+            "points": 15
+          },
+          {
+            "id": "champion-2",
+            "name": "Shock Lancers",
+            "games": 24,
+            "military": 0,
+            "resource": 14,
+            "loss": 10,
+            "draw": 0,
+            "energyShare": 0.5470788615465226,
+            "points": 14
+          },
+          {
+            "id": "empire",
+            "name": "Empire",
+            "games": 24,
+            "military": 0,
+            "resource": 14,
+            "loss": 10,
+            "draw": 0,
+            "energyShare": 0.49076748006195436,
+            "points": 14
+          },
+          {
+            "id": "champion-3",
+            "name": "Predator Vanguard",
+            "games": 24,
+            "military": 0,
+            "resource": 11,
+            "loss": 13,
+            "draw": 0,
+            "energyShare": 0.5118582819456158,
+            "points": 11
+          },
+          {
+            "id": "federation",
+            "name": "Federation",
+            "games": 24,
+            "military": 0,
+            "resource": 9,
+            "loss": 15,
+            "draw": 0,
+            "energyShare": 0.48142487371199233,
+            "points": 9
+          },
+          {
+            "id": "watchers",
+            "name": "Watchers",
+            "games": 24,
+            "military": 0,
+            "resource": 6,
+            "loss": 18,
+            "draw": 0,
+            "energyShare": 0.3691580808731922,
+            "points": 6
+          }
+        ]
+      }
+    }
+  },
+  "passive": {
+    "overall": {
+      "games": 84,
+      "engineMilitary": 49,
+      "engineResource": 6,
+      "passiveMilitary": 0,
+      "passiveResource": 29,
+      "draws": 0,
+      "noContact": 34,
+      "enemyAttackGames": 49
+    },
+    "maps": {
+      "rich-cave": {
+        "games": 28,
+        "engineMilitary": 24,
+        "engineResource": 4,
+        "passiveMilitary": 0,
+        "passiveResource": 0,
+        "draws": 0,
+        "noContact": 4,
+        "enemyAttackGames": 24
+      },
+      "desert": {
+        "games": 28,
+        "engineMilitary": 25,
+        "engineResource": 0,
+        "passiveMilitary": 0,
+        "passiveResource": 3,
+        "draws": 0,
+        "noContact": 2,
+        "enemyAttackGames": 25
+      },
+      "maze": {
+        "games": 28,
+        "engineMilitary": 0,
+        "engineResource": 2,
+        "passiveMilitary": 0,
+        "passiveResource": 26,
+        "draws": 0,
+        "noContact": 28,
+        "enemyAttackGames": 0
+      }
+    },
+    "colonies": {
+      "champion-1": {
+        "name": "Predator Longstride",
+        "games": 12,
+        "engineMilitary": 6,
+        "engineResource": 2,
+        "passiveMilitary": 0,
+        "passiveResource": 4,
+        "draws": 0,
+        "noContact": 6,
+        "enemyAttackGames": 6,
+        "maps": {
+          "rich-cave": {
+            "games": 4,
+            "engineMilitary": 2,
+            "engineResource": 2,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 2,
+            "enemyAttackGames": 2
+          },
+          "desert": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "maze": {
+            "games": 4,
+            "engineMilitary": 0,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 4,
+            "draws": 0,
+            "noContact": 4,
+            "enemyAttackGames": 0
+          }
+        }
+      },
+      "champion-2": {
+        "name": "Shock Lancers",
+        "games": 12,
+        "engineMilitary": 7,
+        "engineResource": 3,
+        "passiveMilitary": 0,
+        "passiveResource": 2,
+        "draws": 0,
+        "noContact": 5,
+        "enemyAttackGames": 7,
+        "maps": {
+          "rich-cave": {
+            "games": 4,
+            "engineMilitary": 3,
+            "engineResource": 1,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 1,
+            "enemyAttackGames": 3
+          },
+          "desert": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "maze": {
+            "games": 4,
+            "engineMilitary": 0,
+            "engineResource": 2,
+            "passiveMilitary": 0,
+            "passiveResource": 2,
+            "draws": 0,
+            "noContact": 4,
+            "enemyAttackGames": 0
+          }
+        }
+      },
+      "champion-3": {
+        "name": "Predator Vanguard",
+        "games": 12,
+        "engineMilitary": 7,
+        "engineResource": 0,
+        "passiveMilitary": 0,
+        "passiveResource": 5,
+        "draws": 0,
+        "noContact": 5,
+        "enemyAttackGames": 7,
+        "maps": {
+          "rich-cave": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "desert": {
+            "games": 4,
+            "engineMilitary": 3,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 1,
+            "draws": 0,
+            "noContact": 1,
+            "enemyAttackGames": 3
+          },
+          "maze": {
+            "games": 4,
+            "engineMilitary": 0,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 4,
+            "draws": 0,
+            "noContact": 4,
+            "enemyAttackGames": 0
+          }
+        }
+      },
+      "federation": {
+        "name": "Federation",
+        "games": 12,
+        "engineMilitary": 8,
+        "engineResource": 0,
+        "passiveMilitary": 0,
+        "passiveResource": 4,
+        "draws": 0,
+        "noContact": 4,
+        "enemyAttackGames": 8,
+        "maps": {
+          "rich-cave": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "desert": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "maze": {
+            "games": 4,
+            "engineMilitary": 0,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 4,
+            "draws": 0,
+            "noContact": 4,
+            "enemyAttackGames": 0
+          }
+        }
+      },
+      "empire": {
+        "name": "Empire",
+        "games": 12,
+        "engineMilitary": 8,
+        "engineResource": 0,
+        "passiveMilitary": 0,
+        "passiveResource": 4,
+        "draws": 0,
+        "noContact": 4,
+        "enemyAttackGames": 8,
+        "maps": {
+          "rich-cave": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "desert": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "maze": {
+            "games": 4,
+            "engineMilitary": 0,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 4,
+            "draws": 0,
+            "noContact": 4,
+            "enemyAttackGames": 0
+          }
+        }
+      },
+      "engineers": {
+        "name": "Engineers",
+        "games": 12,
+        "engineMilitary": 6,
+        "engineResource": 0,
+        "passiveMilitary": 0,
+        "passiveResource": 6,
+        "draws": 0,
+        "noContact": 5,
+        "enemyAttackGames": 6,
+        "maps": {
+          "rich-cave": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "desert": {
+            "games": 4,
+            "engineMilitary": 2,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 2,
+            "draws": 0,
+            "noContact": 1,
+            "enemyAttackGames": 2
+          },
+          "maze": {
+            "games": 4,
+            "engineMilitary": 0,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 4,
+            "draws": 0,
+            "noContact": 4,
+            "enemyAttackGames": 0
+          }
+        }
+      },
+      "watchers": {
+        "name": "Watchers",
+        "games": 12,
+        "engineMilitary": 7,
+        "engineResource": 1,
+        "passiveMilitary": 0,
+        "passiveResource": 4,
+        "draws": 0,
+        "noContact": 5,
+        "enemyAttackGames": 7,
+        "maps": {
+          "rich-cave": {
+            "games": 4,
+            "engineMilitary": 3,
+            "engineResource": 1,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 1,
+            "enemyAttackGames": 3
+          },
+          "desert": {
+            "games": 4,
+            "engineMilitary": 4,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 0,
+            "draws": 0,
+            "noContact": 0,
+            "enemyAttackGames": 4
+          },
+          "maze": {
+            "games": 4,
+            "engineMilitary": 0,
+            "engineResource": 0,
+            "passiveMilitary": 0,
+            "passiveResource": 4,
+            "draws": 0,
+            "noContact": 4,
+            "enemyAttackGames": 0
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "small": {
+      "overall": {
+        "games": 252,
+        "military": 91,
+        "resource": 160,
+        "draws": 1,
+        "sameWinnerMirrors": 67,
+        "mirroredPairs": 126,
+        "meanCycles": 25842.43253968254,
+        "meanStartPath": 35.666666666666664,
+        "meanInitialGround": 119194.5,
+        "net": 28998479,
+        "depletionFraction": 0.9659965403261127,
+        "meanFinalEnergy": 8744.357142857143,
+        "meanFinalAwake": 12.702380952380953,
+        "meanDominantShare": 0.8381544246118694,
+        "noContact": 3,
+        "enemyAttackGames": 249,
+        "militaryWithoutVictorsTheft": 0,
+        "meanEnemyAttackIntents": 1612.829365079365
+      },
+      "rankings": [
+        {
+          "id": "champion-3",
+          "name": "Predator Vanguard",
+          "games": 72,
+          "military": 13,
+          "resource": 31,
+          "loss": 27,
+          "draw": 1,
+          "energyShare": 0.5463081249552091,
+          "points": 44.5
+        },
+        {
+          "id": "champion-1",
+          "name": "Predator Longstride",
+          "games": 72,
+          "military": 17,
+          "resource": 26,
+          "loss": 29,
+          "draw": 0,
+          "energyShare": 0.5699454521626058,
+          "points": 43
+        },
+        {
+          "id": "federation",
+          "name": "Federation",
+          "games": 72,
+          "military": 13,
+          "resource": 26,
+          "loss": 33,
+          "draw": 0,
+          "energyShare": 0.5125605530402016,
+          "points": 39
+        },
+        {
+          "id": "champion-2",
+          "name": "Shock Lancers",
+          "games": 72,
+          "military": 16,
+          "resource": 20,
+          "loss": 35,
+          "draw": 1,
+          "energyShare": 0.555938227655468,
+          "points": 36.5
+        },
+        {
+          "id": "engineers",
+          "name": "Engineers",
+          "games": 72,
+          "military": 7,
+          "resource": 24,
+          "loss": 41,
+          "draw": 0,
+          "energyShare": 0.42869643129858076,
+          "points": 31
+        },
+        {
+          "id": "watchers",
+          "name": "Watchers",
+          "games": 72,
+          "military": 9,
+          "resource": 22,
+          "loss": 41,
+          "draw": 0,
+          "energyShare": 0.42056824039233714,
+          "points": 31
+        },
+        {
+          "id": "empire",
+          "name": "Empire",
+          "games": 72,
+          "military": 16,
+          "resource": 11,
+          "loss": 45,
+          "draw": 0,
+          "energyShare": 0.4659829704955976,
+          "points": 27
+        }
+      ],
+      "maps": {
+        "rich-cave": {
+          "games": 84,
+          "military": 37,
+          "resource": 47,
+          "draws": 0,
+          "sameWinnerMirrors": 27,
+          "mirroredPairs": 42,
+          "meanCycles": 26379.166666666668,
+          "meanStartPath": 25,
+          "meanInitialGround": 282473.5,
+          "net": 22963332,
+          "depletionFraction": 0.9677428286900784,
+          "meanFinalEnergy": 13222.309523809523,
+          "meanFinalAwake": 15.488095238095237,
+          "meanDominantShare": 0.8832751102377812,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 4570.702380952381,
+          "rankings": [
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 7,
+              "resource": 8,
+              "loss": 9,
+              "draw": 0,
+              "energyShare": 0.5884676676520193,
+              "points": 15
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 6,
+              "resource": 9,
+              "loss": 9,
+              "draw": 0,
+              "energyShare": 0.5707890793846971,
+              "points": 15
+            },
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 7,
+              "resource": 5,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.5554190582422762,
+              "points": 12
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 9,
+              "resource": 3,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.5296801277064561,
+              "points": 12
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 4,
+              "resource": 8,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.460924684948485,
+              "points": 12
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 2,
+              "resource": 8,
+              "loss": 14,
+              "draw": 0,
+              "energyShare": 0.4121069349707498,
+              "points": 10
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 2,
+              "resource": 6,
+              "loss": 16,
+              "draw": 0,
+              "energyShare": 0.38261244709531633,
+              "points": 8
+            }
+          ]
+        },
+        "desert": {
+          "games": 84,
+          "military": 48,
+          "resource": 35,
+          "draws": 1,
+          "sameWinnerMirrors": 17,
+          "mirroredPairs": 42,
+          "meanCycles": 19587.45238095238,
+          "meanStartPath": 23,
+          "meanInitialGround": 7405,
+          "net": 607012,
+          "depletionFraction": 0.9758238808512927,
+          "meanFinalEnergy": 4502.523809523809,
+          "meanFinalAwake": 4.309523809523809,
+          "meanDominantShare": 0.9194366098349638,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 141.29761904761904,
+          "rankings": [
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 10,
+              "resource": 7,
+              "loss": 6,
+              "draw": 1,
+              "energyShare": 0.6864830304865737,
+              "points": 17.5
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 11,
+              "resource": 3,
+              "loss": 10,
+              "draw": 0,
+              "energyShare": 0.5989292735382008,
+              "points": 14
+            },
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 8,
+              "resource": 5,
+              "loss": 10,
+              "draw": 1,
+              "energyShare": 0.5630301013631653,
+              "points": 13.5
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 6,
+              "resource": 5,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.5023983575314782,
+              "points": 11
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 4,
+              "resource": 7,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.41151727864430865,
+              "points": 11
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 4,
+              "resource": 5,
+              "loss": 15,
+              "draw": 0,
+              "energyShare": 0.3781871647314914,
+              "points": 9
+            },
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 5,
+              "resource": 3,
+              "loss": 16,
+              "draw": 0,
+              "energyShare": 0.3594547937047821,
+              "points": 8
+            }
+          ]
+        },
+        "maze": {
+          "games": 84,
+          "military": 6,
+          "resource": 78,
+          "draws": 0,
+          "sameWinnerMirrors": 23,
+          "mirroredPairs": 42,
+          "meanCycles": 31560.678571428572,
+          "meanStartPath": 59,
+          "meanInitialGround": 67705,
+          "net": 5428135,
+          "depletionFraction": 0.9544229114369674,
+          "meanFinalEnergy": 8508.238095238095,
+          "meanFinalAwake": 18.30952380952381,
+          "meanDominantShare": 0.7117515537628641,
+          "noContact": 3,
+          "enemyAttackGames": 81,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 126.48809523809524,
+          "rankings": [
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 1,
+              "resource": 16,
+              "loss": 7,
+              "draw": 0,
+              "energyShare": 0.5403344094083034,
+              "points": 17
+            },
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 1,
+              "resource": 15,
+              "loss": 8,
+              "draw": 0,
+              "energyShare": 0.5897591977638036,
+              "points": 16
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 0,
+              "resource": 14,
+              "loss": 10,
+              "draw": 0,
+              "energyShare": 0.54011800356492,
+              "points": 14
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 1,
+              "resource": 13,
+              "loss": 10,
+              "draw": 0,
+              "energyShare": 0.5252896820689347,
+              "points": 14
+            },
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 1,
+              "resource": 10,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.5493655233609617,
+              "points": 11
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 1,
+              "resource": 7,
+              "loss": 16,
+              "draw": 0,
+              "energyShare": 0.38926275758421786,
+              "points": 8
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 1,
+              "resource": 3,
+              "loss": 20,
+              "draw": 0,
+              "energyShare": 0.36587042624885857,
+              "points": 4
+            }
+          ]
+        }
+      }
+    },
+    "close": {
+      "overall": {
+        "games": 252,
+        "military": 172,
+        "resource": 80,
+        "draws": 0,
+        "sameWinnerMirrors": 72,
+        "mirroredPairs": 126,
+        "meanCycles": 15623.45634920635,
+        "meanStartPath": 3,
+        "meanInitialGround": 455459,
+        "net": 25277066,
+        "depletionFraction": 0.3410701500958247,
+        "meanFinalEnergy": 19252.9126984127,
+        "meanFinalAwake": 22.48015873015873,
+        "meanDominantShare": 0.9292422983665122,
+        "noContact": 0,
+        "enemyAttackGames": 252,
+        "militaryWithoutVictorsTheft": 0,
+        "meanEnemyAttackIntents": 1334.5357142857142
+      },
+      "rankings": [
+        {
+          "id": "federation",
+          "name": "Federation",
+          "games": 72,
+          "military": 28,
+          "resource": 11,
+          "loss": 33,
+          "draw": 0,
+          "energyShare": 0.5333058093946302,
+          "points": 39
+        },
+        {
+          "id": "champion-1",
+          "name": "Predator Longstride",
+          "games": 72,
+          "military": 27,
+          "resource": 12,
+          "loss": 33,
+          "draw": 0,
+          "energyShare": 0.5151296274631822,
+          "points": 39
+        },
+        {
+          "id": "empire",
+          "name": "Empire",
+          "games": 72,
+          "military": 30,
+          "resource": 7,
+          "loss": 35,
+          "draw": 0,
+          "energyShare": 0.5664349828661082,
+          "points": 37
+        },
+        {
+          "id": "champion-2",
+          "name": "Shock Lancers",
+          "games": 72,
+          "military": 24,
+          "resource": 13,
+          "loss": 35,
+          "draw": 0,
+          "energyShare": 0.5158152101364839,
+          "points": 37
+        },
+        {
+          "id": "engineers",
+          "name": "Engineers",
+          "games": 72,
+          "military": 23,
+          "resource": 13,
+          "loss": 36,
+          "draw": 0,
+          "energyShare": 0.48995976756836956,
+          "points": 36
+        },
+        {
+          "id": "champion-3",
+          "name": "Predator Vanguard",
+          "games": 72,
+          "military": 18,
+          "resource": 15,
+          "loss": 39,
+          "draw": 0,
+          "energyShare": 0.45784220301428685,
+          "points": 33
+        },
+        {
+          "id": "watchers",
+          "name": "Watchers",
+          "games": 72,
+          "military": 22,
+          "resource": 9,
+          "loss": 41,
+          "draw": 0,
+          "energyShare": 0.421512399556939,
+          "points": 31
+        }
+      ],
+      "maps": {
+        "rich-cave": {
+          "games": 84,
+          "military": 70,
+          "resource": 14,
+          "draws": 0,
+          "sameWinnerMirrors": 27,
+          "mirroredPairs": 42,
+          "meanCycles": 11660.416666666666,
+          "meanStartPath": 3,
+          "meanInitialGround": 1069288,
+          "net": 21617799,
+          "depletionFraction": 0.238364922250381,
+          "meanFinalEnergy": 39419.880952380954,
+          "meanFinalAwake": 53.107142857142854,
+          "meanDominantShare": 0.965284305609911,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 2729.4285714285716,
+          "rankings": [
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 14,
+              "resource": 3,
+              "loss": 7,
+              "draw": 0,
+              "energyShare": 0.6705047653146301,
+              "points": 17
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 14,
+              "resource": 1,
+              "loss": 9,
+              "draw": 0,
+              "energyShare": 0.611424067829414,
+              "points": 15
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 10,
+              "resource": 2,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.5127110709451247,
+              "points": 12
+            },
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 9,
+              "resource": 2,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.4725895445802679,
+              "points": 11
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 9,
+              "resource": 2,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.45976856203123945,
+              "points": 11
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 9,
+              "resource": 0,
+              "loss": 15,
+              "draw": 0,
+              "energyShare": 0.38752163190323125,
+              "points": 9
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 5,
+              "resource": 4,
+              "loss": 15,
+              "draw": 0,
+              "energyShare": 0.3854803573960925,
+              "points": 9
+            }
+          ]
+        },
+        "desert": {
+          "games": 84,
+          "military": 36,
+          "resource": 48,
+          "draws": 0,
+          "sameWinnerMirrors": 21,
+          "mirroredPairs": 42,
+          "meanCycles": 22537.595238095237,
+          "meanStartPath": 3,
+          "meanInitialGround": 26424.5,
+          "net": 1536947,
+          "depletionFraction": 0.6917288599481504,
+          "meanFinalEnergy": 4508.869047619048,
+          "meanFinalAwake": 5.5,
+          "meanDominantShare": 0.859166031201296,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 533.4047619047619,
+          "rankings": [
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 6,
+              "resource": 8,
+              "loss": 10,
+              "draw": 0,
+              "energyShare": 0.5057350359268385,
+              "points": 14
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 4,
+              "resource": 9,
+              "loss": 11,
+              "draw": 0,
+              "energyShare": 0.5401529409760006,
+              "points": 13
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 4,
+              "resource": 9,
+              "loss": 11,
+              "draw": 0,
+              "energyShare": 0.5275670813918637,
+              "points": 13
+            },
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 7,
+              "resource": 5,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.5161009384258236,
+              "points": 12
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 8,
+              "resource": 3,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.5579634805419543,
+              "points": 11
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 5,
+              "resource": 6,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.43049947197737254,
+              "points": 11
+            },
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 2,
+              "resource": 8,
+              "loss": 14,
+              "draw": 0,
+              "energyShare": 0.4219810507601467,
+              "points": 10
+            }
+          ]
+        },
+        "maze": {
+          "games": 84,
+          "military": 66,
+          "resource": 18,
+          "draws": 0,
+          "sameWinnerMirrors": 24,
+          "mirroredPairs": 42,
+          "meanCycles": 12672.357142857143,
+          "meanStartPath": 3,
+          "meanInitialGround": 270664.5,
+          "net": 2122320,
+          "depletionFraction": 0.09311666808894296,
+          "meanFinalEnergy": 13829.988095238095,
+          "meanFinalAwake": 8.833333333333334,
+          "meanDominantShare": 0.963276558288329,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 740.7738095238095,
+          "rankings": [
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 13,
+              "resource": 3,
+              "loss": 8,
+              "draw": 0,
+              "energyShare": 0.6528750350690371,
+              "points": 16
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 12,
+              "resource": 4,
+              "loss": 8,
+              "draw": 0,
+              "energyShare": 0.6521322145594768,
+              "points": 16
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 12,
+              "resource": 2,
+              "loss": 10,
+              "draw": 0,
+              "energyShare": 0.6286303971112452,
+              "points": 14
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 9,
+              "resource": 2,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.46047917025490454,
+              "points": 11
+            },
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 7,
+              "resource": 3,
+              "loss": 14,
+              "draw": 0,
+              "energyShare": 0.413311724443437,
+              "points": 10
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 8,
+              "resource": 1,
+              "loss": 15,
+              "draw": 0,
+              "energyShare": 0.3742691646622051,
+              "points": 9
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 5,
+              "resource": 3,
+              "loss": 16,
+              "draw": 0,
+              "energyShare": 0.31830229389969406,
+              "points": 8
+            }
+          ]
+        }
+      }
+    },
+    "open-maze": {
+      "overall": {
+        "games": 84,
+        "military": 15,
+        "resource": 69,
+        "draws": 0,
+        "sameWinnerMirrors": 20,
+        "mirroredPairs": 42,
+        "meanCycles": 29919.880952380954,
+        "meanStartPath": 29.5,
+        "meanInitialGround": 270664.5,
+        "net": 21785452,
+        "depletionFraction": 0.9582175873147801,
+        "meanFinalEnergy": 6188.178571428572,
+        "meanFinalAwake": 15.523809523809524,
+        "meanDominantShare": 0.8573633261845134,
+        "noContact": 0,
+        "enemyAttackGames": 84,
+        "militaryWithoutVictorsTheft": 0,
+        "meanEnemyAttackIntents": 1861.202380952381
+      },
+      "rankings": [
+        {
+          "id": "champion-2",
+          "name": "Shock Lancers",
+          "games": 24,
+          "military": 4,
+          "resource": 14,
+          "loss": 6,
+          "draw": 0,
+          "energyShare": 0.6725684414116401,
+          "points": 18
+        },
+        {
+          "id": "champion-1",
+          "name": "Predator Longstride",
+          "games": 24,
+          "military": 2,
+          "resource": 12,
+          "loss": 10,
+          "draw": 0,
+          "energyShare": 0.52347586063468,
+          "points": 14
+        },
+        {
+          "id": "federation",
+          "name": "Federation",
+          "games": 24,
+          "military": 2,
+          "resource": 11,
+          "loss": 11,
+          "draw": 0,
+          "energyShare": 0.5394620071329694,
+          "points": 13
+        },
+        {
+          "id": "empire",
+          "name": "Empire",
+          "games": 24,
+          "military": 3,
+          "resource": 9,
+          "loss": 12,
+          "draw": 0,
+          "energyShare": 0.5312543694262969,
+          "points": 12
+        },
+        {
+          "id": "champion-3",
+          "name": "Predator Vanguard",
+          "games": 24,
+          "military": 1,
+          "resource": 10,
+          "loss": 13,
+          "draw": 0,
+          "energyShare": 0.5020049688545888,
+          "points": 11
+        },
+        {
+          "id": "engineers",
+          "name": "Engineers",
+          "games": 24,
+          "military": 2,
+          "resource": 8,
+          "loss": 14,
+          "draw": 0,
+          "energyShare": 0.4466740911372263,
+          "points": 10
+        },
+        {
+          "id": "watchers",
+          "name": "Watchers",
+          "games": 24,
+          "military": 1,
+          "resource": 5,
+          "loss": 18,
+          "draw": 0,
+          "energyShare": 0.28456026140259866,
+          "points": 6
+        }
+      ],
+      "maps": {
+        "maze": {
+          "games": 84,
+          "military": 15,
+          "resource": 69,
+          "draws": 0,
+          "sameWinnerMirrors": 20,
+          "mirroredPairs": 42,
+          "meanCycles": 29919.880952380954,
+          "meanStartPath": 29.5,
+          "meanInitialGround": 270664.5,
+          "net": 21785452,
+          "depletionFraction": 0.9582175873147801,
+          "meanFinalEnergy": 6188.178571428572,
+          "meanFinalAwake": 15.523809523809524,
+          "meanDominantShare": 0.8573633261845134,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 1861.202380952381,
+          "rankings": [
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 4,
+              "resource": 14,
+              "loss": 6,
+              "draw": 0,
+              "energyShare": 0.6725684414116401,
+              "points": 18
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 2,
+              "resource": 12,
+              "loss": 10,
+              "draw": 0,
+              "energyShare": 0.52347586063468,
+              "points": 14
+            },
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 2,
+              "resource": 11,
+              "loss": 11,
+              "draw": 0,
+              "energyShare": 0.5394620071329694,
+              "points": 13
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 3,
+              "resource": 9,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.5312543694262969,
+              "points": 12
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 1,
+              "resource": 10,
+              "loss": 13,
+              "draw": 0,
+              "energyShare": 0.5020049688545888,
+              "points": 11
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 2,
+              "resource": 8,
+              "loss": 14,
+              "draw": 0,
+              "energyShare": 0.4466740911372263,
+              "points": 10
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 1,
+              "resource": 5,
+              "loss": 18,
+              "draw": 0,
+              "energyShare": 0.28456026140259866,
+              "points": 6
+            }
+          ]
+        }
+      }
+    },
+    "extended": {
+      "overall": {
+        "games": 252,
+        "military": 36,
+        "resource": 216,
+        "draws": 0,
+        "sameWinnerMirrors": 79,
+        "mirroredPairs": 126,
+        "meanCycles": 116186.57142857143,
+        "meanStartPath": 110.66666666666667,
+        "meanInitialGround": 455459,
+        "net": 100575341,
+        "depletionFraction": 0.80183564704412,
+        "meanFinalEnergy": 4862.488095238095,
+        "meanFinalAwake": 35.44444444444444,
+        "meanDominantShare": 0.7630933967969162,
+        "noContact": 76,
+        "enemyAttackGames": 176,
+        "militaryWithoutVictorsTheft": 0,
+        "meanEnemyAttackIntents": 2573.0198412698414
+      },
+      "rankings": [
+        {
+          "id": "federation",
+          "name": "Federation",
+          "games": 72,
+          "military": 3,
+          "resource": 48,
+          "loss": 21,
+          "draw": 0,
+          "energyShare": 0.6192554648414815,
+          "points": 51
+        },
+        {
+          "id": "champion-2",
+          "name": "Shock Lancers",
+          "games": 72,
+          "military": 10,
+          "resource": 37,
+          "loss": 25,
+          "draw": 0,
+          "energyShare": 0.6344130794715201,
+          "points": 47
+        },
+        {
+          "id": "champion-1",
+          "name": "Predator Longstride",
+          "games": 72,
+          "military": 6,
+          "resource": 35,
+          "loss": 31,
+          "draw": 0,
+          "energyShare": 0.5490054871902981,
+          "points": 41
+        },
+        {
+          "id": "empire",
+          "name": "Empire",
+          "games": 72,
+          "military": 5,
+          "resource": 35,
+          "loss": 32,
+          "draw": 0,
+          "energyShare": 0.5320120881326591,
+          "points": 40
+        },
+        {
+          "id": "champion-3",
+          "name": "Predator Vanguard",
+          "games": 72,
+          "military": 4,
+          "resource": 31,
+          "loss": 37,
+          "draw": 0,
+          "energyShare": 0.5060893476167246,
+          "points": 35
+        },
+        {
+          "id": "engineers",
+          "name": "Engineers",
+          "games": 72,
+          "military": 5,
+          "resource": 23,
+          "loss": 44,
+          "draw": 0,
+          "energyShare": 0.4089490181079417,
+          "points": 28
+        },
+        {
+          "id": "watchers",
+          "name": "Watchers",
+          "games": 72,
+          "military": 3,
+          "resource": 7,
+          "loss": 62,
+          "draw": 0,
+          "energyShare": 0.25027551463937486,
+          "points": 10
+        }
+      ],
+      "maps": {
+        "rich-cave": {
+          "games": 84,
+          "military": 26,
+          "resource": 58,
+          "draws": 0,
+          "sameWinnerMirrors": 29,
+          "mirroredPairs": 42,
+          "meanCycles": 105820.27380952382,
+          "meanStartPath": 49.5,
+          "meanInitialGround": 1069288,
+          "net": 85787516,
+          "depletionFraction": 0.9553010093987849,
+          "meanFinalEnergy": 10373.02380952381,
+          "meanFinalAwake": 62.25,
+          "meanDominantShare": 0.8431199670726958,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 7644.440476190476,
+          "rankings": [
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 4,
+              "resource": 17,
+              "loss": 3,
+              "draw": 0,
+              "energyShare": 0.7072403023249425,
+              "points": 21
+            },
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 3,
+              "resource": 17,
+              "loss": 4,
+              "draw": 0,
+              "energyShare": 0.7664604439127304,
+              "points": 20
+            },
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 8,
+              "resource": 7,
+              "loss": 9,
+              "draw": 0,
+              "energyShare": 0.6495286943426738,
+              "points": 15
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 5,
+              "resource": 4,
+              "loss": 15,
+              "draw": 0,
+              "energyShare": 0.42998682145200057,
+              "points": 9
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 1,
+              "resource": 8,
+              "loss": 15,
+              "draw": 0,
+              "energyShare": 0.36130361696218355,
+              "points": 9
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 2,
+              "resource": 4,
+              "loss": 18,
+              "draw": 0,
+              "energyShare": 0.35617843614155204,
+              "points": 6
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 3,
+              "resource": 1,
+              "loss": 20,
+              "draw": 0,
+              "energyShare": 0.22930168486391725,
+              "points": 4
+            }
+          ]
+        },
+        "desert": {
+          "games": 84,
+          "military": 10,
+          "resource": 74,
+          "draws": 0,
+          "sameWinnerMirrors": 25,
+          "mirroredPairs": 42,
+          "meanCycles": 114739.44047619047,
+          "meanStartPath": 37.5,
+          "meanInitialGround": 26424.5,
+          "net": 1967338,
+          "depletionFraction": 0.8863585330867144,
+          "meanFinalEnergy": 1102.0714285714287,
+          "meanFinalAwake": 6.690476190476191,
+          "meanDominantShare": 0.7486774042272192,
+          "noContact": 0,
+          "enemyAttackGames": 84,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 65.41666666666667,
+          "rankings": [
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 2,
+              "resource": 17,
+              "loss": 5,
+              "draw": 0,
+              "energyShare": 0.6623719878683931,
+              "points": 19
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 2,
+              "resource": 14,
+              "loss": 8,
+              "draw": 0,
+              "energyShare": 0.6195506595298587,
+              "points": 16
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 1,
+              "resource": 15,
+              "loss": 8,
+              "draw": 0,
+              "energyShare": 0.6059296289228542,
+              "points": 16
+            },
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 0,
+              "resource": 12,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.5014194972731744,
+              "points": 12
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 1,
+              "resource": 11,
+              "loss": 12,
+              "draw": 0,
+              "energyShare": 0.4834315704879337,
+              "points": 12
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 4,
+              "resource": 1,
+              "loss": 19,
+              "draw": 0,
+              "energyShare": 0.3227463096331558,
+              "points": 5
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 0,
+              "resource": 4,
+              "loss": 20,
+              "draw": 0,
+              "energyShare": 0.3045503462846303,
+              "points": 4
+            }
+          ]
+        },
+        "maze": {
+          "games": 84,
+          "military": 0,
+          "resource": 84,
+          "draws": 0,
+          "sameWinnerMirrors": 25,
+          "mirroredPairs": 42,
+          "meanCycles": 128000,
+          "meanStartPath": 245,
+          "meanInitialGround": 270664.5,
+          "net": 12820487,
+          "depletionFraction": 0.5638473986468622,
+          "meanFinalEnergy": 3112.3690476190477,
+          "meanFinalAwake": 37.392857142857146,
+          "meanDominantShare": 0.6974828190908342,
+          "noContact": 76,
+          "enemyAttackGames": 8,
+          "militaryWithoutVictorsTheft": 0,
+          "meanEnemyAttackIntents": 9.202380952380953,
+          "rankings": [
+            {
+              "id": "federation",
+              "name": "Federation",
+              "games": 24,
+              "military": 0,
+              "resource": 19,
+              "loss": 5,
+              "draw": 0,
+              "energyShare": 0.5898864533385405,
+              "points": 19
+            },
+            {
+              "id": "champion-1",
+              "name": "Predator Longstride",
+              "games": 24,
+              "military": 0,
+              "resource": 16,
+              "loss": 8,
+              "draw": 0,
+              "energyShare": 0.611100011196039,
+              "points": 16
+            },
+            {
+              "id": "engineers",
+              "name": "Engineers",
+              "games": 24,
+              "military": 0,
+              "resource": 14,
+              "loss": 10,
+              "draw": 0,
+              "energyShare": 0.5427971277284854,
+              "points": 14
+            },
+            {
+              "id": "champion-2",
+              "name": "Shock Lancers",
+              "games": 24,
+              "military": 0,
+              "resource": 13,
+              "loss": 11,
+              "draw": 0,
+              "energyShare": 0.5913385562034948,
+              "points": 13
+            },
+            {
+              "id": "champion-3",
+              "name": "Predator Vanguard",
+              "games": 24,
+              "military": 0,
+              "resource": 13,
+              "loss": 11,
+              "draw": 0,
+              "energyShare": 0.542538947178763,
+              "points": 13
+            },
+            {
+              "id": "empire",
+              "name": "Empire",
+              "games": 24,
+              "military": 0,
+              "resource": 7,
+              "loss": 17,
+              "draw": 0,
+              "energyShare": 0.40536439158510035,
+              "points": 7
+            },
+            {
+              "id": "watchers",
+              "name": "Watchers",
+              "games": 24,
+              "military": 0,
+              "resource": 2,
+              "loss": 22,
+              "draw": 0,
+              "energyShare": 0.2169745127695769,
+              "points": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "matched": {
+    "small": {
+      "overall": {
+        "games": 252,
+        "militaryBefore": 15,
+        "militaryAfter": 91,
+        "winnersChanged": 121
+      },
+      "maps": {
+        "rich-cave": {
+          "games": 84,
+          "militaryBefore": 5,
+          "militaryAfter": 37,
+          "winnersChanged": 37
+        },
+        "desert": {
+          "games": 84,
+          "militaryBefore": 10,
+          "militaryAfter": 48,
+          "winnersChanged": 41
+        },
+        "maze": {
+          "games": 84,
+          "militaryBefore": 0,
+          "militaryAfter": 6,
+          "winnersChanged": 43
+        }
+      }
+    },
+    "close": {
+      "overall": {
+        "games": 252,
+        "militaryBefore": 15,
+        "militaryAfter": 172,
+        "winnersChanged": 113
+      },
+      "maps": {
+        "rich-cave": {
+          "games": 84,
+          "militaryBefore": 5,
+          "militaryAfter": 70,
+          "winnersChanged": 39
+        },
+        "desert": {
+          "games": 84,
+          "militaryBefore": 10,
+          "militaryAfter": 36,
+          "winnersChanged": 38
+        },
+        "maze": {
+          "games": 84,
+          "militaryBefore": 0,
+          "militaryAfter": 66,
+          "winnersChanged": 36
+        }
+      }
+    },
+    "open-maze": {
+      "overall": {
+        "games": 84,
+        "militaryBefore": 0,
+        "militaryAfter": 15,
+        "winnersChanged": 34
+      },
+      "maps": {
+        "maze": {
+          "games": 84,
+          "militaryBefore": 0,
+          "militaryAfter": 15,
+          "winnersChanged": 34
+        }
+      }
+    },
+    "extended": {
+      "overall": {
+        "games": 252,
+        "militaryBefore": 15,
+        "militaryAfter": 36,
+        "winnersChanged": 76
+      },
+      "maps": {
+        "rich-cave": {
+          "games": 84,
+          "militaryBefore": 5,
+          "militaryAfter": 26,
+          "winnersChanged": 27
+        },
+        "desert": {
+          "games": 84,
+          "militaryBefore": 10,
+          "militaryAfter": 10,
+          "winnersChanged": 8
+        },
+        "maze": {
+          "games": 84,
+          "militaryBefore": 0,
+          "militaryAfter": 0,
+          "winnersChanged": 41
+        }
+      }
+    }
+  },
+  "trajectory": [
+    {
+      "cycle": 32000,
+      "games": 237,
+      "endedMilitary": 0,
+      "meanDominantEnergyShare": 0.7106879984737838,
+      "medianDominantEnergyShare": 0.6972075607885596,
+      "shareAtLeast75": 91,
+      "meanHeldEnergy": 22935.523206751055,
+      "sameEnergyLeader": 237
+    },
+    {
+      "cycle": 64000,
+      "games": 237,
+      "endedMilitary": 12,
+      "meanDominantEnergyShare": 0.762406058726434,
+      "medianDominantEnergyShare": 0.7601320924647254,
+      "shareAtLeast75": 121,
+      "meanHeldEnergy": 6103.493670886076,
+      "sameEnergyLeader": 167
+    },
+    {
+      "cycle": 96000,
+      "games": 237,
+      "endedMilitary": 20,
+      "meanDominantEnergyShare": 0.7582794116088528,
+      "medianDominantEnergyShare": 0.7549980399843199,
+      "shareAtLeast75": 120,
+      "meanHeldEnergy": 3543.4050632911394,
+      "sameEnergyLeader": 162
+    },
+    {
+      "cycle": 128000,
+      "games": 237,
+      "endedMilitary": 21,
+      "meanDominantEnergyShare": 0.748099307986595,
+      "medianDominantEnergyShare": 0.7418439716312056,
+      "shareAtLeast75": 114,
+      "meanHeldEnergy": 3021.3924050632913,
+      "sameEnergyLeader": 161
+    }
+  ]
+}

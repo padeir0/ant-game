@@ -197,7 +197,7 @@ start:
  <h3>Communication and sensing</h3><p><code>sense</code> pops (x, y, energy, tags); an empty queue returns (-1, -1, 0, OUTSIDE). <code>recv</code> and <code>read</code> return <code>EMPTY</code> if no value is present. <code>mark rV, TTL</code> writes a message under the ant for TTL cycles, with increasing energy cost. <code>read -> rV, rT</code> also returns remaining lifetime. Marking EMPTY clears it. A send or deposit to a neighboring ant is resolved at commit, after all instructions are evaluated.</p>
  <h3>Terrain construction</h3><p><code>build FROM, TO</code> moves sand between two distinct adjacent tiles. Rock cannot move. Destination must be unoccupied walkable terrain. Larger ants win conflicts, then younger ants; every attempt costs energy. Minimum body size and fee are configurable.</p>
  <h3>Spawning</h3><p>Energy cost = base + α·size + k<sub>m</sub>·memory² + k<sub>n</sub>·instructions². Labels, comments, and constant definitions do not count as instructions. A queen is a large ant, not a separate entity. All costs are configurable in Settings.</p>
- <h3>Victory</h3><p>A colony loses when it has no active ants at the end of a committed cycle. If both colonies become inactive or the cycle limit is reached with both active, the game is a draw.</p>
+ <h3>Victory</h3><p>Military victory: only one colony has active ants at the end of a committed cycle. Resource victory: at the cycle limit, if both are active, the colony with more total energy held by its ants wins. Simultaneous inactivity or equal energy at the limit is a draw. Unclaimed ground energy does not count.</p>
  </div>
 </dialog>
 </body>

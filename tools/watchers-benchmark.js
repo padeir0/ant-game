@@ -49,11 +49,11 @@ async function execute(tasks,jobs){
 }
 async function main(){
  const arg=(k,d)=>process.argv.slice(2).find(x=>x.startsWith('--'+k+'='))?.slice(k.length+3)??d;
- const maps=+arg('maps',2),cycles=+arg('cycles',arg('profile','stage16')==='stage19'?C.DEFAULT.limits.maxCycles:24000),jobs=+arg('jobs',Math.min(8,os.availableParallelism())),prefix=arg('seed','watchers-holdout-v1');
+ const maps=+arg('maps',2),cycles=+arg('cycles',arg('profile','stage16')==='stage19'?C.STAGE19_HISTORICAL.limits.maxCycles:24000),jobs=+arg('jobs',Math.min(8,os.availableParallelism())),prefix=arg('seed','watchers-holdout-v1');
  const types=arg('types',Object.keys(C.MAP_TYPES).join(',')).split(','),seats=arg('seats','0,1').split(',').map(Number),ids=arg('opponents','').split(',').filter(Boolean);
  if(!Number.isSafeInteger(maps)||maps<1||maps>32||!Number.isSafeInteger(jobs)||jobs<1||jobs>64||!Number.isSafeInteger(cycles)||cycles<1||cycles>1000000||seats.some(x=>x!==0&&x!==1)||types.some(t=>!Object.hasOwn(C.MAP_TYPES,t)))throw Error('Invalid options');
  const profileName=arg('profile','stage16');if(!['stage16','stage17','stage18','stage19'].includes(profileName))throw Error('Invalid profile');
- const profile=profileName==='stage16'?C.STAGE16_HISTORICAL:profileName==='stage17'?C.STAGE17_HISTORICAL:profileName==='stage18'?C.STAGE18_HISTORICAL:C.DEFAULT;
+ const profile=profileName==='stage16'?C.STAGE16_HISTORICAL:profileName==='stage17'?C.STAGE17_HISTORICAL:profileName==='stage18'?C.STAGE18_HISTORICAL:C.STAGE19_HISTORICAL;
  const entrants=profileName==='stage16'?B.stage16Builtins():profileName==='stage17'?B.stage17Builtins():B.builtins(),watchers=entrants.find(c=>c.id==='watchers'),opponents=entrants.filter(c=>c.id!=='watchers'&&(!ids.length||ids.includes(c.id))),tasks=[];
  for(const type of types)for(const enemy of opponents)for(let i=0;i<maps;i++)for(const seat of seats)tasks.push({a:seat?enemy:watchers,b:seat?watchers:enemy,type,seed:prefix+'-'+i,cycles,profile});
  if(!tasks.length)throw Error('No tasks');

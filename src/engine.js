@@ -193,14 +193,18 @@
      }
    }
    finishIfNeeded(){
-     const active=[0,0];
-     for(const ant of this.ants.values())if(ant.energy>0)active[ant.team]++;
-     // Checked only after the complete cycle commit: an ant revived in this
-     // cycle counts as active, even if the colony briefly reached zero energy.
-     if(!active[0]&&!active[1])this.result={winner:null,reason:'No active ants remain'};
-     else if(active[0]&&!active[1])this.result={winner:0,reason:'Opponent has no active ants'};
-     else if(active[1]&&!active[0])this.result={winner:1,reason:'Opponent has no active ants'};
-     else if(this.cycle>=this.config.limits.maxCycles)this.result={winner:null,reason:'Cycle limit reached'};
+     const modern=this.config.victoryMode==='military-or-resources',energy=[0,0];
+     for(const ant of this.ants.values())energy[ant.team]+=ant.energy;
+     // Checked only after the complete cycle commit: a revived ant counts.
+     const finish=(winner,reason,victoryType)=>{this.result={winner,reason,...(modern?{victoryType}:{})};};
+     if(!energy[0]&&!energy[1])finish(null,'No active ants remain',null);
+     else if(!energy[1])finish(0,'Opponent has no active ants','military');
+     else if(!energy[0])finish(1,'Opponent has no active ants','military');
+     else if(this.cycle>=this.config.limits.maxCycles){
+       if(!modern)finish(null,'Cycle limit reached',null);
+       else if(energy[0]===energy[1])finish(null,'Cycle limit reached — equal colony energy',null);
+       else finish(energy[0]>energy[1]?0:1,'Cycle limit reached — greater colony energy','resource');
+     }
    }
    stats(){
      const teams=[{count:0,awake:0,energy:0},{count:0,awake:0,energy:0}];

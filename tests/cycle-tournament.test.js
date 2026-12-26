@@ -3,10 +3,10 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const C=require('../src/config'),B=require('../src/colonies'),W=require('../src/world'),{Simulation}=require('../src/engine'),T=require('../tools/competitive-benchmark'),L=require('../tools/cycle-tournament');
 const root=path.join(__dirname,'../tournament/cycle-32000');
 const rows=()=>fs.readFileSync(path.join(root,'runs.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
-test('stage19 changes only the default cycle limit and preserves old profiles and explicit overrides',()=>{
+test('stage19 archival profile changes only the cap and modern defaults preserve explicit overrides',()=>{
  assert.equal(C.DEFAULT.limits.maxCycles,32000);
  assert.deepEqual(C.STAGE18_HISTORICAL,require('../tournament/competitive/manifest.json').profile);
- assert.deepEqual({...C.DEFAULT,limits:{...C.DEFAULT.limits,maxCycles:24000}},C.STAGE18_HISTORICAL);
+ assert.deepEqual({...C.STAGE19_HISTORICAL,limits:{...C.STAGE19_HISTORICAL.limits,maxCycles:24000}},C.STAGE18_HISTORICAL);
  for(const type of Object.keys(C.MAP_TYPES)){
   assert.equal(C.validate({world:{type}}).limits.maxCycles,32000);
   assert.equal(C.withMap(C.STAGE18_HISTORICAL,type).limits.maxCycles,24000);
@@ -18,12 +18,12 @@ test('real engine reaches 32000 cycles with surviving passive ants and terminate
  const world=W.createGrid(8,8),s=new Simulation({colonies:[c,c],world,spawnQueens:false});
  s.addAnt(0,'queen',W.index(world,1,1));s.addAnt(1,'queen',W.index(world,6,6));
  s.advance(31999);assert.equal(s.cycle,31999);assert.equal(s.result,null);s.tick();
- assert.equal(s.cycle,32000);assert.equal(s.result.winner,null);assert.equal(s.result.reason,'Cycle limit reached');
+ assert.equal(s.cycle,32000);assert.equal(s.result.winner,null);assert.equal(s.result.reason,'Cycle limit reached — equal colony energy');
  assert.equal(s.tick(),false);
 });
 test('archive covers the exact mirrored two-seed schedule and balances energy and fees',()=>{
  const a=rows(),tasks=L.schedule(),manifest=require('../tournament/cycle-32000/manifest.json');
- assert.deepEqual(manifest.profile,C.DEFAULT);assert.equal(a.length,252);assert.equal(tasks.length,252);
+ assert.deepEqual(manifest.profile,C.STAGE19_HISTORICAL);assert.equal(a.length,252);assert.equal(tasks.length,252);
  const key=r=>[r.a,r.b,r.type,r.seed,r.seat].join('|');
  assert.equal(new Set(a.map(key)).size,252);
  for(let i=0;i<a.length;i++){

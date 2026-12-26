@@ -235,3 +235,17 @@ test('Watchers is selectable, exposes eyesight-bearing coordinator source and sp
  const coordinator=tabs.find(x=>x.textContent==='coordinator.ant');assert.ok(coordinator);coordinator.click();
  assert.match($('source').value,/\.eyesight 4/);assert.match($('code-summary').textContent,/eyesight 4/);assert.match($('compile-message').textContent,/valid/);
 });
+
+test('match status and result overlay distinguish military and resource victory',()=>{
+ const h=harness(),{$}=h;
+ $('open-settings').click();const cfg=JSON.parse($('config-json').value);cfg.limits.maxCycles=1;
+ // A copied stage19 settings document is upgraded in the interactive UI.
+ delete cfg.victoryMode;$('config-json').value=JSON.stringify(cfg);$('apply-settings').click();$('restart').click();
+ let sim=h.sim();assert.equal(sim.config.victoryMode,'military-or-resources');
+ sim.setEnergy(sim.ants.get(2),100);$('step').click();
+ assert.match($('match-status').textContent,/Resource victory/);
+ assert.match($('board-result').children[0].children[0].textContent,/Resource victory/);
+ $('restart').click();sim=h.sim();sim.setEnergy(sim.ants.get(2),0);$('step').click();
+ assert.match($('match-status').textContent,/Military victory/);
+ assert.match($('board-result').children[0].children[0].textContent,/Military victory/);
+});

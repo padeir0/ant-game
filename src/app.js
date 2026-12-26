@@ -20,12 +20,15 @@
    try{localStorage.setItem('ant-game-colonies-v1',JSON.stringify(custom));return true;}catch{return false;}
  }
  function setStatus(message,error=false){const e=$('match-status');e.textContent=message;e.classList.toggle('error',error);}
+ function resultTitle(sim){
+   const r=sim.result;return r.winner===null?'Draw':sim.colonies[r.winner].name+' wins'+(r.victoryType?' — '+(r.victoryType==='military'?'Military victory':'Resource victory'):'');
+ }
  function status(){
    if(state.blocked)return;
    if(!state.sim){setStatus('Ready to create a match.');return;}
    const result=state.sim.result;
    const suffix=state.dirty?' · Changes pending — restart to apply.':'';
-   if(result)setStatus((result.winner===null?'Draw':state.sim.colonies[result.winner].name+' wins')+' — '+result.reason+suffix);
+   if(result)setStatus(resultTitle(state.sim)+' — '+result.reason+suffix);
    else setStatus((state.running?'Running':state.sim.cycle===0?'Ready — start or step the simulation.':'Paused')+suffix);
  }
  function markDirty(){state.dirty=true;status();}
@@ -210,7 +213,7 @@
    const result=$('board-result');result.hidden=!s.result;
    if(s.result){
      const inner=document.createElement('div');inner.className='result-inner';
-     const title=document.createElement('strong');title.textContent=s.result.winner===null?'Draw':sim.colonies[s.result.winner].name+' wins';
+     const title=document.createElement('strong');title.textContent=resultTitle(sim);
      const reason=document.createElement('span');reason.textContent=s.result.reason+' · cycle '+fmt(s.cycle);
      inner.append(title,reason);result.replaceChildren(inner);
    }
@@ -468,7 +471,7 @@
  $('open-settings').addEventListener('click',()=>{$('config-json').value=JSON.stringify(state.cfg,null,2);text('settings-error','');$('settings-dialog').showModal();});
  $('defaults').addEventListener('click',()=>{$('config-json').value=JSON.stringify(C.DEFAULT,null,2);text('settings-error','');});
  $('apply-settings').addEventListener('click',()=>{
-   try{const cfg=C.validate(JSON.parse($('config-json').value));if(C.isLegacy(cfg))throw Error('Archived rules are replayed from the CLI; use current settings in the editor.');state.cfg=cfg;$('map-type').value=cfg.world.type;$('settings-dialog').close();markDirty();validateEditor();}
+   try{const raw=JSON.parse($('config-json').value);const cfg=C.validate(C.hasNavigation(raw)&&!Object.hasOwn(raw,'victoryMode')?{...raw,victoryMode:C.DEFAULT.victoryMode}:raw);if(C.isLegacy(cfg))throw Error('Archived rules are replayed from the CLI; use current settings in the editor.');state.cfg=cfg;$('map-type').value=cfg.world.type;$('settings-dialog').close();markDirty();validateEditor();}
    catch(e){text('settings-error',e.message);}
  });
  const formats={

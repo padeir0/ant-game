@@ -81,3 +81,8 @@ D74–D80: add three zero-fee native instructions without variable latency; free
 ## Extended round robin (stage 19)
 
 D81–D82: 32,000-cycle default, exact stage-18 policies and fees, two matched holdout seeds, mirrored seats on all three maps; compare new tournament to old 24,000-cycle results. See [briefing](19-cycle-tournament.md) and [tournament](../tournament/cycle-32000/README.md). Incremental on stage 18. Author acceptance pending.
+
+
+## Military/resource victories and diagnostic experiments (stage 20)
+
+D83–D85: update match termination and UI, preserve old profiles and data; compare stage-19 rescoring and measured passive, extended, smaller, close-spawn and wall-removal controls. See [briefing](20-victory-experiments.md) and [report](../tournament/victory-experiments/README.md). Incremental after stage 19. No policy changes or permanent diagnostic world changes. Author application/acceptance pending.
